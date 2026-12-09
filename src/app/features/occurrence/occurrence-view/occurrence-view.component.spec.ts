@@ -267,6 +267,47 @@ describe('OccurrenceViewComponent', () => {
     ).toContain('Vulpes vulpes');
   });
 
+  it('shows the title in the bar once it scrolls above the page', () => {
+    let report: IntersectionObserverCallback = () => undefined;
+    const observe = vi.fn();
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          report = callback;
+        }
+        observe = observe;
+        disconnect = vi.fn();
+      },
+    );
+    occurrenceValue.set(occurrence());
+    fixture.detectChanges();
+    const barTitle = () =>
+      fixture.nativeElement.querySelector('[data-test-id="occurrence-bar-title"]');
+    const scroll = (isIntersecting: boolean, top: number) => {
+      report(
+        [{ isIntersecting, boundingClientRect: { top } } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+      fixture.detectChanges();
+    };
+
+    expect(observe).toHaveBeenCalledWith(fixture.nativeElement.querySelector('h1'));
+    expect(barTitle().classList).not.toContain('is-shown');
+    expect(fixture.nativeElement.querySelector('[data-test-id="occurrence-header-image"]')).not.toBeNull();
+
+    scroll(false, -40);
+    expect(barTitle().classList).toContain('is-shown');
+    expect(barTitle().getAttribute('aria-hidden')).toBe('false');
+
+    scroll(false, 900);
+    expect(barTitle().classList).not.toContain('is-shown');
+
+    scroll(true, 120);
+    expect(barTitle().classList).not.toContain('is-shown');
+    vi.unstubAllGlobals();
+  });
+
   it.each([
     [SubmissionStatus.DRAFT, false, 'Not checked yet', false, 'occurrence-verify'],
     [SubmissionStatus.IN_REVIEW, false, 'Checking · 0 of 4', true, null],

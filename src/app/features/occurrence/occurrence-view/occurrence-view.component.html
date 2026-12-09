@@ -11,6 +11,9 @@
         <button class="icon-button" type="button" data-test-id="occurrence-back" aria-label="Back" i18n-aria-label="@@occurrenceBack" (click)="goBack()">
           <app-icon class="back-chevron" name="chevron" size="size-small" aria-hidden="true" />
         </button>
+        <span class="detail-bar__title" data-test-id="occurrence-bar-title" [class.is-shown]="titleScrolledAway()" [attr.aria-hidden]="!titleScrolledAway()">
+          {{ pageTitle() }}
+        </span>
         <div class="detail-bar__actions">
           <button
             class="icon-button"
@@ -60,11 +63,16 @@
         </div>
       </nav>
 
+      <!-- Holds the place of the photo of the animal the page will lead with. -->
+      <div class="header-image" data-test-id="occurrence-header-image" aria-hidden="true">
+        <app-icon name="binoculars" size="size-large" />
+      </div>
+
       <header class="occurrence-summary">
         <div class="occurrence-summary__title">
           <div class="occurrence-summary__text">
             <span class="eyebrow" i18n="@@occurrenceYourSighting">Your sighting</span>
-            <h1>{{ pageTitle() }}</h1>
+            <h1 #title>{{ pageTitle() }}</h1>
             @if (occurrence.scientific_name) {
               <p class="scientific-name">{{ occurrence.scientific_name }}</p>
             }

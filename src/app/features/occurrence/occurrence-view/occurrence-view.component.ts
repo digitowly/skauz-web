@@ -1,5 +1,15 @@
 import { DatePipe, Location } from '@angular/common';
-import { Component, computed, effect, inject, untracked } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -109,7 +119,11 @@ export class OccurrenceViewComponent {
     Math.round((this.occurrence()?.confidence ?? 0) * 100),
   );
 
+  private readonly title = viewChild<ElementRef<HTMLElement>>('title');
+  protected readonly titleScrolledAway = signal(false);
+
   constructor() {
+    this.watchTitle();
     effect(() => {
       const id = this.params().id;
       untracked(() => {
@@ -220,6 +234,24 @@ export class OccurrenceViewComponent {
   protected reloadAfterVisibilityChange(): void {
     this.userOccurrenceService.resource.reload();
     this.userOccurrencesService.resource.reload();
+  }
+
+  private watchTitle(): void {
+    let observer: IntersectionObserver | undefined;
+    effect(() => {
+      const title = this.title()?.nativeElement;
+      observer?.disconnect();
+      this.titleScrolledAway.set(false);
+      if (!title || typeof IntersectionObserver === 'undefined') return;
+      observer = new IntersectionObserver(([entry]) =>
+        // Only a title above the viewport has been scrolled past.
+        this.titleScrolledAway.set(
+          !entry.isIntersecting && entry.boundingClientRect.top < 0,
+        ),
+      );
+      observer.observe(title);
+    });
+    inject(DestroyRef).onDestroy(() => observer?.disconnect());
   }
 }
 
