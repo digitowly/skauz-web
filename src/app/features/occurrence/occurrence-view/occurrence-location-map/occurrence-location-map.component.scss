@@ -1,17 +1,21 @@
 @use "../../../../style/breakpoint";
 
+/* Leaflet's panes use z-indexes up to 1000; keep them inside the map so they can't cover the page. */
 :host {
+  position: relative;
+  z-index: 0;
   display: block;
+  isolation: isolate;
 }
 
 .map {
   width: 100%;
-  height: 12rem;
+  height: var(--map-height, 12rem);
   overflow: hidden;
   border-radius: 0.75rem;
 
   @media (min-width: breakpoint.$md) {
-    height: 15rem;
+    height: var(--map-height-md, 15rem);
   }
 }
 

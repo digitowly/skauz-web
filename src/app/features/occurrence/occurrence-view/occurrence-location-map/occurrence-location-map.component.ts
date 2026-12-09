@@ -6,6 +6,7 @@ import {
   computed,
   effect,
   input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -24,6 +25,11 @@ export class OccurrenceLocationMapComponent
   implements AfterViewInit, OnDestroy
 {
   readonly coordinate = input.required<Coordinate>();
+
+  /** Lets a tap on the map move the pin. */
+  readonly editable = input(false);
+
+  readonly coordinateChange = output<Coordinate>();
 
   protected readonly mapLabel = computed(() => {
     const { latitude, longitude } = this.coordinate();
@@ -45,7 +51,7 @@ export class OccurrenceLocationMapComponent
         coordinate.latitude,
         coordinate.longitude,
       ];
-      map.setView(location, LOCATION_ZOOM);
+      if (!map.getBounds().contains(location)) map.setView(location);
 
       if (this.marker) {
         this.marker.setLatLng(location);
@@ -75,6 +81,14 @@ export class OccurrenceLocationMapComponent
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
+
+    map.on('click', (event: L.LeafletMouseEvent) => {
+      if (!this.editable()) return;
+      this.coordinateChange.emit({
+        latitude: event.latlng.lat,
+        longitude: event.latlng.lng,
+      });
+    });
 
     this.map.set(map);
   }
