@@ -4,7 +4,7 @@ type Theme = 'light' | 'dark';
 
 @Injectable({ providedIn: 'root' })
 export class UiThemeService {
-  theme = signal<Theme>('dark');
+  theme = signal<Theme>(systemTheme());
 
   constructor() {
     const storedTheme = this.getThemeCookie();
@@ -39,4 +39,10 @@ export class UiThemeService {
     }
     return null;
   }
+}
+
+function systemTheme(): Theme {
+  return globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
 }
