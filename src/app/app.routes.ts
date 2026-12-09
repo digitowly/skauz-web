@@ -2,9 +2,9 @@ import { Routes } from "@angular/router";
 import { authSpeciesResourceGuard } from "./guards/auth-species-resource-guard/auth-species-resource.guard";
 
 export const routes: Routes = [
-  { path: "", redirectTo: "home", pathMatch: "full" },
+  { path: "", redirectTo: "discover", pathMatch: "full" },
   {
-    path: "home",
+    path: "discover",
     loadComponent: () =>
       import("../app/features/home/home.component").then(
         ({ HomeComponent }) => HomeComponent,

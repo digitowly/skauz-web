@@ -2,22 +2,22 @@
   <nav>
     <ul>
       <li>
-        <a routerLink="/home" [routerLinkActive]="['active']">
-          <div class="navigation-item">
-            <div class="navigation-icon">
-              <app-icon name="home" size="size-medium" />
-            </div>
-            <p>Home</p>
-          </div>
-        </a>
-      </li>
-      <li>
         <a routerLink="/map" [routerLinkActive]="['active']">
           <div class="navigation-item">
             <div class="navigation-icon">
               <app-icon name="map" size="size-medium" />
             </div>
             <p>Map</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/discover" [routerLinkActive]="['active']">
+          <div class="navigation-item">
+            <div class="navigation-icon">
+              <app-icon name="discover" size="size-medium" />
+            </div>
+            <p i18n="@@navigationDiscover">Discover</p>
           </div>
         </a>
       </li>
