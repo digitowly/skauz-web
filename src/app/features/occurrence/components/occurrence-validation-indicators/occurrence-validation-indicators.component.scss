@@ -39,6 +39,10 @@
   &--complete {
     color: var(--color-success);
   }
+
+  &--failed {
+    color: var(--color-error);
+  }
 }
 
 .validation-step-dot {
@@ -53,6 +57,13 @@
   border-radius: 50%;
   background: var(--color-background-overlay);
   box-shadow: shadow.$sm;
+}
+
+// A check that never ran: an empty dashed ring rather than a cross.
+.validation-step-dot--not-checked {
+  border-style: dashed;
+  opacity: 0.6;
+  box-shadow: none;
 }
 
 .validation-step--complete .validation-step-dot {
