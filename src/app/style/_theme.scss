@@ -2,7 +2,9 @@
 
 :root {
   --font-body: "Montserrat", system-ui, sans-serif;
-  --font-heading: Georgia, "Times New Roman", serif;
+  --font-heading: Newsreader, Georgia, "Times New Roman", serif;
+  // Chrome ignores ui-monospace, so name the platform fonts too rather than fall back to Courier.
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
   --control-radius: 0.625rem;
   --color-primary: #{color.$primary-base};
   --color-primary-base: #{color.$primary-base};
@@ -55,40 +57,69 @@
   }
 }
 
-html[data-theme="light"] {
+@mixin light {
   color-scheme: light;
-  --color-text: #233b35;
-  --color-text-muted: #596d64;
-  --color-background: #{color.$neutral-light};
-  --color-background-overlay: #fbfcf7;
-  --color-surface-raised: #{color.$neutral-base};
-  --color-outline: #2c423c;
-  --color-accent-text: #{color.$primary-base};
+  --color-text: #2b332d;
+  --color-text-muted: #5d5d51;
+  --color-background: #f5f1e6;
+  --color-background-overlay: #fcfaf3;
+  --color-surface-raised: #ece7da;
+  --color-surface-highest: #e3ddcd;
+  --color-outline: #7a786a;
+  --color-accent-text: #216e69;
+  --color-primary-container: #d8e6dc;
+  --color-on-primary-container: #102f30;
   --color-success: #2c7951;
   --color-error: #a64540;
   --color-on-error: #fcfdf8;
+  --color-error-container: #f6dedb;
   --color-warning-text: #7e5826;
-  --color-border: #d6e0d7;
-  --color-focus: #{color.$primary-base};
+  --color-info: #2f6f8c;
+  --color-field: #d58f4b;
+  --color-border: #dbd4c3;
+  --color-focus: #216e69;
 }
 
-html[data-theme="dark"] {
+@mixin dark {
   color-scheme: dark;
-  --color-text: #e9eee5;
-  --color-text-muted: #a5b8ad;
-  --color-background: #{color.$neutral-night};
-  --color-background-overlay: #162824;
-  --color-surface-raised: #20352f;
-  --color-outline: #d3e0d6;
+  --color-text: #eeeadf;
+  --color-text-muted: #b4b0a0;
+  --color-background: #161712;
+  --color-background-overlay: #1f211b;
+  --color-surface-raised: #292b24;
+  --color-surface-highest: #33352d;
+  --color-outline: #817f71;
   --color-accent-text: #8ec6bb;
+  --color-primary-container: #1e4440;
+  --color-on-primary-container: #d3e9e4;
   --color-success: #8ad3a4;
   --color-error: #efa79a;
-  --color-on-error: #{color.$neutral-night};
+  --color-on-error: #161712;
+  --color-error-container: #4a211d;
   --color-warning-text: #e3c38c;
-  --color-border: #30473f;
+  --color-info: #9cc9de;
+  --color-field: #e0a66a;
+  --color-border: #3a3c33;
   --color-focus: #8ec6bb;
   --shadow-sm: 0 1px 3px #00000024, 0 4px 12px #00000014;
   --shadow-md: 0 2px 6px #0000002b, 0 10px 24px #0000001a;
   --shadow-lg: 0 4px 12px #00000033, 0 18px 40px #00000029;
   --shadow-xl: 0 12px 40px #00000052;
 }
+
+// Without a stored choice the page follows the system, like the apps do.
+html[data-theme="light"],
+html:not([data-theme]) {
+  @include light;
+}
+
+html[data-theme="dark"] {
+  @include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    @include dark;
+  }
+}
+
