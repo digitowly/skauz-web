@@ -11,19 +11,26 @@
     <div
       class="validation-step"
       [class.validation-step--complete]="isStepComplete(stepIndex)"
+      [class.validation-step--failed]="isStepFailed(stepIndex)"
     >
       @if (isStepComplete(stepIndex)) {
         <span class="validation-step-dot" aria-label="Complete" i18n-aria-label>
           <app-icon name="check" size="size-xsmall" aria-hidden="true" />
         </span>
-      } @else {
+      } @else if (isStepFailed(stepIndex)) {
         <span
           class="validation-step-dot"
-          aria-label="Not complete"
-          i18n-aria-label
+          aria-label="Failed"
+          i18n-aria-label="@@validationStepFailed"
         >
           <app-icon name="cross" size="size-xsmall" aria-hidden="true" />
         </span>
+      } @else {
+        <span
+          class="validation-step-dot validation-step-dot--not-checked"
+          aria-label="Not checked"
+          i18n-aria-label="@@validationStepNotChecked"
+        ></span>
       }
 
       <span class="validation-step-label">

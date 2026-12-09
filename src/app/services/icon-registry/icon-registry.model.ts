@@ -15,6 +15,7 @@ export type IconName =
   | 'plus-circle'
   | 'add-pin'
   | 'pencil'
+  | 'more'
   | 'trash'
   | 'reload'
   | 'binoculars'
