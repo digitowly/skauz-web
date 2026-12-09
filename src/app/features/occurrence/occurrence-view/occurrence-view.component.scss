@@ -31,19 +31,21 @@
     max-width: none;
     grid-template-areas:
       "bar bar"
+      "image location"
       "header location"
       "status location"
       "actions location"
       "details location"
       ". location";
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto auto 1fr;
     align-items: start;
     // Spacing hangs off the items rather than the rows, so a row without actions takes no room.
     gap: 0 4rem;
     padding-top: 0.5rem;
 
     .detail-bar,
+    .header-image,
     .occurrence-summary,
     .area-status,
     .area-actions,
@@ -61,6 +63,10 @@
 
   .detail-bar {
     grid-area: bar;
+  }
+
+  .header-image {
+    grid-area: image;
   }
 
   .occurrence-summary {
@@ -328,15 +334,48 @@ occurrence-location-map.location-failed {
 
 /* Back, edit and the menu share one row, so the page always has a way out. */
 .detail-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding-block: 0.5rem;
+  background: var(--color-background);
 
   .back-chevron {
     display: inline-flex;
     transform: rotate(180deg);
   }
+}
+
+// Once the page's title scrolls away, the bar shows it instead.
+.detail-bar__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+
+  &.is-shown {
+    opacity: 1;
+  }
+}
+
+.header-image {
+  display: grid;
+  place-items: center;
+  height: 11rem;
+  margin-bottom: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  opacity: 0.8;
 }
 
 .detail-bar__actions {
