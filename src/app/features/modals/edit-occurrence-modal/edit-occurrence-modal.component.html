@@ -1,0 +1,288 @@
+<app-modal
+  [modalId]="modalId()"
+  modalType="large"
+  title="Edit sighting"
+  i18n-title="@@editOccurrenceTitle"
+  (handleClose)="close()"
+>
+  @if (isOpen()) {
+    <div class="form">
+      @if (isRejected()) {
+        <p class="status status--error" role="note" i18n="@@editOccurrenceRejected">
+          This sighting didn't pass its checks. Correct the species or move the
+          pin, then save to have it checked again.
+        </p>
+      }
+
+      <field-container label="Species" name="species">
+        <autosuggest
+          id="species"
+          placeholder="Search or enter species name"
+          [disabled]="isBusy()"
+          [entries]="speciesEntries()"
+          [value]="form().name"
+          (onQueryChange)="onAutoSuggestChange($event)"
+          (onSelect)="onAutoSuggestSelect($event)"
+        />
+      </field-container>
+
+      <field-container label="Description" name="description">
+        <textarea
+          id="description"
+          placeholder="Describe your observation…"
+          rows="3"
+          [value]="form().description"
+          [disabled]="isBusy()"
+          (input)="updateFrom('description', $event)"
+        ></textarea>
+      </field-container>
+
+      <field-container label="When" name="when">
+        <div class="when-row">
+          <input
+            type="date"
+            class="when-input"
+            [value]="form().date"
+            [disabled]="isBusy()"
+            (input)="updateFrom('date', $event)"
+          />
+          <div class="when-time-row">
+            <input
+              type="time"
+              class="when-input"
+              [value]="form().timeStart"
+              [disabled]="isBusy()"
+              (input)="updateFrom('timeStart', $event)"
+            />
+            <span class="when-sep">-</span>
+            <input
+              type="time"
+              class="when-input"
+              [value]="form().timeEnd"
+              [disabled]="isBusy()"
+              (input)="updateFrom('timeEnd', $event)"
+            />
+          </div>
+        </div>
+      </field-container>
+
+      <field-container label="Certainty" name="confidence">
+        <div class="confidence-row">
+          <input
+            id="confidence"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            [value]="form().confidence"
+            [disabled]="isBusy()"
+            (input)="updateFrom('confidence', $event)"
+          />
+          <span class="confidence-value">{{ confidenceLabel() }}</span>
+        </div>
+      </field-container>
+
+      <div class="type-row">
+        <field-container label="Detection type" name="detection_type">
+          <div class="select-field">
+            <select
+              id="detection_type"
+              [value]="form().detectionMethod"
+              [disabled]="isBusy()"
+              (change)="updateFrom('detectionMethod', $event)"
+            >
+              @for (option of detectionTypeOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+            <app-icon name="chevron" size="size-small" aria-hidden="true" />
+          </div>
+        </field-container>
+
+        @if (form().detectionMethod === "visual") {
+          <field-container label="Evidence type" name="evidence_type">
+            <div class="select-field">
+              <select
+                id="evidence_type"
+                [value]="form().evidenceType"
+                [disabled]="isBusy()"
+                (change)="updateFrom('evidenceType', $event)"
+              >
+                @for (option of evidenceTypeOptions; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+              <app-icon name="chevron" size="size-small" aria-hidden="true" />
+            </div>
+          </field-container>
+        }
+
+        <field-container label="Quantity" name="quantity">
+          <div class="select-field">
+            <select
+              id="quantity"
+              [value]="form().quantity"
+              [disabled]="isBusy()"
+              (change)="updateFrom('quantity', $event)"
+            >
+              @for (option of quantityOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+            <app-icon name="chevron" size="size-small" aria-hidden="true" />
+          </div>
+        </field-container>
+
+        @if (form().quantity === "single") {
+          <field-container label="Sex" name="sex">
+            <div class="select-field">
+              <select
+                id="sex"
+                [value]="form().sex"
+                [disabled]="isBusy()"
+                (change)="updateFrom('sex', $event)"
+              >
+                @for (option of sexOptions; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+              <app-icon name="chevron" size="size-small" aria-hidden="true" />
+            </div>
+          </field-container>
+        }
+      </div>
+
+      <field-container label="Behaviour" name="behavior">
+        <input
+          id="behavior"
+          type="text"
+          class="when-input"
+          placeholder="What was the animal doing? (optional)"
+          [value]="form().behavior"
+          [disabled]="isBusy()"
+          (input)="updateFrom('behavior', $event)"
+        />
+      </field-container>
+
+      <field-container label="Location" name="location">
+        <div class="location-editor">
+          <occurrence-location-map
+            [coordinate]="form().coordinates"
+            [editable]="!isBusy()"
+            (coordinateChange)="moveTo($event)"
+          />
+          <p class="location-hint">
+            <span i18n="@@editOccurrenceMovePin">Tap the map to move the pin.</span>
+            <span class="location-hint__value">{{ locationLabel() }}</span>
+          </p>
+        </div>
+      </field-container>
+
+      <div class="form-footer">
+        <button
+          class="btn-primary"
+          data-test-id="edit-occurrence-save"
+          [disabled]="!canSave()"
+          (click)="save()"
+        >
+          @if (sendsBackToCheck()) {
+            <ng-container i18n="@@editOccurrenceSaveAndResubmit">Save and re-submit</ng-container>
+          } @else {
+            <ng-container i18n="@@editOccurrenceSave">Save changes</ng-container>
+          }
+        </button>
+
+        @switch (phase()) {
+          @case (EditPhase.SAVING) {
+            <p class="status status--info" role="status" i18n="@@editOccurrenceSaving">Saving…</p>
+          }
+          @case (EditPhase.SAVE_FAILED) {
+            <p class="status status--error" role="alert" i18n="@@editOccurrenceSaveFailed">
+              Couldn't save your changes. Please try again.
+            </p>
+          }
+          @case (EditPhase.CHECK_RUNNING) {
+            <p class="status status--info" role="alert" i18n="@@editOccurrenceCheckRunning">
+              This sighting is being checked right now. Try again in a moment.
+            </p>
+          }
+          @default {
+            <p class="edit-hint" data-test-id="edit-occurrence-hint">
+              @switch (impact()) {
+                @case (EditImpact.DETAILS_ONLY) {
+                  <ng-container i18n="@@editOccurrenceImpactDetails">Only details changed. Its checks and visibility stay as they are.</ng-container>
+                }
+                @case (EditImpact.DRAFT) {
+                  <ng-container i18n="@@editOccurrenceImpactDraft">It stays a draft. Start the check when you're ready.</ng-container>
+                }
+                @case (EditImpact.REJECTED_DETAILS) {
+                  <ng-container i18n="@@editOccurrenceImpactRejected">Change the species or move the pin to have it checked again.</ng-container>
+                }
+                @case (EditImpact.RECHECK) {
+                  <ng-container i18n="@@editOccurrenceImpactRecheck">Species or place changed: it is checked again.</ng-container>
+                }
+                @case (EditImpact.RECHECK_AND_HIDE) {
+                  <ng-container i18n="@@editOccurrenceImpactRecheckAndHide">Species or place changed: it is checked again and stays private until it passes.</ng-container>
+                }
+                @default {
+                  <ng-container i18n="@@editOccurrenceImpactNone">Nothing changed yet.</ng-container>
+                }
+              }
+            </p>
+          }
+        }
+      </div>
+
+      <div class="delete-zone">
+        @if (
+          phase() === EditPhase.CONFIRMING_DELETE ||
+          phase() === EditPhase.DELETING
+        ) {
+          <div class="delete-confirmation" role="alertdialog" aria-labelledby="edit-delete-title">
+            <p id="edit-delete-title" class="delete-confirmation__title" i18n="@@editOccurrenceDeleteTitle">
+              Delete this sighting?
+            </p>
+            <p i18n="@@editOccurrenceDeleteDescription">
+              It is removed from your sightings and from the public map. This
+              can't be undone.
+            </p>
+            <div class="delete-confirmation__actions">
+              <button
+                class="btn-secondary"
+                [disabled]="isBusy()"
+                (click)="cancelDelete()"
+                i18n="@@editOccurrenceDeleteCancel"
+              >
+                Cancel
+              </button>
+              <button
+                class="btn-danger"
+                data-test-id="edit-occurrence-delete-confirm"
+                [disabled]="isBusy()"
+                (click)="delete()"
+                i18n="@@editOccurrenceDeleteConfirm"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        } @else {
+          <button
+            class="btn-secondary delete-button"
+            data-test-id="edit-occurrence-delete"
+            [disabled]="isBusy()"
+            (click)="askToDelete()"
+          >
+            <app-icon name="trash" size="size-small" aria-hidden="true" />
+            <span i18n="@@editOccurrenceDelete">Delete sighting</span>
+          </button>
+          @if (phase() === EditPhase.DELETE_FAILED) {
+            <p class="status status--error" role="alert" i18n="@@editOccurrenceDeleteFailed">
+              Couldn't delete this sighting. Please try again.
+            </p>
+          }
+        }
+      </div>
+    </div>
+  }
+</app-modal>

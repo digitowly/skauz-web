@@ -34,7 +34,9 @@ export interface Occurrence {
   id: string;
   author: { id: string; nickname: string; image: string; role: string };
   submitted_name: string;
-  description: string;
+  /** The species name verification resolved; null until it has. */
+  scientific_name?: string | null;
+  description: string | null;
   confidence: number;
   observed_at: string;
   status: SubmissionStatus;
@@ -42,5 +44,10 @@ export interface Occurrence {
   kingdom: string;
   detection_method: string;
   evidence_type: string;
+  quantity_estimate?: string | null;
+  sex?: string | null;
+  behavior?: string | null;
+  time_start?: string;
+  time_end?: string;
   coordinates: { latitude: number; longitude: number };
 }

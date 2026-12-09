@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { UserOccurrenceRequest } from './occurrence.model';
+import { Occurrence, UserOccurrenceRequest } from './occurrence.model';
 
 @Injectable({ providedIn: 'root' })
 export class OccurrenceService {
@@ -25,6 +25,21 @@ export class OccurrenceService {
         error: () => this.submissionState.set(SubmissionState.ERROR),
       }),
     );
+  }
+
+  /** Sends only the fields in `changes`; a null clears an optional field. */
+  update(id: string, changes: Record<string, unknown>): Observable<Occurrence> {
+    return this.http.patch<Occurrence>(
+      `${this.apiUrl}/${id}`,
+      changes,
+      this.httpOptions,
+    );
+  }
+
+  delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`, {
+      withCredentials: true,
+    });
   }
 
   reset() {
