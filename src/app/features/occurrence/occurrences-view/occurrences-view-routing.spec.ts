@@ -50,7 +50,7 @@ describe('Occurrences view navigation', () => {
         provideHttpClientTesting(),
         provideRouter([
           { path: 'other', component: OtherView, data: { reuse: true } },
-          { path: 'user/occurrences', component: OccurrencesViewComponent },
+          { path: 'sightings', component: OccurrencesViewComponent },
         ]),
         { provide: RouteReuseStrategy, useClass: CustomRouteReuseStrategy },
         {
@@ -79,7 +79,7 @@ describe('Occurrences view navigation', () => {
     http.expectOne(url).flush([]);
     await settle();
 
-    await harness.navigateByUrl('/user/occurrences');
+    await harness.navigateByUrl('/sightings');
     TestBed.tick();
     const request = http.expectOne(url);
     expect(request.request.withCredentials).toBe(true);
@@ -88,7 +88,7 @@ describe('Occurrences view navigation', () => {
 
     expect(harness.routeNativeElement?.textContent).toContain('Red fox');
     await harness.navigateByUrl('/other');
-    await harness.navigateByUrl('/user/occurrences');
+    await harness.navigateByUrl('/sightings');
     TestBed.tick();
     http.expectOne(url).flush([]);
     await settle();
@@ -97,7 +97,7 @@ describe('Occurrences view navigation', () => {
 
   it('uses the in-flight initial request when entering the list', async () => {
     const pending = http.expectOne(url);
-    await harness.navigateByUrl('/user/occurrences');
+    await harness.navigateByUrl('/sightings');
     TestBed.tick();
     http.expectNone(url);
     expect(harness.routeNativeElement?.textContent).toContain(
@@ -118,7 +118,7 @@ describe('Occurrences view navigation', () => {
     await settle();
     expect(service.resource.status()).toBe('error');
 
-    await harness.navigateByUrl('/user/occurrences');
+    await harness.navigateByUrl('/sightings');
     TestBed.tick();
     http
       .expectOne(url)
@@ -135,7 +135,7 @@ describe('Occurrences view navigation', () => {
   it('shows a retry action instead of an empty list after a failed request', async () => {
     http.expectOne(url).flush([]);
     await settle();
-    await harness.navigateByUrl('/user/occurrences');
+    await harness.navigateByUrl('/sightings');
     TestBed.tick();
     vi.useFakeTimers();
     http.expectOne(url).flush(null, { status: 503, statusText: 'Unavailable' });
@@ -166,7 +166,7 @@ describe('Occurrences view navigation', () => {
   });
   it('recovers the initial sightings request without leaving the page', async () => {
     const initial = http.expectOne(url);
-    await harness.navigateByUrl('/user/occurrences');
+    await harness.navigateByUrl('/sightings');
     TestBed.tick();
     vi.useFakeTimers();
     initial.flush(null, { status: 503, statusText: 'Unavailable' });

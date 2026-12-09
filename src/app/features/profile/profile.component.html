@@ -40,17 +40,6 @@
           </div>
         </section>
 
-        <a routerLink="/user/occurrences" class="occurrences-card">
-          <span class="occurrences-icon">
-            <app-icon name="binoculars" size="size-medium" />
-          </span>
-          <span class="occurrences-text">
-            <span class="occurrences-count">{{ profile()?.occurrences_count }}</span>
-            <span class="occurrences-label">Logged Occurrences</span>
-          </span>
-          <app-icon name="chevron" />
-        </a>
-
         @if (hasSpeciesResourcePermission()) {
           <section class="profile-list">
             <a routerLink="/species-resources" class="list-row">

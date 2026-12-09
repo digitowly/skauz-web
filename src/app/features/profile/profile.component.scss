@@ -94,59 +94,6 @@
     }
   }
 
-  .occurrences-card {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem;
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    background: var(--gradient-surface);
-    box-shadow: var(--shadow-sm);
-    color: var(--color-text);
-    text-decoration: none;
-    transition: var(--control-transition);
-
-    &:hover {
-      border-color: var(--color-accent-text);
-    }
-
-    &:active {
-      transform: translateY(1px);
-    }
-  }
-
-  .occurrences-icon {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--color-accent-text) 14%, transparent);
-    color: var(--color-accent-text);
-  }
-
-  .occurrences-text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 0;
-  }
-
-  .occurrences-count {
-    font-family: var(--font-heading);
-    font-size: 2.25rem;
-    line-height: 1;
-  }
-
-  .occurrences-label {
-    color: var(--color-text-muted);
-    font-size: 0.875rem;
-  }
-
   .profile-list {
     display: flex;
     flex-direction: column;

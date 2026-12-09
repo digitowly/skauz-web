@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 
 import { OccurrencesViewComponent } from './occurrences-view.component';
 import { UserOccurrencesService } from '../../../services/occurrence/user-occurrences/user-occurrences.service';
+import { ModalService } from '../../../services/modal/modal.service';
 
 describe('OccurrencesViewComponent', () => {
   let component: OccurrencesViewComponent;
@@ -34,5 +35,11 @@ describe('OccurrencesViewComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('opens the log sheet from the Log button', () => {
+    const modals = TestBed.inject(ModalService);
+    fixture.nativeElement.querySelector('[data-test-id="sightings-log"]').click();
+    expect(modals.isOpen('sightings-log-occurrence')).toBe(true);
   });
 });
