@@ -1,7 +1,6 @@
 import { signal } from '@angular/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 
 import { SubmittedOccurrencesComponent } from './submitted-occurrences.component';
@@ -13,8 +12,6 @@ import {
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
 import { OccurrencePublicationService } from '../../../services/occurrence/occurrence-publication/occurrence-publication.service';
 import { OccurrenceValidationResponse } from '../../../services/occurrence/occurrence-validation/occurrence-validation.model';
-import { ModalService } from '../../../services/modal/modal.service';
-import { OccurrenceStateLabelsComponent } from '../components/occurrence-state-labels/occurrence-state-labels.component';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
 
 describe('SubmittedOccurrencesComponent', () => {
@@ -130,106 +127,93 @@ describe('SubmittedOccurrencesComponent', () => {
     await fixture.whenStable();
   });
 
+  function rows(): HTMLAnchorElement[] {
+    return Array.from(fixture.nativeElement.querySelectorAll('a.sighting-row'));
+  }
+
+  function groups(): { title: string; ids: string[] }[] {
+    return Array.from<HTMLElement>(
+      fixture.nativeElement.querySelectorAll('.sighting-group'),
+    ).map((group) => ({
+      title: (group.querySelector('h2')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      ids: Array.from(group.querySelectorAll('a.sighting-row')).map(
+        (row) => row.getAttribute('href')?.split('/').pop() ?? '',
+      ),
+    }));
+  }
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it('keeps confidence and validation actions out of the card body', () => {
-    expect(
-      fixture.nativeElement.querySelector('.occurrence-item-confidence'),
-    ).toBeNull();
-    expect(fixture.nativeElement.querySelector('.validate-button')).toBeNull();
+  it('links every sighting to its detail page', () => {
+    const links = rows().map((row) => row.getAttribute('href'));
+
+    expect(links).toEqual(['/sightings/draft-id', '/sightings/review-id']);
   });
 
-  it('links every occurrence to its detail page', () => {
-    const links = fixture.nativeElement.querySelectorAll(
-      '.occurrence-detail-link',
-    );
-
-    expect(links).toHaveLength(2);
-    expect(links[0].getAttribute('href')).toBe('/user/occurrence/draft-id');
-    expect(links[1].getAttribute('href')).toBe('/user/occurrence/review-id');
-  });
-
-  it('shows the same state capsules for every occurrence', () => {
-    expect(
-      fixture.nativeElement.querySelectorAll('occurrence-state-labels'),
-    ).toHaveLength(2);
-    expect(
-      fixture.nativeElement.querySelectorAll('.status-chip')[0].textContent,
-    ).toContain('Draft');
-    expect(
-      fixture.nativeElement.querySelectorAll('.status-chip')[1].textContent,
-    ).toContain('In review');
-    expect(
-      fixture.nativeElement.querySelector('occurrence-validation-indicators'),
-    ).toBeNull();
-  });
-
-  it('opens the validation progress modal from a status capsule', () => {
-    fixture.nativeElement.querySelectorAll('.status-chip')[1].click();
-
-    expect(
-      TestBed.inject(ModalService).isOpen('occurrence-validation-review-id'),
-    ).toBe(true);
-  });
-
-  it.each(['.status-chip', '.visibility-chip'])(
-    'dismisses the list dialog opened from %s when clicking its backdrop',
-    async (selector) => {
-      fixture.nativeElement.querySelector(selector).click();
-      await fixture.whenStable();
-      const modalService = TestBed.inject(ModalService);
-      expect(modalService.hasOpenModal()).toBe(true);
-      expect(document.querySelectorAll('.backdrop')).toHaveLength(1);
-
-      document.querySelector<HTMLElement>('.backdrop')!.click();
-      await fixture.whenStable();
-
-      expect(modalService.hasOpenModal()).toBe(false);
-      expect(document.querySelector('.backdrop.closed')).toBeTruthy();
-      expect(
-        fixture.nativeElement
-          .querySelector(selector)
-          .getAttribute('aria-expanded'),
-      ).toBe('false');
-    },
-  );
-
-  it('keeps publication actions out of the card body', () => {
+  it('puts rejected and unchecked sightings under Needs you and keeps their order', () => {
     occurrences.set([
-      occurrence('verified-id', SubmissionStatus.GEO_REGION_VERIFIED),
+      occurrence('fox', SubmissionStatus.VERIFIED, true),
+      occurrence('buzzard', SubmissionStatus.REJECTED),
+      occurrence('heron', SubmissionStatus.VERIFIED),
+      occurrence('badger', SubmissionStatus.DRAFT),
     ]);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.publish-button')).toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('.visibility-chip'),
-    ).toBeTruthy();
+    const [needsYou, all] = groups();
+    expect(needsYou.title).toBe('Needs you · 2');
+    expect(needsYou.ids).toEqual(['buzzard', 'badger']);
+    expect(all.title).toBe('All sightings');
+    expect(all.ids).toEqual(['fox', 'heron']);
   });
 
-  it('shows public state without a publication action', () => {
+  it('leaves out a group with nothing in it', () => {
+    occurrences.set([occurrence('fox', SubmissionStatus.VERIFIED, true)]);
+    fixture.detectChanges();
+
+    expect(groups().map((group) => group.title)).toEqual(['All sightings']);
+  });
+
+  it('labels each sighting with what it needs from its observer', () => {
     occurrences.set([
-      {
-        ...occurrence('public-id', SubmissionStatus.VERIFIED),
-        is_visible: true,
-      },
+      occurrence('a', SubmissionStatus.DRAFT),
+      occurrence('b', SubmissionStatus.IN_REVIEW),
+      occurrence('c', SubmissionStatus.NAME_VERIFIED),
+      occurrence('d', SubmissionStatus.REJECTED),
+      occurrence('e', SubmissionStatus.DELETED),
+      occurrence('f', SubmissionStatus.UNKNOWN),
+      occurrence('g', SubmissionStatus.VERIFIED, true),
+      occurrence('h', SubmissionStatus.GEO_COUNTRY_VERIFIED),
     ]);
     fixture.detectChanges();
 
-    expect(
-      fixture.nativeElement.querySelector('.visibility-chip').textContent,
-    ).toContain('Public');
-    expect(
-      fixture.nativeElement.querySelector('.visibility-chip app-icon'),
-    ).toBeTruthy();
-    expect(
-      fixture.nativeElement.querySelector('.occurrence-item-visibility'),
-    ).toBeNull();
-    expect(fixture.nativeElement.querySelector('.publish-button')).toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('.occurrence-action-row'),
-    ).toBeNull();
+    const pills = Array.from<HTMLElement>(
+      fixture.nativeElement.querySelectorAll('.status-pill'),
+    ).map((pill) => [pill.textContent?.trim(), pill.className.split('--')[1]]);
+    expect(pills).toEqual([
+      ['Not checked', 'warning'],
+      ['Needs a fix', 'danger'],
+      ['Checking', 'info'],
+      ['Checking', 'info'],
+      ['Unavailable', 'quiet'],
+      ['Unavailable', 'quiet'],
+      ['Public', 'public'],
+      ['Private', 'private'],
+    ]);
+  });
+
+  it('shows the scientific name only once verification resolved it', () => {
+    occurrences.set([
+      { ...occurrence('fox', SubmissionStatus.VERIFIED), scientific_name: 'Vulpes vulpes' },
+      occurrence('badger', SubmissionStatus.DRAFT),
+    ]);
+    fixture.detectChanges();
+
+    const names = Array.from<HTMLElement>(
+      fixture.nativeElement.querySelectorAll('.sighting-scientific'),
+    ).map((name) => name.textContent?.trim());
+    expect(names).toEqual(['Vulpes vulpes']);
   });
 
   it('reloads occurrences after validation resolves', () => {
@@ -249,8 +233,8 @@ describe('SubmittedOccurrencesComponent', () => {
     expect(reload).toHaveBeenCalledOnce();
     expect(clearValidationResult).not.toHaveBeenCalled();
     expect(
-      fixture.nativeElement.querySelector('.status-chip').textContent,
-    ).toContain('Continent verified');
+      fixture.nativeElement.querySelector('.status-pill').textContent,
+    ).toContain('Private');
 
     occurrences.set([occurrence('draft-id', SubmissionStatus.NAME_VERIFIED)]);
     occurrencesStatus.set('resolved');
@@ -260,25 +244,16 @@ describe('SubmittedOccurrencesComponent', () => {
     expect(clearValidationResult).toHaveBeenCalledOnce();
     expect(clearValidationResult).toHaveBeenCalledWith(undefined);
     expect(
-      fixture.nativeElement.querySelector('.status-chip').textContent,
-    ).toContain('Name verified');
-  });
-
-  it('reloads the list after visibility changes', () => {
-    occurrences.set([occurrence('verified-id', SubmissionStatus.VERIFIED)]);
-    fixture.detectChanges();
-    reload.mockClear();
-
-    const labels = fixture.debugElement.query(
-      By.directive(OccurrenceStateLabelsComponent),
-    ).componentInstance as OccurrenceStateLabelsComponent;
-    labels.visibilityChanged.emit();
-
-    expect(reload).toHaveBeenCalledOnce();
+      fixture.nativeElement.querySelector('.status-pill').textContent,
+    ).toContain('Checking');
   });
 });
 
-function occurrence(id: string, status: SubmissionStatus): Occurrence {
+function occurrence(
+  id: string,
+  status: SubmissionStatus,
+  isVisible = false,
+): Occurrence {
   return {
     id,
     author: { id: 'scout-id', nickname: 'Scout', image: '', role: 'user' },
@@ -287,7 +262,7 @@ function occurrence(id: string, status: SubmissionStatus): Occurrence {
     confidence: 90,
     observed_at: '2026-08-19T08:00:00Z',
     status,
-    is_visible: false,
+    is_visible: isVisible,
     kingdom: 'Animalia',
     detection_method: 'visual',
     evidence_type: 'photo',

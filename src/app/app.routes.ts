@@ -27,14 +27,14 @@ export const routes: Routes = [
       ),
   },
   {
-    path: "user/occurrence/:id",
+    path: "sightings/:id",
     loadComponent: () =>
       import("../app/features/occurrence/occurrence-view/occurrence-view.component").then(
         ({ OccurrenceViewComponent }) => OccurrenceViewComponent,
       ),
   },
   {
-    path: "user/occurrences",
+    path: "sightings",
     loadComponent: () =>
       import("../app/features/occurrence/occurrences-view/occurrences-view.component").then(
         ({ OccurrencesViewComponent }) => OccurrencesViewComponent,
