@@ -389,6 +389,13 @@
           <context context-type="linenumber">119,122</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="navigationDiscover" datatype="html">
+        <source>Discover</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="navigationSightings" datatype="html">
         <source>Sightings</source>
         <context-group purpose="location">
@@ -460,7 +467,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceLoading" datatype="html">
@@ -488,346 +495,346 @@
         <source>Edit sighting</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">19,20</context>
+          <context context-type="linenumber">22,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMore" datatype="html">
         <source>More</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencePublicSummary" datatype="html">
         <source> Public · anyone can see it </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">40,42</context>
+          <context context-type="linenumber">43,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakingPrivate" datatype="html">
         <source>Making private…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">53,55</context>
+          <context context-type="linenumber">56,58</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">310,312</context>
+          <context context-type="linenumber">318,320</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakePrivate" datatype="html">
         <source>Make private</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">55,57</context>
+          <context context-type="linenumber">58,60</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">312,314</context>
+          <context context-type="linenumber">320,322</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceYourSighting" datatype="html">
         <source>Your sighting</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">66,67</context>
+          <context context-type="linenumber">74,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStatusLabel" datatype="html">
         <source>Status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">87</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceObservationDetails" datatype="html">
         <source> Observation details </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">113,115</context>
+          <context context-type="linenumber">121,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceDetectionMethod" datatype="html">
         <source>Detection method</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">119,120</context>
+          <context context-type="linenumber">127,128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceEvidence" datatype="html">
         <source>Evidence</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">122,123</context>
+          <context context-type="linenumber">130,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceObserverConfidence" datatype="html">
         <source>Observer confidence</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">125,126</context>
+          <context context-type="linenumber">133,134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceHowMany" datatype="html">
         <source>How many</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">128,129</context>
+          <context context-type="linenumber">136,137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceSex" datatype="html">
         <source>Sex</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">133</context>
+          <context context-type="linenumber">141</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceBehaviour" datatype="html">
         <source>Behaviour</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">136,137</context>
+          <context context-type="linenumber">144,145</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceKingdom" datatype="html">
         <source>Kingdom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">139,140</context>
+          <context context-type="linenumber">147,148</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceLocation" datatype="html">
         <source> Location </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">149,151</context>
+          <context context-type="linenumber">157,159</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceVerifying" datatype="html">
         <source>Verifying…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">171,173</context>
+          <context context-type="linenumber">179,181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceVerifyObservation" datatype="html">
         <source>Verify observation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">173,175</context>
+          <context context-type="linenumber">181,183</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">273,275</context>
+          <context context-type="linenumber">281,283</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakePublic" datatype="html">
         <source> Make public </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">184,185</context>
+          <context context-type="linenumber">192,193</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">240,242</context>
+          <context context-type="linenumber">248,250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceEditAndResubmit" datatype="html">
         <source> Edit and re-submit </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">193,195</context>
+          <context context-type="linenumber">201,203</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceVerifyError" datatype="html">
         <source> Verification failed. This observation is still private. Please try again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">198,200</context>
+          <context context-type="linenumber">206,208</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencePublishTitle" datatype="html">
         <source>Make this sighting public?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">208,209</context>
+          <context context-type="linenumber">216,217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencePublishDescription" datatype="html">
         <source> Everyone using Skauz will see this sighting, its details and the place you saw it on the map. You can make it private again at any time. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">213,216</context>
+          <context context-type="linenumber">221,224</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakePublicError" datatype="html">
         <source> Could not make this observation public. It is still private. Please try again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">219,221</context>
+          <context context-type="linenumber">227,229</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencePublishCancel" datatype="html">
         <source> Cancel </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">229,231</context>
+          <context context-type="linenumber">237,239</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">264,266</context>
+          <context context-type="linenumber">272,274</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">301,303</context>
+          <context context-type="linenumber">309,311</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakingPublic" datatype="html">
         <source>Making public…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">238,240</context>
+          <context context-type="linenumber">246,248</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceVerifyTitle" datatype="html">
         <source>Verify this observation?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">250,251</context>
+          <context context-type="linenumber">258,259</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceVerificationExplanation" datatype="html">
         <source> Verification checks the observation’s name and location. It does not make the observation public. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">255,258</context>
+          <context context-type="linenumber">263,266</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceUnpublishTitle" datatype="html">
         <source>Make this sighting private?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">282,283</context>
+          <context context-type="linenumber">290,291</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakePrivateExplanation" datatype="html">
         <source> Make it private to remove it from public view. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">287,289</context>
+          <context context-type="linenumber">295,297</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakePrivateError" datatype="html">
         <source> Could not make this observation private. It is still public. Please try again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">291,293</context>
+          <context context-type="linenumber">299,301</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceNotFound" datatype="html">
         <source>Occurrence not found</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">331,332</context>
+          <context context-type="linenumber">339,340</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceUnavailable" datatype="html">
         <source> This occurrence may have been removed or is unavailable. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">333,337</context>
+          <context context-type="linenumber">341,345</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceNotProvided" datatype="html">
         <source>Not provided</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">153</context>
+          <context context-type="linenumber">167</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStateDraftTitle" datatype="html">
         <source>Not checked yet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStateDraftMessage" datatype="html">
         <source>Start the check when you&apos;re ready. It stays private until you share it.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">249</context>
+          <context context-type="linenumber">281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStateCheckingTitle" datatype="html">
         <source>Checking · <x id="checks" equiv-text="checks"/> of 4</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">256</context>
+          <context context-type="linenumber">288</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStateCheckingMessage" datatype="html">
         <source>Stays private while we check name and place.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">257</context>
+          <context context-type="linenumber">289</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStateRejectedTitle" datatype="html">
         <source>Needs a fix</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">263</context>
+          <context context-type="linenumber">295</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStateRejectedMessage" datatype="html">
         <source>It didn&apos;t pass the checks. Correct the species or move the pin, then save to have it checked again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">264</context>
+          <context context-type="linenumber">296</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStateUnavailableTitle" datatype="html">
         <source>Status unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">271</context>
+          <context context-type="linenumber">303</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStateUnavailableMessage" datatype="html">
         <source>This sighting can&apos;t be shared right now.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">272</context>
+          <context context-type="linenumber">304</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStatePublicTitle" datatype="html">
         <source>Verified · public</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">279</context>
+          <context context-type="linenumber">311</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStatePublicMessage" datatype="html">
         <source>Anyone can see this sighting and its location.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">280</context>
+          <context context-type="linenumber">312</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStatePrivateTitle" datatype="html">
         <source>Verified · private</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">285</context>
+          <context context-type="linenumber">317</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceStatePrivateMessage" datatype="html">
         <source>Ready to share. It stays private until you choose.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">286</context>
+          <context context-type="linenumber">318</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sightingsTitle" datatype="html">
