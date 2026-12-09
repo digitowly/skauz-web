@@ -452,9 +452,13 @@
         <source>Complete</source>
         <target>Abgeschlossen</target>
       </trans-unit>
-      <trans-unit id="5350820591963791796" datatype="html">
-        <source>Not complete</source>
-        <target>Nicht abgeschlossen</target>
+      <trans-unit id="validationStepFailed" datatype="html">
+        <source>Failed</source>
+        <target>Fehlgeschlagen</target>
+      </trans-unit>
+      <trans-unit id="validationStepNotChecked" datatype="html">
+        <source>Not checked</source>
+        <target>Nicht geprüft</target>
       </trans-unit>
       <trans-unit id="8953033926734869941" datatype="html">
         <source>Name</source>
@@ -763,6 +767,186 @@
       <trans-unit id="profileDeleteFailed" datatype="html">
         <source>Your account couldn't be deleted. Please try again.</source>
         <target>Dein Konto konnte nicht gelöscht werden. Bitte versuche es erneut.</target>
+      </trans-unit>
+      <trans-unit id="occurrenceEdit" datatype="html">
+        <source>Edit sighting</source>
+        <target>Sichtung bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceTitle" datatype="html">
+        <source>Edit sighting</source>
+        <target>Sichtung bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceRejected" datatype="html">
+        <source>This sighting didn't pass its checks. Correct the species or move the pin, then save to have it checked again.</source>
+        <target>Diese Sichtung hat die Prüfung nicht bestanden. Korrigiere die Art oder verschiebe die Markierung und speichere, damit sie erneut geprüft wird.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceMovePin" datatype="html">
+        <source>Tap the map to move the pin.</source>
+        <target>Tippe auf die Karte, um die Markierung zu verschieben.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceSave" datatype="html">
+        <source>Save changes</source>
+        <target>Änderungen speichern</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceSaveAndResubmit" datatype="html">
+        <source>Save and re-submit</source>
+        <target>Speichern und erneut einreichen</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceSaving" datatype="html">
+        <source>Saving…</source>
+        <target>Wird gespeichert…</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceSaveFailed" datatype="html">
+        <source>Couldn't save your changes. Please try again.</source>
+        <target>Deine Änderungen konnten nicht gespeichert werden. Bitte versuche es erneut.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceCheckRunning" datatype="html">
+        <source>This sighting is being checked right now. Try again in a moment.</source>
+        <target>Diese Sichtung wird gerade geprüft. Versuche es gleich noch einmal.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceImpactDetails" datatype="html">
+        <source>Only details changed. Its checks and visibility stay as they are.</source>
+        <target>Nur Details geändert. Prüfung und Sichtbarkeit bleiben, wie sie sind.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceImpactDraft" datatype="html">
+        <source>It stays a draft. Start the check when you're ready.</source>
+        <target>Sie bleibt ein Entwurf. Starte die Prüfung, wenn du so weit bist.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceImpactRejected" datatype="html">
+        <source>Change the species or move the pin to have it checked again.</source>
+        <target>Ändere die Art oder verschiebe die Markierung, damit sie erneut geprüft wird.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceImpactRecheck" datatype="html">
+        <source>Species or place changed: it is checked again.</source>
+        <target>Art oder Ort geändert: Sie wird erneut geprüft.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceImpactRecheckAndHide" datatype="html">
+        <source>Species or place changed: it is checked again and stays private until it passes.</source>
+        <target>Art oder Ort geändert: Sie wird erneut geprüft und bleibt privat, bis sie die Prüfung besteht.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceImpactNone" datatype="html">
+        <source>Nothing changed yet.</source>
+        <target>Noch nichts geändert.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceDelete" datatype="html">
+        <source>Delete sighting</source>
+        <target>Sichtung löschen</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceDeleteTitle" datatype="html">
+        <source>Delete this sighting?</source>
+        <target>Diese Sichtung löschen?</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceDeleteDescription" datatype="html">
+        <source>It is removed from your sightings and from the public map. This can't be undone.</source>
+        <target>Sie wird aus deinen Sichtungen und von der öffentlichen Karte entfernt. Das kann nicht rückgängig gemacht werden.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceDeleteCancel" datatype="html">
+        <source>Cancel</source>
+        <target>Abbrechen</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceDeleteConfirm" datatype="html">
+        <source>Delete</source>
+        <target>Löschen</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceDeleteFailed" datatype="html">
+        <source>Couldn't delete this sighting. Please try again.</source>
+        <target>Diese Sichtung konnte nicht gelöscht werden. Bitte versuche es erneut.</target>
+      </trans-unit>
+      <trans-unit id="occurrenceBack" datatype="html">
+        <source>Back to your sightings</source>
+        <target>Zurück zu deinen Sichtungen</target>
+      </trans-unit>
+      <trans-unit id="occurrenceYourSighting" datatype="html">
+        <source>Your sighting</source>
+        <target>Deine Sichtung</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStatusLabel" datatype="html">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="occurrenceHowMany" datatype="html">
+        <source>How many</source>
+        <target>Anzahl</target>
+      </trans-unit>
+      <trans-unit id="occurrenceSex" datatype="html">
+        <source>Sex</source>
+        <target>Geschlecht</target>
+      </trans-unit>
+      <trans-unit id="occurrenceBehaviour" datatype="html">
+        <source>Behaviour</source>
+        <target>Verhalten</target>
+      </trans-unit>
+      <trans-unit id="occurrenceEditAndResubmit" datatype="html">
+        <source>Edit and re-submit</source>
+        <target>Bearbeiten und erneut einreichen</target>
+      </trans-unit>
+      <trans-unit id="occurrencePublishTitle" datatype="html">
+        <source>Make this sighting public?</source>
+        <target>Diese Sichtung öffentlich machen?</target>
+      </trans-unit>
+      <trans-unit id="occurrencePublishDescription" datatype="html">
+        <source>Anyone can see it and its location. You can make it private again at any time.</source>
+        <target>Alle können sie und ihren Ort sehen. Du kannst sie jederzeit wieder privat machen.</target>
+      </trans-unit>
+      <trans-unit id="occurrencePublishCancel" datatype="html">
+        <source>Cancel</source>
+        <target>Abbrechen</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStateDraftTitle" datatype="html">
+        <source>Not checked yet</source>
+        <target>Noch nicht geprüft</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStateDraftMessage" datatype="html">
+        <source>Start the check when you're ready. It stays private until you share it.</source>
+        <target>Starte die Prüfung, wenn du so weit bist. Sie bleibt privat, bis du sie teilst.</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStateCheckingTitle" datatype="html">
+        <source>Checking · <x id="checks" equiv-text="checks"/> of 4</source>
+        <target>Wird geprüft · <x id="checks" equiv-text="checks"/> von 4</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStateCheckingMessage" datatype="html">
+        <source>Stays private while we check name and place.</source>
+        <target>Bleibt privat, während wir Name und Ort prüfen.</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStateRejectedTitle" datatype="html">
+        <source>Needs a fix</source>
+        <target>Muss korrigiert werden</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStateRejectedMessage" datatype="html">
+        <source>It didn't pass the checks. Correct the species or move the pin, then save to have it checked again.</source>
+        <target>Sie hat die Prüfung nicht bestanden. Korrigiere die Art oder verschiebe die Markierung und speichere, damit sie erneut geprüft wird.</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStateUnavailableTitle" datatype="html">
+        <source>Status unavailable</source>
+        <target>Status nicht verfügbar</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStateUnavailableMessage" datatype="html">
+        <source>This sighting can't be shared right now.</source>
+        <target>Diese Sichtung kann gerade nicht geteilt werden.</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStatePublicTitle" datatype="html">
+        <source>Verified · public</source>
+        <target>Geprüft · öffentlich</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStatePublicMessage" datatype="html">
+        <source>Anyone can see this sighting and its location.</source>
+        <target>Alle können diese Sichtung und ihren Ort sehen.</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStatePrivateTitle" datatype="html">
+        <source>Verified · private</source>
+        <target>Geprüft · privat</target>
+      </trans-unit>
+      <trans-unit id="occurrenceStatePrivateMessage" datatype="html">
+        <source>Ready to share. It stays private until you choose.</source>
+        <target>Bereit zum Teilen. Sie bleibt privat, bis du dich entscheidest.</target>
+      </trans-unit>
+      <trans-unit id="occurrenceVerifyTitle" datatype="html">
+        <source>Verify this observation?</source>
+        <target>Diese Beobachtung prüfen?</target>
+      </trans-unit>
+      <trans-unit id="occurrenceUnpublishTitle" datatype="html">
+        <source>Make this sighting private?</source>
+        <target>Diese Sichtung privat machen?</target>
       </trans-unit>
     </body>
   </file>
