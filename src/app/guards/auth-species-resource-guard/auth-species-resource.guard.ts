@@ -18,9 +18,9 @@ export const authSpeciesResourceGuard: CanActivateFn = (route, state) => {
 };
 
 const redirectToHome = (router: Router) => {
-  const homePath = router.parseUrl('/home');
+  const discoverPath = router.parseUrl('/discover');
   return of(
-    new RedirectCommand(homePath, {
+    new RedirectCommand(discoverPath, {
       skipLocationChange: true,
     }),
   );

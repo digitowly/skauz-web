@@ -6,6 +6,7 @@ export type IconName =
   | 'map-arrow'
   | 'user'
   | 'home'
+  | 'discover'
   | 'chevron'
   | 'arrow-link'
   | 'plus'
