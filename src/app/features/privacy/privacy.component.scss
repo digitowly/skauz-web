@@ -1,5 +1,7 @@
 .privacy-view {
   display: flex;
+  // Running text reads best at about 70 characters a line, however wide the page.
+  max-width: 44rem;
   flex-direction: column;
   gap: 2rem;
   line-height: 1.6;

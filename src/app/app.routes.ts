@@ -2,9 +2,9 @@ import { Routes } from "@angular/router";
 import { authSpeciesResourceGuard } from "./guards/auth-species-resource-guard/auth-species-resource.guard";
 
 export const routes: Routes = [
-  { path: "", redirectTo: "home", pathMatch: "full" },
+  { path: "", redirectTo: "discover", pathMatch: "full" },
   {
-    path: "home",
+    path: "discover",
     loadComponent: () =>
       import("../app/features/home/home.component").then(
         ({ HomeComponent }) => HomeComponent,
@@ -27,14 +27,14 @@ export const routes: Routes = [
       ),
   },
   {
-    path: "user/occurrence/:id",
+    path: "sightings/:id",
     loadComponent: () =>
       import("../app/features/occurrence/occurrence-view/occurrence-view.component").then(
         ({ OccurrenceViewComponent }) => OccurrenceViewComponent,
       ),
   },
   {
-    path: "user/occurrences",
+    path: "sightings",
     loadComponent: () =>
       import("../app/features/occurrence/occurrences-view/occurrences-view.component").then(
         ({ OccurrencesViewComponent }) => OccurrencesViewComponent,
