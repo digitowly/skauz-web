@@ -1,10 +1,12 @@
 import {
   Component,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -124,6 +126,14 @@ export class LogOccurrenceModalComponent {
       this.occurrenceForm.description().value() !== ''
     );
   });
+
+  constructor() {
+    // The form can open on a page that never asked for the location.
+    effect(() => {
+      if (this.isOpen() && this.isLoggedIn())
+        untracked(() => this.userLocation.getLocation());
+    });
+  }
 
   setConfidence(event: Event) {
     this.confidence.set(+(event.target as HTMLInputElement).value);
