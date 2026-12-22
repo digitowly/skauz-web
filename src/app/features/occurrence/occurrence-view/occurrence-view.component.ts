@@ -87,6 +87,15 @@ export class OccurrenceViewComponent {
       this.occurrence()?.submitted_name ||
       $localize`:@@occurrenceDetailTitle:Occurrence details`,
   );
+  /** Anyone can open a public sighting, but only its author can change it. */
+  protected readonly isOwner = computed(() => {
+    const profile = this.userProfileService.profileResource;
+    if (!['resolved', 'local', 'reloading'].includes(profile.status())) {
+      return false;
+    }
+    const userId = profile.value()?.user?.id;
+    return !!userId && userId === this.occurrence()?.author?.id;
+  });
   protected readonly SubmissionStatus = SubmissionStatus;
   protected readonly editModalId = 'edit-occurrence';
   protected readonly publishModalId = 'publish-occurrence';
@@ -100,7 +109,7 @@ export class OccurrenceViewComponent {
   );
   protected readonly action = computed<OccurrenceAction>(() => {
     const occurrence = this.occurrence();
-    if (!occurrence) return 'none';
+    if (!occurrence || !this.isOwner()) return 'none';
     if (occurrence.is_visible) return 'unpublish';
     if (this.publicationService.canPublish(occurrence)) return 'publish';
     switch (occurrence.status) {

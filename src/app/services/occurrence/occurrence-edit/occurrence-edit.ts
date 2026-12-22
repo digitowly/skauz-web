@@ -27,6 +27,12 @@ export enum EditImpact {
   RECHECK_AND_HIDE = 'recheck_and_hide',
 }
 
+/** What has to be corrected in the form before it can be saved. */
+export enum EditIssue {
+  WHEN_MISSING = 'when_missing',
+  TIMES_REVERSED = 'times_reversed',
+}
+
 export function editFormFrom(occurrence: Occurrence): OccurrenceEditForm {
   const observed = new Date(occurrence.observed_at);
   const timeStart = `${pad(observed.getHours())}:${pad(observed.getMinutes())}`;
@@ -73,9 +79,11 @@ export function editChanges(
     changes['behavior'] = form.behavior.trim() || null;
   }
   if (form.date !== original.date || form.timeStart !== original.timeStart) {
-    changes['observed_at'] = new Date(
-      `${form.date}T${form.timeStart}:00`,
-    ).toISOString();
+    const observedAt = new Date(`${form.date}T${form.timeStart}:00`);
+    // A cleared date or time input is empty, which is no valid date.
+    if (!Number.isNaN(observedAt.getTime())) {
+      changes['observed_at'] = observedAt.toISOString();
+    }
   }
   if (form.timeStart !== original.timeStart) {
     changes['time_start'] = `${form.timeStart}:00`;
@@ -87,6 +95,21 @@ export function editChanges(
     changes['coordinates'] = { ...form.coordinates };
   }
   return changes;
+}
+
+/** Times that were not touched are left alone, since the backend doesn't check them either. */
+export function editIssue(
+  original: OccurrenceEditForm,
+  form: OccurrenceEditForm,
+): EditIssue | undefined {
+  if (!form.date || !form.timeStart || !form.timeEnd) {
+    return EditIssue.WHEN_MISSING;
+  }
+  const timesChanged =
+    form.timeStart !== original.timeStart || form.timeEnd !== original.timeEnd;
+  return timesChanged && form.timeStart > form.timeEnd
+    ? EditIssue.TIMES_REVERSED
+    : undefined;
 }
 
 /** The backend checks a sighting again only when its name or place changes, and never a draft. */

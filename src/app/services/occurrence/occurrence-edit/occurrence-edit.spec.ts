@@ -3,9 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { Occurrence, SubmissionStatus } from '../occurrence.model';
 import {
   EditImpact,
+  EditIssue,
   editChanges,
   editFormFrom,
   editImpact,
+  editIssue,
   OccurrenceEditForm,
   sendsBackToCheck,
 } from './occurrence-edit';
@@ -151,6 +153,13 @@ describe('editChanges', () => {
     });
   });
 
+  it('leaves the observation time out while the date or start time is cleared', () => {
+    expect(editChanges(original, edited({ date: '' }))).toEqual({});
+    expect(editChanges(original, edited({ timeStart: '' }))).not.toHaveProperty(
+      'observed_at',
+    );
+  });
+
   it('sends a new name and place', () => {
     expect(
       editChanges(
@@ -161,6 +170,31 @@ describe('editChanges', () => {
         }),
       ),
     ).toEqual({ name: 'Badger', coordinates: { latitude: 52, longitude: 13 } });
+  });
+});
+
+describe('editIssue', () => {
+  it('accepts the saved times and an end at the start', () => {
+    expect(editIssue(original, original)).toBeUndefined();
+    expect(
+      editIssue(original, edited({ timeEnd: '08:00' })),
+    ).toBeUndefined();
+  });
+
+  it('needs a date and both times', () => {
+    for (const cleared of [{ date: '' }, { timeStart: '' }, { timeEnd: '' }]) {
+      expect(editIssue(original, edited(cleared))).toBe(EditIssue.WHEN_MISSING);
+    }
+  });
+
+  it('rejects an end before the start, but only once a time was changed', () => {
+    expect(editIssue(original, edited({ timeStart: '09:00' }))).toBe(
+      EditIssue.TIMES_REVERSED,
+    );
+    const reversed = edited({ timeEnd: '07:00' });
+    expect(
+      editIssue(reversed, { ...reversed, behavior: 'Resting' }),
+    ).toBeUndefined();
   });
 });
 

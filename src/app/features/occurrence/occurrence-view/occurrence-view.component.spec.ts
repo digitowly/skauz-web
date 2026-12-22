@@ -40,6 +40,7 @@ describe('OccurrenceViewComponent', () => {
   );
   const clearValidationResult = vi.fn();
   const reloadProfile = vi.fn();
+  const profile = signal<{ user: { id: string } } | null>(null);
   const validate = vi.fn();
   const publish = vi.fn();
   const unpublish = vi.fn();
@@ -59,6 +60,7 @@ describe('OccurrenceViewComponent', () => {
     reload.mockReset();
     reloadOccurrences.mockReset();
     reloadProfile.mockReset();
+    profile.set({ user: { id: 'scout-id' } });
     validate.mockReset();
     publish.mockReset();
     unpublish.mockReset();
@@ -83,7 +85,11 @@ describe('OccurrenceViewComponent', () => {
         {
           provide: UserProfileService,
           useValue: {
-            profileResource: { status: signal('idle'), reload: reloadProfile },
+            profileResource: {
+              status: signal('resolved'),
+              value: profile,
+              reload: reloadProfile,
+            },
           },
         },
         {
@@ -510,6 +516,25 @@ describe('OccurrenceViewComponent', () => {
       .click();
 
     expect(modals.isOpen('edit-occurrence')).toBe(true);
+  });
+
+  it('only shows a public sighting to people who did not log it', () => {
+    for (const reader of [{ user: { id: 'someone-else' } }, null]) {
+      profile.set(reader);
+      occurrenceValue.set(
+        occurrence({ status: SubmissionStatus.VERIFIED, is_visible: true }),
+      );
+      fixture.detectChanges();
+
+      const page: HTMLElement = fixture.nativeElement;
+      expect(page.querySelector('h1')?.textContent).toContain('Red fox');
+      expect(page.querySelector('.eyebrow')?.textContent).toBe('Sighting');
+      expect(page.querySelector('[data-test-id="occurrence-edit"]')).toBeNull();
+      expect(page.querySelector('[data-test-id="occurrence-more"]')).toBeNull();
+      expect(
+        fixture.debugElement.query(By.directive(EditOccurrenceModalComponent)),
+      ).toBeNull();
+    }
   });
 
   it('offers to fix a rejected sighting', () => {

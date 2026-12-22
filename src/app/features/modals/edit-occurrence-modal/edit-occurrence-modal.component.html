@@ -14,10 +14,10 @@
         </p>
       }
 
-      <field-container label="Species" name="species">
+      <field-container label="Species" i18n-label="@@sightingFieldSpecies" name="species">
         <autosuggest
           id="species"
-          placeholder="Search or enter species name"
+          placeholder="Search or enter species name" i18n-placeholder="@@sightingPlaceholderSpecies"
           [disabled]="isBusy()"
           [entries]="speciesEntries()"
           [value]="form().name"
@@ -26,10 +26,10 @@
         />
       </field-container>
 
-      <field-container label="Description" name="description">
+      <field-container label="Description" i18n-label="@@sightingFieldDescription" name="description">
         <textarea
           id="description"
-          placeholder="Describe your observation…"
+          placeholder="Describe your observation…" i18n-placeholder="@@sightingPlaceholderDescription"
           rows="3"
           [value]="form().description"
           [disabled]="isBusy()"
@@ -37,7 +37,7 @@
         ></textarea>
       </field-container>
 
-      <field-container label="When" name="when">
+      <field-container label="When" i18n-label="@@sightingFieldWhen" name="when">
         <div class="when-row">
           <input
             type="date"
@@ -66,7 +66,7 @@
         </div>
       </field-container>
 
-      <field-container label="Certainty" name="confidence">
+      <field-container label="Certainty" i18n-label="@@sightingFieldCertainty" name="confidence">
         <div class="confidence-row">
           <input
             id="confidence"
@@ -83,16 +83,15 @@
       </field-container>
 
       <div class="type-row">
-        <field-container label="Detection type" name="detection_type">
+        <field-container label="Detection type" i18n-label="@@sightingFieldDetectionType" name="detection_type">
           <div class="select-field">
             <select
               id="detection_type"
-              [value]="form().detectionMethod"
               [disabled]="isBusy()"
               (change)="updateFrom('detectionMethod', $event)"
             >
               @for (option of detectionTypeOptions; track option.value) {
-                <option [value]="option.value">{{ option.label }}</option>
+                <option [value]="option.value" [selected]="option.value === form().detectionMethod">{{ option.label }}</option>
               }
             </select>
             <app-icon name="chevron" size="size-small" aria-hidden="true" />
@@ -100,16 +99,15 @@
         </field-container>
 
         @if (form().detectionMethod === "visual") {
-          <field-container label="Evidence type" name="evidence_type">
+          <field-container label="Evidence type" i18n-label="@@sightingFieldEvidenceType" name="evidence_type">
             <div class="select-field">
               <select
                 id="evidence_type"
-                [value]="form().evidenceType"
                 [disabled]="isBusy()"
                 (change)="updateFrom('evidenceType', $event)"
               >
                 @for (option of evidenceTypeOptions; track option.value) {
-                  <option [value]="option.value">{{ option.label }}</option>
+                  <option [value]="option.value" [selected]="option.value === form().evidenceType">{{ option.label }}</option>
                 }
               </select>
               <app-icon name="chevron" size="size-small" aria-hidden="true" />
@@ -117,16 +115,15 @@
           </field-container>
         }
 
-        <field-container label="Quantity" name="quantity">
+        <field-container label="Quantity" i18n-label="@@sightingFieldQuantity" name="quantity">
           <div class="select-field">
             <select
               id="quantity"
-              [value]="form().quantity"
               [disabled]="isBusy()"
               (change)="updateFrom('quantity', $event)"
             >
               @for (option of quantityOptions; track option.value) {
-                <option [value]="option.value">{{ option.label }}</option>
+                <option [value]="option.value" [selected]="option.value === form().quantity">{{ option.label }}</option>
               }
             </select>
             <app-icon name="chevron" size="size-small" aria-hidden="true" />
@@ -134,16 +131,15 @@
         </field-container>
 
         @if (form().quantity === "single") {
-          <field-container label="Sex" name="sex">
+          <field-container label="Sex" i18n-label="@@sightingFieldSex" name="sex">
             <div class="select-field">
               <select
                 id="sex"
-                [value]="form().sex"
                 [disabled]="isBusy()"
                 (change)="updateFrom('sex', $event)"
               >
                 @for (option of sexOptions; track option.value) {
-                  <option [value]="option.value">{{ option.label }}</option>
+                  <option [value]="option.value" [selected]="option.value === form().sex">{{ option.label }}</option>
                 }
               </select>
               <app-icon name="chevron" size="size-small" aria-hidden="true" />
@@ -152,19 +148,20 @@
         }
       </div>
 
-      <field-container label="Behaviour" name="behavior">
+      <field-container label="Behaviour" i18n-label="@@sightingFieldBehaviour" name="behavior">
         <input
           id="behavior"
           type="text"
           class="when-input"
-          placeholder="What was the animal doing? (optional)"
+          maxlength="100"
+          placeholder="What was the animal doing? (optional)" i18n-placeholder="@@sightingPlaceholderBehaviour"
           [value]="form().behavior"
           [disabled]="isBusy()"
           (input)="updateFrom('behavior', $event)"
         />
       </field-container>
 
-      <field-container label="Location" name="location">
+      <field-container label="Location" i18n-label="@@sightingFieldLocation" name="location">
         <div class="location-editor">
           <occurrence-location-map
             [coordinate]="form().coordinates"
@@ -207,28 +204,34 @@
             </p>
           }
           @default {
-            <p class="edit-hint" data-test-id="edit-occurrence-hint">
-              @switch (impact()) {
-                @case (EditImpact.DETAILS_ONLY) {
-                  <ng-container i18n="@@editOccurrenceImpactDetails">Only details changed. Its checks and visibility stay as they are.</ng-container>
+            @if (issue() === EditIssue.WHEN_MISSING) {
+              <p class="status status--error" role="alert" data-test-id="edit-occurrence-issue" i18n="@@editOccurrenceWhenMissing">Enter a date, a start time and an end time.</p>
+            } @else if (issue() === EditIssue.TIMES_REVERSED) {
+              <p class="status status--error" role="alert" data-test-id="edit-occurrence-issue" i18n="@@editOccurrenceTimesReversed">The end time must not be before the start time.</p>
+            } @else {
+              <p class="edit-hint" data-test-id="edit-occurrence-hint">
+                @switch (impact()) {
+                  @case (EditImpact.DETAILS_ONLY) {
+                    <ng-container i18n="@@editOccurrenceImpactDetails">Only details changed. Its checks and visibility stay as they are.</ng-container>
+                  }
+                  @case (EditImpact.DRAFT) {
+                    <ng-container i18n="@@editOccurrenceImpactDraft">It stays a draft. Start the check when you're ready.</ng-container>
+                  }
+                  @case (EditImpact.REJECTED_DETAILS) {
+                    <ng-container i18n="@@editOccurrenceImpactRejected">Change the species or move the pin to have it checked again.</ng-container>
+                  }
+                  @case (EditImpact.RECHECK) {
+                    <ng-container i18n="@@editOccurrenceImpactRecheck">Species or place changed: it is checked again.</ng-container>
+                  }
+                  @case (EditImpact.RECHECK_AND_HIDE) {
+                    <ng-container i18n="@@editOccurrenceImpactRecheckAndHide">Species or place changed: it is checked again and stays private until it passes.</ng-container>
+                  }
+                  @default {
+                    <ng-container i18n="@@editOccurrenceImpactNone">Nothing changed yet.</ng-container>
+                  }
                 }
-                @case (EditImpact.DRAFT) {
-                  <ng-container i18n="@@editOccurrenceImpactDraft">It stays a draft. Start the check when you're ready.</ng-container>
-                }
-                @case (EditImpact.REJECTED_DETAILS) {
-                  <ng-container i18n="@@editOccurrenceImpactRejected">Change the species or move the pin to have it checked again.</ng-container>
-                }
-                @case (EditImpact.RECHECK) {
-                  <ng-container i18n="@@editOccurrenceImpactRecheck">Species or place changed: it is checked again.</ng-container>
-                }
-                @case (EditImpact.RECHECK_AND_HIDE) {
-                  <ng-container i18n="@@editOccurrenceImpactRecheckAndHide">Species or place changed: it is checked again and stays private until it passes.</ng-container>
-                }
-                @default {
-                  <ng-container i18n="@@editOccurrenceImpactNone">Nothing changed yet.</ng-container>
-                }
-              }
-            </p>
+              </p>
+            }
           }
         }
       </div>

@@ -3,6 +3,10 @@ import { authSpeciesResourceGuard } from "./guards/auth-species-resource-guard/a
 
 export const routes: Routes = [
   { path: "", redirectTo: "discover", pathMatch: "full" },
+  // Addresses used before the tabs were renamed.
+  { path: "home", redirectTo: "discover", pathMatch: "full" },
+  { path: "user/occurrences", redirectTo: "sightings", pathMatch: "full" },
+  { path: "user/occurrence/:id", redirectTo: "sightings/:id", pathMatch: "full" },
   {
     path: "discover",
     loadComponent: () =>
