@@ -492,6 +492,10 @@
         <source>Privacy</source>
         <target>Datenschutz</target>
       </trans-unit>
+      <trans-unit id="loginWrongCredentials" datatype="html">
+        <source>Login failed. Please check your email and password.</source>
+        <target>Anmeldung fehlgeschlagen. Bitte prüfe deine E-Mail-Adresse und dein Passwort.</target>
+      </trans-unit>
       <trans-unit id="loginPrivacyNote" datatype="html">
         <source>Curious what we store?</source>
         <target>Neugierig, was wir speichern?</target>

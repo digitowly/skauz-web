@@ -60,6 +60,24 @@ describe('LoginService', () => {
       expect(service.errorMessage()).toBe('Invalid credentials');
     });
 
+    it('should explain a wrong email or password instead of showing the raw error', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValue({
+          ok: false,
+          status: 401,
+          type: 'default',
+          json: async () => ({ error: 'unauthorized' }),
+        }),
+      );
+
+      await service.loginWithEmailAndPassword('test@example.com', 'wrong-password');
+
+      expect(service.errorMessage()).toBe(
+        'Login failed. Please check your email and password.',
+      );
+    });
+
     it('should clear errorMessage when starting a new login attempt', async () => {
       service.errorMessage.set('Previous error');
       vi.stubGlobal(
