@@ -108,6 +108,42 @@ describe('EditOccurrenceModalComponent', () => {
     expect(component.locationLabel()).toBe('52.5200, 13.4050');
   });
 
+  it('shows the saved choices in the dropdowns', async () => {
+    const shown = (id: string) => (query(`#${id}`) as HTMLSelectElement).value;
+
+    await open(
+      occurrence({ evidence_type: 'feather', quantity_estimate: 'single' }),
+    );
+    expect(shown('evidence_type')).toBe('feather');
+    expect(shown('sex')).toBe('female');
+
+    await open(
+      occurrence({ detection_method: 'auditory', quantity_estimate: 'pair' }),
+    );
+    expect(shown('detection_type')).toBe('auditory');
+    expect(shown('quantity')).toBe('pair');
+  });
+
+  it('asks for a cleared date and a possible time range before saving', async () => {
+    const issue = () =>
+      query('[data-test-id="edit-occurrence-issue"]')?.textContent;
+
+    component.updateFrom('date', inputEvent(''));
+    await fixture.whenStable();
+    expect(issue()).toContain('Enter a date');
+    expect(component.canSave()).toBe(false);
+
+    component.update({ date: '2026-08-19', timeStart: '09:00' });
+    await fixture.whenStable();
+    expect(issue()).toContain('must not be before');
+    expect(component.canSave()).toBe(false);
+
+    component.update({ timeEnd: '09:30' });
+    await fixture.whenStable();
+    expect(issue()).toBeUndefined();
+    expect(component.canSave()).toBe(true);
+  });
+
   it('keeps checks for detail changes', async () => {
     component.updateFrom('behavior', inputEvent('Resting'));
     component.updateFrom('confidence', inputEvent('0.4'));
@@ -193,7 +229,7 @@ describe('EditOccurrenceModalComponent', () => {
     update.mockReturnValue(
       throwError(() => new HttpErrorResponse({ status: 400 })),
     );
-    component.update({ timeEnd: '07:00' });
+    component.update({ timeEnd: '09:00' });
 
     await component.save();
 

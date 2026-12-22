@@ -1525,6 +1525,120 @@
           <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="sightingFieldSpecies" datatype="html">
+        <source>Species</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldDescription" datatype="html">
+        <source>Description</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldWhen" datatype="html">
+        <source>When</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldCertainty" datatype="html">
+        <source>Certainty</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldDetectionType" datatype="html">
+        <source>Detection type</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldEvidenceType" datatype="html">
+        <source>Evidence type</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldQuantity" datatype="html">
+        <source>Quantity</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldSex" datatype="html">
+        <source>Sex</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldBehaviour" datatype="html">
+        <source>Behaviour</source>
+      </trans-unit>
+      <trans-unit id="sightingFieldLocation" datatype="html">
+        <source>Location</source>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderSpecies" datatype="html">
+        <source>Search or enter species name</source>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderDescription" datatype="html">
+        <source>Describe your observation…</source>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderBehaviour" datatype="html">
+        <source>What was the animal doing? (optional)</source>
+      </trans-unit>
+      <trans-unit id="editOccurrenceWhenMissing" datatype="html">
+        <source>Enter a date, a start time and an end time.</source>
+      </trans-unit>
+      <trans-unit id="editOccurrenceTimesReversed" datatype="html">
+        <source>The end time must not be before the start time.</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionVisual" datatype="html">
+        <source>Visual</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionAuditory" datatype="html">
+        <source>Auditory</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionCameraTrap" datatype="html">
+        <source>Camera trap</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionAcousticSensor" datatype="html">
+        <source>Acoustic sensor</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionEdna" datatype="html">
+        <source>eDNA</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionNone" datatype="html">
+        <source>None</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionTrack" datatype="html">
+        <source>Track</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionScat" datatype="html">
+        <source>Scat</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionNest" datatype="html">
+        <source>Nest</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionPellet" datatype="html">
+        <source>Pellet</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionFeather" datatype="html">
+        <source>Feather</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionCarcass" datatype="html">
+        <source>Carcass</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionFoodRemains" datatype="html">
+        <source>Food remains</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionBurrow" datatype="html">
+        <source>Burrow</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionSingle" datatype="html">
+        <source>Single</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionPair" datatype="html">
+        <source>Pair</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionSmallGroup" datatype="html">
+        <source>Small group</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionLargeGroup" datatype="html">
+        <source>Large group</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionHerd" datatype="html">
+        <source>Herd</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionFlock" datatype="html">
+        <source>Flock</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionUnknown" datatype="html">
+        <source>Unknown</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionMale" datatype="html">
+        <source>Male</source>
+      </trans-unit>
+      <trans-unit id="sightingOptionFemale" datatype="html">
+        <source>Female</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

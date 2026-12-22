@@ -27,9 +27,11 @@ import {
 import { OccurrenceService } from '../../../services/occurrence/occurrence.service';
 import {
   EditImpact,
+  EditIssue,
   editChanges,
   editFormFrom,
   editImpact,
+  editIssue,
   OccurrenceEditForm,
   sendsBackToCheck,
 } from '../../../services/occurrence/occurrence-edit/occurrence-edit';
@@ -106,6 +108,8 @@ export class EditOccurrenceModalComponent {
     editImpact(this.occurrence(), this.original(), this.form()),
   );
 
+  readonly issue = computed(() => editIssue(this.original(), this.form()));
+
   readonly sendsBackToCheck = computed(() => sendsBackToCheck(this.impact()));
 
   readonly isBusy = computed(
@@ -116,6 +120,7 @@ export class EditOccurrenceModalComponent {
   readonly canSave = computed(
     () =>
       this.impact() !== EditImpact.NO_CHANGES &&
+      this.issue() === undefined &&
       this.form().name.trim() !== '' &&
       !this.isBusy(),
   );
@@ -218,4 +223,5 @@ export class EditOccurrenceModalComponent {
 
   protected readonly EditPhase = EditPhase;
   protected readonly EditImpact = EditImpact;
+  protected readonly EditIssue = EditIssue;
 }

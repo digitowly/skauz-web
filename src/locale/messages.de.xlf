@@ -948,6 +948,250 @@
         <source>Make this sighting private?</source>
         <target>Diese Sichtung privat machen?</target>
       </trans-unit>
+      <trans-unit id="3529690441207961507" datatype="html">
+        <source>Zoom in to scout</source>
+        <target>Zum Suchen hineinzoomen</target>
+      </trans-unit>
+      <trans-unit id="4864204987965144477" datatype="html">
+        <source>Sightings unavailable — tap to retry</source>
+        <target>Sichtungen nicht verfügbar – zum Wiederholen tippen</target>
+      </trans-unit>
+      <trans-unit id="352692018637038442" datatype="html">
+        <source>Decrease lens size</source>
+        <target>Suchkreis verkleinern</target>
+      </trans-unit>
+      <trans-unit id="8511813725749349933" datatype="html">
+        <source>Scout here</source>
+        <target>Hier suchen</target>
+      </trans-unit>
+      <trans-unit id="7303209344018095378" datatype="html">
+        <source>Scout</source>
+        <target>Suchen</target>
+      </trans-unit>
+      <trans-unit id="2010702474604620466" datatype="html">
+        <source>Increase lens size</source>
+        <target>Suchkreis vergrößern</target>
+      </trans-unit>
+      <trans-unit id="3724591343089785757" datatype="html">
+        <source>Hello, <x id="INTERPOLATION" equiv-text="{{ profile()?.user?.nickname }}"/></source>
+        <target>Hallo, <x id="INTERPOLATION" equiv-text="{{ profile()?.user?.nickname }}"/></target>
+      </trans-unit>
+      <trans-unit id="6348109071651975687" datatype="html">
+        <source> This app is in early development. Some features may be missing or incomplete. </source>
+        <target> Diese App befindet sich in einer frühen Entwicklungsphase. Einige Funktionen können fehlen oder unvollständig sein. </target>
+      </trans-unit>
+      <trans-unit id="navigationDiscover" datatype="html">
+        <source>Discover</source>
+        <target>Entdecken</target>
+      </trans-unit>
+      <trans-unit id="navigationSightings" datatype="html">
+        <source>Sightings</source>
+        <target>Sichtungen</target>
+      </trans-unit>
+      <trans-unit id="occurrenceBar" datatype="html">
+        <source>Sighting</source>
+        <target>Sichtung</target>
+      </trans-unit>
+      <trans-unit id="occurrenceMore" datatype="html">
+        <source>More</source>
+        <target>Mehr</target>
+      </trans-unit>
+      <trans-unit id="occurrencePublicSummary" datatype="html">
+        <source> Public · anyone can see it </source>
+        <target> Öffentlich · für alle sichtbar </target>
+      </trans-unit>
+      <trans-unit id="sightingsTitle" datatype="html">
+        <source>Sightings</source>
+        <target>Sichtungen</target>
+      </trans-unit>
+      <trans-unit id="sightingsLog" datatype="html">
+        <source>Log</source>
+        <target>Erfassen</target>
+      </trans-unit>
+      <trans-unit id="sightingsNeedsYou" datatype="html">
+        <source>Needs you</source>
+        <target>Braucht dich</target>
+      </trans-unit>
+      <trans-unit id="sightingsAll" datatype="html">
+        <source> All sightings </source>
+        <target> Alle Sichtungen </target>
+      </trans-unit>
+      <trans-unit id="sightingsStatusNotChecked" datatype="html">
+        <source>Not checked</source>
+        <target>Nicht geprüft</target>
+      </trans-unit>
+      <trans-unit id="sightingsStatusChecking" datatype="html">
+        <source>Checking</source>
+        <target>Wird geprüft</target>
+      </trans-unit>
+      <trans-unit id="sightingsStatusNeedsFix" datatype="html">
+        <source>Needs a fix</source>
+        <target>Korrektur nötig</target>
+      </trans-unit>
+      <trans-unit id="sightingsStatusUnavailable" datatype="html">
+        <source>Unavailable</source>
+        <target>Nicht verfügbar</target>
+      </trans-unit>
+      <trans-unit id="sightingsStatusPublic" datatype="html">
+        <source>Public</source>
+        <target>Öffentlich</target>
+      </trans-unit>
+      <trans-unit id="sightingsStatusPrivate" datatype="html">
+        <source>Private</source>
+        <target>Privat</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldSpecies" datatype="html">
+        <source>Species</source>
+        <target>Art</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldDescription" datatype="html">
+        <source>Description</source>
+        <target>Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldWhen" datatype="html">
+        <source>When</source>
+        <target>Wann</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldCertainty" datatype="html">
+        <source>Certainty</source>
+        <target>Sicherheit</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldDetectionType" datatype="html">
+        <source>Detection type</source>
+        <target>Beobachtungsmethode</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldEvidenceType" datatype="html">
+        <source>Evidence type</source>
+        <target>Nachweis</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldQuantity" datatype="html">
+        <source>Quantity</source>
+        <target>Anzahl</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldSex" datatype="html">
+        <source>Sex</source>
+        <target>Geschlecht</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldBehaviour" datatype="html">
+        <source>Behaviour</source>
+        <target>Verhalten</target>
+      </trans-unit>
+      <trans-unit id="sightingFieldLocation" datatype="html">
+        <source>Location</source>
+        <target>Ort</target>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderSpecies" datatype="html">
+        <source>Search or enter species name</source>
+        <target>Art suchen oder eingeben</target>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderDescription" datatype="html">
+        <source>Describe your observation…</source>
+        <target>Beschreibe deine Beobachtung…</target>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderBehaviour" datatype="html">
+        <source>What was the animal doing? (optional)</source>
+        <target>Was hat das Tier gemacht? (optional)</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceWhenMissing" datatype="html">
+        <source>Enter a date, a start time and an end time.</source>
+        <target>Gib Datum, Startzeit und Endzeit an.</target>
+      </trans-unit>
+      <trans-unit id="editOccurrenceTimesReversed" datatype="html">
+        <source>The end time must not be before the start time.</source>
+        <target>Die Endzeit darf nicht vor der Startzeit liegen.</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionVisual" datatype="html">
+        <source>Visual</source>
+        <target>Gesehen</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionAuditory" datatype="html">
+        <source>Auditory</source>
+        <target>Gehört</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionCameraTrap" datatype="html">
+        <source>Camera trap</source>
+        <target>Kamerafalle</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionAcousticSensor" datatype="html">
+        <source>Acoustic sensor</source>
+        <target>Akustischer Sensor</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionEdna" datatype="html">
+        <source>eDNA</source>
+        <target>eDNA</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionNone" datatype="html">
+        <source>None</source>
+        <target>Keiner</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionTrack" datatype="html">
+        <source>Track</source>
+        <target>Spur</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionScat" datatype="html">
+        <source>Scat</source>
+        <target>Kot</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionNest" datatype="html">
+        <source>Nest</source>
+        <target>Nest</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionPellet" datatype="html">
+        <source>Pellet</source>
+        <target>Gewölle</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionFeather" datatype="html">
+        <source>Feather</source>
+        <target>Feder</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionCarcass" datatype="html">
+        <source>Carcass</source>
+        <target>Totfund</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionFoodRemains" datatype="html">
+        <source>Food remains</source>
+        <target>Fraßspuren</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionBurrow" datatype="html">
+        <source>Burrow</source>
+        <target>Bau</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionSingle" datatype="html">
+        <source>Single</source>
+        <target>Einzeltier</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionPair" datatype="html">
+        <source>Pair</source>
+        <target>Paar</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionSmallGroup" datatype="html">
+        <source>Small group</source>
+        <target>Kleine Gruppe</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionLargeGroup" datatype="html">
+        <source>Large group</source>
+        <target>Große Gruppe</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionHerd" datatype="html">
+        <source>Herd</source>
+        <target>Herde</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionFlock" datatype="html">
+        <source>Flock</source>
+        <target>Schwarm</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionUnknown" datatype="html">
+        <source>Unknown</source>
+        <target>Unbekannt</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionMale" datatype="html">
+        <source>Male</source>
+        <target>Männlich</target>
+      </trans-unit>
+      <trans-unit id="sightingOptionFemale" datatype="html">
+        <source>Female</source>
+        <target>Weiblich</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

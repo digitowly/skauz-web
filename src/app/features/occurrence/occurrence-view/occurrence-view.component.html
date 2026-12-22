@@ -15,50 +15,52 @@
           {{ pageTitle() }}
         </span>
         <div class="detail-bar__actions">
-          <button
-            class="icon-button"
-            type="button"
-            data-test-id="occurrence-edit"
-            aria-label="Edit sighting"
-            i18n-aria-label="@@occurrenceEdit"
-            (click)="openEdit()"
-          >
-            <app-icon name="pencil" size="size-small" aria-hidden="true" />
-          </button>
-          @if (occurrence.is_visible) {
-            <!-- Taking a public sighting back is rare, so it waits in this menu; sharing is the page's own action. -->
+          @if (isOwner()) {
             <button
-              class="icon-button sharing-trigger"
+              class="icon-button"
               type="button"
-              data-test-id="occurrence-more"
-              popovertarget="sharing-menu"
-              aria-haspopup="menu"
-              aria-label="More"
-              i18n-aria-label="@@occurrenceMore"
+              data-test-id="occurrence-edit"
+              aria-label="Edit sighting"
+              i18n-aria-label="@@occurrenceEdit"
+              (click)="openEdit()"
             >
-              <app-icon name="more" size="size-small" aria-hidden="true" />
+              <app-icon name="pencil" size="size-small" aria-hidden="true" />
             </button>
-            <div id="sharing-menu" class="sharing-menu" popover role="menu">
-              <p class="sharing-menu__summary" data-test-id="occurrence-visibility" i18n="@@occurrencePublicSummary">
-                Public · anyone can see it
-              </p>
+            @if (occurrence.is_visible) {
+              <!-- Taking a public sighting back is rare, so it waits in this menu; sharing is the page's own action. -->
               <button
+                class="icon-button sharing-trigger"
                 type="button"
-                role="menuitem"
-                data-test-id="occurrence-unpublish"
+                data-test-id="occurrence-more"
                 popovertarget="sharing-menu"
-                popovertargetaction="hide"
-                [disabled]="publicationService.isLoading()"
-                (click)="askToUnpublish()"
+                aria-haspopup="menu"
+                aria-label="More"
+                i18n-aria-label="@@occurrenceMore"
               >
-                <app-icon name="eye-closed" size="size-small" aria-hidden="true" />
-                @if (publicationService.isUnpublishing(occurrence.id)) {
-                  <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
-                } @else {
-                  <span i18n="@@occurrenceMakePrivate">Make private</span>
-                }
+                <app-icon name="more" size="size-small" aria-hidden="true" />
               </button>
-            </div>
+              <div id="sharing-menu" class="sharing-menu" popover role="menu">
+                <p class="sharing-menu__summary" data-test-id="occurrence-visibility" i18n="@@occurrencePublicSummary">
+                  Public · anyone can see it
+                </p>
+                <button
+                  type="button"
+                  role="menuitem"
+                  data-test-id="occurrence-unpublish"
+                  popovertarget="sharing-menu"
+                  popovertargetaction="hide"
+                  [disabled]="publicationService.isLoading()"
+                  (click)="askToUnpublish()"
+                >
+                  <app-icon name="eye-closed" size="size-small" aria-hidden="true" />
+                  @if (publicationService.isUnpublishing(occurrence.id)) {
+                    <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
+                  } @else {
+                    <span i18n="@@occurrenceMakePrivate">Make private</span>
+                  }
+                </button>
+              </div>
+            }
           }
         </div>
       </nav>
@@ -71,7 +73,11 @@
       <header class="occurrence-summary">
         <div class="occurrence-summary__title">
           <div class="occurrence-summary__text">
-            <span class="eyebrow" i18n="@@occurrenceYourSighting">Your sighting</span>
+            @if (isOwner()) {
+              <span class="eyebrow" i18n="@@occurrenceYourSighting">Your sighting</span>
+            } @else {
+              <span class="eyebrow" i18n="@@occurrenceBar">Sighting</span>
+            }
             <h1 #title>{{ pageTitle() }}</h1>
             @if (occurrence.scientific_name) {
               <p class="scientific-name">{{ occurrence.scientific_name }}</p>
@@ -210,126 +216,128 @@
         </div>
       }
 
-      <app-modal
-        modalType="compact"
-        [modalId]="publishModalId"
-        title="Make this sighting public?"
-        i18n-title="@@occurrencePublishTitle"
-      >
-        <div class="confirm-dialog">
-          <p i18n="@@occurrencePublishDescription">
-            Everyone using Skauz will see this sighting, its details and the
-            place you saw it on the map. You can make it private again at any
-            time.
-          </p>
-          @if (publicationService.hasPublishError(occurrence.id)) {
-            <p class="action-error" role="alert" i18n="@@occurrenceMakePublicError">
-              Could not make this observation public. It is still private.
-              Please try again.
+      @if (isOwner()) {
+        <app-modal
+          modalType="compact"
+          [modalId]="publishModalId"
+          title="Make this sighting public?"
+          i18n-title="@@occurrencePublishTitle"
+        >
+          <div class="confirm-dialog">
+            <p i18n="@@occurrencePublishDescription">
+              Everyone using Skauz will see this sighting, its details and the
+              place you saw it on the map. You can make it private again at any
+              time.
             </p>
-          }
-          <div class="confirm-dialog__actions">
-            <button
-              class="btn-secondary"
-              (click)="closeDialog(publishModalId)"
-              i18n="@@occurrencePublishCancel"
-            >
-              Cancel
-            </button>
-            <button
-              class="btn-primary"
-              data-test-id="occurrence-publish-confirm"
-              [disabled]="publicationService.isLoading()"
-              (click)="publish()"
-            >
-              @if (publicationService.isPublishing(occurrence.id)) {
-                <span role="status" i18n="@@occurrenceMakingPublic">Making public…</span>
-              } @else {
-                <span i18n="@@occurrenceMakePublic">Make public</span>
-              }
-            </button>
+            @if (publicationService.hasPublishError(occurrence.id)) {
+              <p class="action-error" role="alert" i18n="@@occurrenceMakePublicError">
+                Could not make this observation public. It is still private.
+                Please try again.
+              </p>
+            }
+            <div class="confirm-dialog__actions">
+              <button
+                class="btn-secondary"
+                (click)="closeDialog(publishModalId)"
+                i18n="@@occurrencePublishCancel"
+              >
+                Cancel
+              </button>
+              <button
+                class="btn-primary"
+                data-test-id="occurrence-publish-confirm"
+                [disabled]="publicationService.isLoading()"
+                (click)="publish()"
+              >
+                @if (publicationService.isPublishing(occurrence.id)) {
+                  <span role="status" i18n="@@occurrenceMakingPublic">Making public…</span>
+                } @else {
+                  <span i18n="@@occurrenceMakePublic">Make public</span>
+                }
+              </button>
+            </div>
           </div>
-        </div>
-      </app-modal>
+        </app-modal>
 
-      <app-modal
-        modalType="compact"
-        [modalId]="verifyModalId"
-        title="Verify this observation?"
-        i18n-title="@@occurrenceVerifyTitle"
-      >
-        <div class="confirm-dialog">
-          <p i18n="@@occurrenceVerificationExplanation">
-            Verification checks the observation’s name and location. It does
-            not make the observation public.
-          </p>
-          <div class="confirm-dialog__actions">
-            <button
-              class="btn-secondary"
-              (click)="closeDialog(verifyModalId)"
-              i18n="@@occurrencePublishCancel"
-            >
-              Cancel
-            </button>
-            <button
-              class="btn-primary"
-              data-test-id="occurrence-verify-confirm"
-              [disabled]="validationService.resource.isLoading()"
-              (click)="verify()"
-              i18n="@@occurrenceVerifyObservation"
-            >
-              Verify observation
-            </button>
-          </div>
-        </div>
-      </app-modal>
-
-      <app-modal
-        modalType="compact"
-        [modalId]="unpublishModalId"
-        title="Make this sighting private?"
-        i18n-title="@@occurrenceUnpublishTitle"
-      >
-        <div class="confirm-dialog">
-          <p i18n="@@occurrenceMakePrivateExplanation">
-            Make it private to remove it from public view.
-          </p>
-          @if (publicationService.hasUnpublishError(occurrence.id)) {
-            <p class="action-error" role="alert" i18n="@@occurrenceMakePrivateError">
-              Could not make this observation private. It is still public.
-              Please try again.
+        <app-modal
+          modalType="compact"
+          [modalId]="verifyModalId"
+          title="Verify this observation?"
+          i18n-title="@@occurrenceVerifyTitle"
+        >
+          <div class="confirm-dialog">
+            <p i18n="@@occurrenceVerificationExplanation">
+              Verification checks the observation’s name and location. It does
+              not make the observation public.
             </p>
-          }
-          <div class="confirm-dialog__actions">
-            <button
-              class="btn-secondary"
-              (click)="closeDialog(unpublishModalId)"
-              i18n="@@occurrencePublishCancel"
-            >
-              Cancel
-            </button>
-            <button
-              class="btn-primary"
-              data-test-id="occurrence-unpublish-confirm"
-              [disabled]="publicationService.isLoading()"
-              (click)="unpublish()"
-            >
-              @if (publicationService.isUnpublishing(occurrence.id)) {
-                <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
-              } @else {
-                <span i18n="@@occurrenceMakePrivate">Make private</span>
-              }
-            </button>
+            <div class="confirm-dialog__actions">
+              <button
+                class="btn-secondary"
+                (click)="closeDialog(verifyModalId)"
+                i18n="@@occurrencePublishCancel"
+              >
+                Cancel
+              </button>
+              <button
+                class="btn-primary"
+                data-test-id="occurrence-verify-confirm"
+                [disabled]="validationService.resource.isLoading()"
+                (click)="verify()"
+                i18n="@@occurrenceVerifyObservation"
+              >
+                Verify observation
+              </button>
+            </div>
           </div>
-        </div>
-      </app-modal>
+        </app-modal>
 
-      <edit-occurrence-modal
-        [modalId]="editModalId"
-        [occurrence]="occurrence"
-        (saved)="reloadAfterEdit()"
-        (deleted)="leaveAfterDelete()"
-      />
+        <app-modal
+          modalType="compact"
+          [modalId]="unpublishModalId"
+          title="Make this sighting private?"
+          i18n-title="@@occurrenceUnpublishTitle"
+        >
+          <div class="confirm-dialog">
+            <p i18n="@@occurrenceMakePrivateExplanation">
+              Make it private to remove it from public view.
+            </p>
+            @if (publicationService.hasUnpublishError(occurrence.id)) {
+              <p class="action-error" role="alert" i18n="@@occurrenceMakePrivateError">
+                Could not make this observation private. It is still public.
+                Please try again.
+              </p>
+            }
+            <div class="confirm-dialog__actions">
+              <button
+                class="btn-secondary"
+                (click)="closeDialog(unpublishModalId)"
+                i18n="@@occurrencePublishCancel"
+              >
+                Cancel
+              </button>
+              <button
+                class="btn-primary"
+                data-test-id="occurrence-unpublish-confirm"
+                [disabled]="publicationService.isLoading()"
+                (click)="unpublish()"
+              >
+                @if (publicationService.isUnpublishing(occurrence.id)) {
+                  <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
+                } @else {
+                  <span i18n="@@occurrenceMakePrivate">Make private</span>
+                }
+              </button>
+            </div>
+          </div>
+        </app-modal>
+
+        <edit-occurrence-modal
+          [modalId]="editModalId"
+          [occurrence]="occurrence"
+          (saved)="reloadAfterEdit()"
+          (deleted)="leaveAfterDelete()"
+        />
+      }
     </article>
   } @else {
     <div class="page-state page-state-empty">
