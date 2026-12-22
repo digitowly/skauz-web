@@ -27,6 +27,12 @@ export class LoginService {
       window.location.href = '/user';
     } else {
       this.isLoginSuccessful.set(false);
+      if (res.status === 401) {
+        this.errorMessage.set(
+          $localize`:@@loginWrongCredentials:Login failed. Please check your email and password.`,
+        );
+        return;
+      }
       const body = await res.json().catch(() => ({}));
       this.errorMessage.set(body?.error || 'Login failed');
     }
