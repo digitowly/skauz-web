@@ -1,7 +1,7 @@
 <ng-template #visibilitySummary>
   <span class="visibility-symbol" aria-hidden="true">
     <app-icon
-      [name]="occurrence().is_visible ? 'eye-open' : 'eye-closed'"
+      [name]="occurrence().is_visible ? 'eye' : 'eye_off'"
       size="size-medium"
     />
   </span>
@@ -153,7 +153,7 @@
         [disabled]="publicationService.isLoading()"
         (click)="updateVisibility()"
       >
-        <app-icon name="eye-closed" size="size-small" aria-hidden="true" />
+        <app-icon name="eye_off" size="size-small" aria-hidden="true" />
         @if (publicationService.isUnpublishing(occurrence().id)) {
           <span role="status" i18n="@@occurrenceMakingPrivate"
             >Making private…</span
@@ -176,7 +176,7 @@
         [disabled]="publicationService.isLoading()"
         (click)="updateVisibility()"
       >
-        <app-icon name="eye-open" size="size-small" aria-hidden="true" />
+        <app-icon name="eye" size="size-small" aria-hidden="true" />
         @if (publicationService.isPublishing(occurrence().id)) {
           <span role="status" i18n="@@occurrenceMakingPublic"
             >Making public…</span

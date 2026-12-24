@@ -52,7 +52,7 @@ describe('OccurrenceValidationIndicatorsComponent', () => {
     ).toHaveLength(2);
     expect(
       fixture.nativeElement.querySelectorAll(
-        '.validation-step:not(.validation-step--complete) app-icon[name="cross"]',
+        '.validation-step:not(.validation-step--complete) app-icon[name="close"]',
       ),
     ).toHaveLength(2);
   });

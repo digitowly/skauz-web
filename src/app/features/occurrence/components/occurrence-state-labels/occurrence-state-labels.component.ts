@@ -101,7 +101,7 @@ export class OccurrenceStateLabelsComponent {
         return 'clock';
       case SubmissionStatus.REJECTED:
       case SubmissionStatus.DELETED:
-        return 'cross';
+        return 'close';
       default:
         return 'check';
     }
