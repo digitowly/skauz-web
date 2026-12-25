@@ -46,7 +46,9 @@ export interface Occurrence {
   evidence_type: string;
   quantity_estimate?: string | null;
   sex?: string | null;
+  life_stage?: string | null;
   behavior?: string | null;
+  is_captive?: boolean | null;
   time_start?: string;
   time_end?: string;
   coordinates: { latitude: number; longitude: number };

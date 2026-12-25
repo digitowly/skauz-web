@@ -1,0 +1,30 @@
+:host {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  color: var(--color-warning-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+:host([data-state="verified"]) {
+  color: var(--color-success);
+}
+
+:host([data-state="needs-fix"]) {
+  color: var(--color-error);
+}
+
+:host([data-state="unavailable"]) {
+  color: var(--color-text-muted);
+}
+
+span {
+  font-size: inherit;
+}

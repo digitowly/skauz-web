@@ -7,205 +7,177 @@
     </div>
   } @else if (occurrence(); as occurrence) {
     <article class="occurrence-detail">
-      <nav class="detail-bar" aria-label="Sighting" i18n-aria-label="@@occurrenceBar">
-        <button class="icon-button" type="button" data-test-id="occurrence-back" aria-label="Back" i18n-aria-label="@@occurrenceBack" (click)="goBack()">
-          <app-icon class="back-chevron" name="chevron" size="size-small" aria-hidden="true" />
+      <div class="place">
+        <occurrence-location-map [still]="true" [coordinate]="occurrence.coordinates" />
+        <button
+          class="back-button"
+          type="button"
+          data-test-id="occurrence-back"
+          aria-label="Back"
+          i18n-aria-label="@@occurrenceBack"
+          (click)="goBack()"
+        >
+          <app-icon name="back" size="size-regular" aria-hidden="true" />
         </button>
-        <span class="detail-bar__title" data-test-id="occurrence-bar-title" [class.is-shown]="titleScrolledAway()" [attr.aria-hidden]="!titleScrolledAway()">
-          {{ pageTitle() }}
-        </span>
-        <div class="detail-bar__actions">
-          @if (isOwner()) {
-            <button
-              class="icon-button"
-              type="button"
-              data-test-id="occurrence-edit"
-              aria-label="Edit sighting"
-              i18n-aria-label="@@occurrenceEdit"
-              (click)="openEdit()"
-            >
-              <app-icon name="pencil" size="size-small" aria-hidden="true" />
-            </button>
-            @if (occurrence.is_visible) {
-              <!-- Taking a public sighting back is rare, so it waits in this menu; sharing is the page's own action. -->
-              <button
-                class="icon-button sharing-trigger"
-                type="button"
-                data-test-id="occurrence-more"
-                popovertarget="sharing-menu"
-                aria-haspopup="menu"
-                aria-label="More"
-                i18n-aria-label="@@occurrenceMore"
-              >
-                <app-icon name="more" size="size-small" aria-hidden="true" />
-              </button>
-              <div id="sharing-menu" class="sharing-menu" popover role="menu">
-                <p class="sharing-menu__summary" data-test-id="occurrence-visibility" i18n="@@occurrencePublicSummary">
-                  Public · anyone can see it
-                </p>
-                <button
-                  type="button"
-                  role="menuitem"
-                  data-test-id="occurrence-unpublish"
-                  popovertarget="sharing-menu"
-                  popovertargetaction="hide"
-                  [disabled]="publicationService.isLoading()"
-                  (click)="askToUnpublish()"
-                >
-                  <app-icon name="eye_off" size="size-small" aria-hidden="true" />
-                  @if (publicationService.isUnpublishing(occurrence.id)) {
-                    <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
-                  } @else {
-                    <span i18n="@@occurrenceMakePrivate">Make private</span>
-                  }
-                </button>
-              </div>
-            }
-          }
-        </div>
-      </nav>
-
-      <!-- Holds the place of the photo of the animal the page will lead with. -->
-      <div class="header-image" data-test-id="occurrence-header-image" aria-hidden="true">
-        <app-icon name="binoculars" size="size-large" />
       </div>
 
-      <header class="occurrence-summary">
-        <div class="occurrence-summary__title">
-          <div class="occurrence-summary__text">
-            @if (isOwner()) {
-              <span class="eyebrow" i18n="@@occurrenceYourSighting">Your sighting</span>
-            } @else {
-              <span class="eyebrow" i18n="@@occurrenceBar">Sighting</span>
-            }
-            <h1 #title>{{ pageTitle() }}</h1>
-            @if (occurrence.scientific_name) {
-              <p class="scientific-name">{{ occurrence.scientific_name }}</p>
-            }
+      <div class="record">
+        <div class="tags" data-test-id="occurrence-tags">
+          @if (isOwner()) {
+            <span class="tag" i18n="@@sightingYours">Yours</span>
+          } @else {
+            <span class="tag">Skauz</span>
+          }
+          <sighting-tag [state]="state()!" />
+          @if (occurrence.is_visible) {
+            <span class="tag" data-test-id="occurrence-public">
+              <app-icon name="globe" size="size-xsmall" aria-hidden="true" />
+              <ng-container i18n="@@sightingsStatusPublic">Public</ng-container>
+            </span>
+          }
+        </div>
+
+        <h1>{{ pageTitle() }}</h1>
+        <p class="when">
+          <time [attr.datetime]="occurrence.observed_at"
+            >{{ occurrence.observed_at | date: "mediumDate" }}, {{ observedTime() }}</time
+          >
+        </p>
+
+        @if (state() === "needs-fix" && isOwner()) {
+          <section class="fix" role="note">
+            <h2>
+              <app-icon name="warning" size="size-small" aria-hidden="true" />
+              <span i18n="@@sightingFixTitle">This sighting needs a fix</span>
+            </h2>
+            <p i18n="@@sightingFixReason">
+              Skauz doesn't know this animal from this part of the world.
+              Is it the right animal, and is the place right on the map?
+            </p>
+            <button
+              class="btn-primary"
+              type="button"
+              data-test-id="occurrence-fix"
+              (click)="openEdit()"
+              i18n="@@sightingFix"
+            >
+              Fix sighting
+            </button>
+          </section>
+        }
+
+        <div class="observer">
+          <span class="avatar" aria-hidden="true">{{ observerName().charAt(0) }}</span>
+          <div>
+            <strong>{{ observerName() }}</strong>
+            <span data-test-id="occurrence-visibility">{{ visibility() }}</span>
           </div>
         </div>
-        <p class="meta">
-          <time [attr.datetime]="occurrence.observed_at">{{ occurrence.observed_at | date: "mediumDate" }} ·
-            {{ occurrence.observed_at | date: "shortTime" }}</time
-          >
-          @if (occurrence.quantity_estimate) {
-            · {{ displayValue(occurrence.quantity_estimate) }}
-          }
-        </p>
-      </header>
 
-      @if (status(); as status) {
-        <section
-          class="status-block status-block--{{ status.tone }} area-status"
-          aria-label="Status"
-          i18n-aria-label="@@occurrenceStatusLabel"
-          data-test-id="occurrence-status"
-        >
-          <div class="status-block__head">
-            <span class="status-block__dot" aria-hidden="true"></span>
-            <strong>{{ status.title }}</strong>
-          </div>
-          <p>{{ status.message }}</p>
-          @if (status.showsChecks) {
-            <occurrence-validation-indicators
-              class="status-block__checks"
-              [status]="occurrence.status"
-              [failed]="status.tone === 'danger'"
-            />
-          }
-        </section>
-      }
-
-      <section
-        class="detail-section area-details"
-        aria-labelledby="observation-details-heading"
-      >
-        <h2
-          id="observation-details-heading"
-          i18n="@@occurrenceObservationDetails"
-        >
-          Observation details
-        </h2>
         @if (occurrence.description?.trim()) {
           <p class="occurrence-description">{{ occurrence.description }}</p>
         }
+
+        <h2 i18n="@@sightingObservation">Observation</h2>
         <dl class="facts">
-          <dt i18n="@@occurrenceDetectionMethod">Detection method</dt>
-          <dd>{{ displayValue(occurrence.detection_method) }}</dd>
-          @if (occurrence.detection_method === "visual") {
-            <dt i18n="@@occurrenceEvidence">Evidence</dt>
-            <dd>{{ displayValue(occurrence.evidence_type) }}</dd>
+          @for (fact of facts(); track fact.label) {
+            <div [class.is-wide]="fact.value.length > 22">
+              <dt>{{ fact.label }}</dt>
+              <dd>
+                @if (fact.icon; as icon) {
+                  <app-icon [name]="icon" size="size-small" aria-hidden="true" />
+                }
+                <span>{{ fact.value }}</span>
+              </dd>
+            </div>
           }
-          <dt i18n="@@occurrenceObserverConfidence">Observer confidence</dt>
-          <dd>{{ confidencePercentage() }}%</dd>
-          @if (occurrence.quantity_estimate) {
-            <dt i18n="@@occurrenceHowMany">How many</dt>
-            <dd>{{ displayValue(occurrence.quantity_estimate) }}</dd>
-          }
-          @if (occurrence.sex && occurrence.sex !== "unknown") {
-            <dt i18n="@@occurrenceSex">Sex</dt>
-            <dd>{{ displayValue(occurrence.sex) }}</dd>
-          }
-          @if (occurrence.behavior?.trim()) {
-            <dt i18n="@@occurrenceBehaviour">Behaviour</dt>
-            <dd>{{ occurrence.behavior }}</dd>
-          }
-          <dt i18n="@@occurrenceKingdom">Kingdom</dt>
-          <dd>{{ displayValue(occurrence.kingdom) }}</dd>
         </dl>
-      </section>
 
-      <section
-        class="detail-section area-location"
-        aria-labelledby="occurrence-location-heading"
-      >
-        <h2 id="occurrence-location-heading" i18n="@@occurrenceLocation">
-          Location
-        </h2>
-        <occurrence-location-map
-          [class.location-failed]="occurrence.status === SubmissionStatus.REJECTED"
-          [coordinate]="occurrence.coordinates"
-        />
-        <p class="meta">
-          {{ occurrence.coordinates.latitude }},
-          {{ occurrence.coordinates.longitude }}
+        <h2 i18n="@@sightingChecks">Checks</h2>
+        @if (state() === "verified" || state() === "checking") {
+          <occurrence-validation-indicators [status]="occurrence.status" />
+        }
+        <p class="hint" data-test-id="occurrence-checks">{{ checksExplained() }}</p>
+
+        <h2 i18n="@@occurrenceLocation">Location</h2>
+        <p class="coordinates">
+          {{ coordinates() }}
         </p>
-      </section>
 
-      @if (action() === "verify" || action() === "fix" || action() === "publish" || validationService.hasError(occurrence.id)) {
-        <div class="detail-actions area-actions">
-          @if (action() === "verify") {
+        @if (species(); as species) {
+          <h2 i18n="@@sightingAnimal">About this animal</h2>
+          <button class="book-strip" type="button" data-test-id="occurrence-species" (click)="openSpecies()">
+            <species-picture [species]="species.binomial_name" />
+            <span class="book-strip__text">
+              <strong>{{ species.name }}</strong>
+              <em>{{ species.binomial_name }}</em>
+            </span>
+            <app-icon name="arrow" size="size-small" aria-hidden="true" />
+          </button>
+        }
+
+        @if (isOwner() && state() !== "needs-fix") {
+          <div class="actions">
             <button
-              class="btn-primary"
-              data-test-id="occurrence-verify"
-              [disabled]="validationService.resource.isLoading()"
-              (click)="askToVerify()"
-            >
-              @if (validationService.isValidating(occurrence.id)) {
-                <span role="status" i18n="@@occurrenceVerifying">Verifying…</span>
-              } @else {
-                <span i18n="@@occurrenceVerifyObservation">Verify observation</span>
-              }
-            </button>
-          } @else if (action() === "publish") {
-            <button
-              class="btn-primary"
-              data-test-id="occurrence-publish"
-              [disabled]="publicationService.isLoading()"
-              (click)="askToPublish()"
-              i18n="@@occurrenceMakePublic"
-            >
-              Make public
-            </button>
-          } @else if (action() === "fix") {
-            <button
-              class="btn-primary"
-              data-test-id="occurrence-fix"
+              class="btn-secondary"
+              type="button"
+              data-test-id="occurrence-edit"
               (click)="openEdit()"
-              i18n="@@occurrenceEditAndResubmit"
+              i18n="@@sightingEdit"
             >
-              Edit and re-submit
+              Edit
             </button>
+            @if (state() === "not-checked") {
+              <button
+                class="btn-primary"
+                type="button"
+                data-test-id="occurrence-verify"
+                [disabled]="validationService.resource.isLoading()"
+                (click)="askToVerify()"
+              >
+                @if (validationService.isValidating(occurrence.id)) {
+                  <span role="status" i18n="@@sightingCheckRunning">Checking…</span>
+                } @else {
+                  <span i18n="@@sightingCheck">Check this sighting</span>
+                }
+              </button>
+            } @else if (occurrence.is_visible) {
+              <button
+                class="btn-secondary"
+                type="button"
+                data-test-id="occurrence-unpublish"
+                [disabled]="publicationService.isLoading()"
+                (click)="unpublish()"
+              >
+                @if (publicationService.isUnpublishing(occurrence.id)) {
+                  <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
+                } @else {
+                  <span i18n="@@occurrenceMakePrivate">Make private</span>
+                }
+              </button>
+            } @else {
+              <button
+                [class]="state() === 'verified' ? 'btn-primary' : 'btn-secondary'"
+                type="button"
+                data-test-id="occurrence-publish"
+                [disabled]="publicationService.isLoading()"
+                (click)="askToPublish()"
+                i18n="@@sightingShare"
+              >
+                Share publicly
+              </button>
+            }
+          </div>
+          @if (sharesTooEarly()) {
+            <p class="hint" role="status" i18n="@@sightingShareTooEarly">
+              You can share it once it's checked.
+            </p>
+          }
+          @if (publicationService.hasUnpublishError(occurrence.id)) {
+            <p class="action-error" role="alert" i18n="@@occurrenceMakePrivateError">
+              Could not make this observation private. It is still public. Please
+              try again.
+            </p>
           }
           @if (validationService.hasError(occurrence.id)) {
             <p class="action-error" role="alert" i18n="@@occurrenceVerifyError">
@@ -213,21 +185,21 @@
               again.
             </p>
           }
-        </div>
-      }
+        }
+      </div>
 
       @if (isOwner()) {
         <app-modal
           modalType="compact"
+          [hasBackdrop]="true"
           [modalId]="publishModalId"
-          title="Make this sighting public?"
-          i18n-title="@@occurrencePublishTitle"
+          title="Share this sighting?"
+          i18n-title="@@sightingShareTitle"
         >
           <div class="confirm-dialog">
-            <p i18n="@@occurrencePublishDescription">
-              Everyone using Skauz will see this sighting, its details and the
-              place you saw it on the map. You can make it private again at any
-              time.
+            <p i18n="@@sightingShareDescription">
+              Anyone can then see it on the map, with its exact place. You can
+              make it private again.
             </p>
             @if (publicationService.hasPublishError(occurrence.id)) {
               <p class="action-error" role="alert" i18n="@@occurrenceMakePublicError">
@@ -239,9 +211,9 @@
               <button
                 class="btn-secondary"
                 (click)="closeDialog(publishModalId)"
-                i18n="@@occurrencePublishCancel"
+                i18n="@@sightingShareNotNow"
               >
-                Cancel
+                Not now
               </button>
               <button
                 class="btn-primary"
@@ -252,7 +224,7 @@
                 @if (publicationService.isPublishing(occurrence.id)) {
                   <span role="status" i18n="@@occurrenceMakingPublic">Making public…</span>
                 } @else {
-                  <span i18n="@@occurrenceMakePublic">Make public</span>
+                  <span i18n="@@sightingShare">Share publicly</span>
                 }
               </button>
             </div>
@@ -261,14 +233,15 @@
 
         <app-modal
           modalType="compact"
+          [hasBackdrop]="true"
           [modalId]="verifyModalId"
-          title="Verify this observation?"
-          i18n-title="@@occurrenceVerifyTitle"
+          title="Check this sighting?"
+          i18n-title="@@sightingCheckTitle"
         >
           <div class="confirm-dialog">
-            <p i18n="@@occurrenceVerificationExplanation">
-              Verification checks the observation’s name and location. It does
-              not make the observation public.
+            <p i18n="@@sightingCheckDescription">
+              Skauz checks the name and the place. The sighting stays private
+              until you share it.
             </p>
             <div class="confirm-dialog__actions">
               <button
@@ -283,49 +256,9 @@
                 data-test-id="occurrence-verify-confirm"
                 [disabled]="validationService.resource.isLoading()"
                 (click)="verify()"
-                i18n="@@occurrenceVerifyObservation"
+                i18n="@@sightingCheck"
               >
-                Verify observation
-              </button>
-            </div>
-          </div>
-        </app-modal>
-
-        <app-modal
-          modalType="compact"
-          [modalId]="unpublishModalId"
-          title="Make this sighting private?"
-          i18n-title="@@occurrenceUnpublishTitle"
-        >
-          <div class="confirm-dialog">
-            <p i18n="@@occurrenceMakePrivateExplanation">
-              Make it private to remove it from public view.
-            </p>
-            @if (publicationService.hasUnpublishError(occurrence.id)) {
-              <p class="action-error" role="alert" i18n="@@occurrenceMakePrivateError">
-                Could not make this observation private. It is still public.
-                Please try again.
-              </p>
-            }
-            <div class="confirm-dialog__actions">
-              <button
-                class="btn-secondary"
-                (click)="closeDialog(unpublishModalId)"
-                i18n="@@occurrencePublishCancel"
-              >
-                Cancel
-              </button>
-              <button
-                class="btn-primary"
-                data-test-id="occurrence-unpublish-confirm"
-                [disabled]="publicationService.isLoading()"
-                (click)="unpublish()"
-              >
-                @if (publicationService.isUnpublishing(occurrence.id)) {
-                  <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
-                } @else {
-                  <span i18n="@@occurrenceMakePrivate">Make private</span>
-                }
+                Check this sighting
               </button>
             </div>
           </div>
@@ -338,6 +271,14 @@
           (deleted)="leaveAfterDelete()"
         />
       }
+
+      <species-overview-modal
+        [modalId]="speciesModalId"
+        [title]="species()?.name ?? ''"
+        [isLoading]="speciesContent.profileResource.isLoading()"
+        [profile]="speciesContent.profileResource.value() || null"
+        (handleClose)="closeDialog(speciesModalId)"
+      />
     </article>
   } @else {
     <div class="page-state page-state-empty">

@@ -17,6 +17,8 @@ import { OccurrencePublicationService } from '../../../services/occurrence/occur
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
 import { OccurrenceValidationResponse } from '../../../services/occurrence/occurrence-validation/occurrence-validation.model';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
+import { SpeciesContentService } from '../../../services/species-content/species-content.service';
+import { SpeciesLookupService } from '../../../services/species-lookup/species-lookup.service';
 import { ModalService } from '../../../services/modal/modal.service';
 import { EditOccurrenceModalComponent } from '../../modals/edit-occurrence-modal/edit-occurrence-modal.component';
 
@@ -44,13 +46,17 @@ describe('OccurrenceViewComponent', () => {
   const validate = vi.fn();
   const publish = vi.fn();
   const unpublish = vi.fn();
-  // Only a public sighting has the menu, which offers to make it private.
-  const visibility = (): string =>
-    fixture.nativeElement.querySelector('[data-test-id="occurrence-visibility"]')
-      ?.textContent ?? 'Private';
-  const statusBlock = (): string =>
-    fixture.nativeElement.querySelector('[data-test-id="occurrence-status"]')
-      .textContent;
+  const species = signal<{
+    id: number;
+    name: string;
+    binomial_name: string;
+  } | null>(null);
+  const loadProfile = vi.fn();
+  const text = (id: string): string =>
+    fixture.nativeElement.querySelector(`[data-test-id="${id}"]`)
+      ?.textContent ?? '';
+  const visibility = (): string => text('occurrence-visibility');
+  const tags = (): string => text('occurrence-tags');
 
   beforeEach(async () => {
     routeParams.next({ id: 'test-id' });
@@ -58,6 +64,8 @@ describe('OccurrenceViewComponent', () => {
     isLoading.set(false);
     occurrenceId.set('');
     reload.mockReset();
+    species.set(null);
+    loadProfile.mockReset();
     reloadOccurrences.mockReset();
     reloadProfile.mockReset();
     profile.set({ user: { id: 'scout-id' } });
@@ -82,6 +90,20 @@ describe('OccurrenceViewComponent', () => {
     await TestBed.configureTestingModule({
       imports: [OccurrenceViewComponent],
       providers: [
+        {
+          provide: SpeciesLookupService,
+          useValue: { load: async () => undefined, species },
+        },
+        {
+          provide: SpeciesContentService,
+          useValue: {
+            loadProfile,
+            profileResource: {
+              value: signal(undefined),
+              isLoading: signal(false),
+            },
+          },
+        },
         {
           provide: UserProfileService,
           useValue: {
@@ -178,65 +200,42 @@ describe('OccurrenceViewComponent', () => {
     expect(reload).toHaveBeenCalledOnce();
   });
 
-  it('renders the occurrence details', () => {
+  it('shows the sighting as a record', () => {
     occurrenceValue.set(
-      occurrence({ quantity_estimate: 'pair', sex: 'female', behavior: 'Foraging' }),
+      occurrence({
+        quantity_estimate: 'pair',
+        sex: 'female',
+        behavior: 'Foraging',
+        time_start: '07:30:00',
+        time_end: '07:50:00',
+      }),
     );
     fixture.detectChanges();
 
-    const text = fixture.nativeElement.textContent;
-    expect(text).toContain('Red fox');
-    expect(text).toContain('Seen near the forest edge');
-    expect(text).toContain('90%');
-    expect(text).toContain('visual');
-    expect(text).toContain('pair');
-    expect(text).toContain('female');
-    expect(text).toContain('Foraging');
-    expect(text).toContain('52.52');
-    expect(fixture.nativeElement.querySelector('occurrence-location-map')).toBeTruthy();
-    expect(visibility()).toContain('Private');
-    expect(statusBlock()).toContain('Verified · private');
-  });
-
-  it('heads the page with the sighting and the time it was seen', () => {
-    occurrenceValue.set(occurrence());
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.querySelectorAll('h1')).toHaveLength(1);
-    const header = fixture.nativeElement.querySelector('.occurrence-summary');
-    expect(header.querySelector('.eyebrow').textContent).toContain(
-      'Your sighting',
-    );
-    expect(header.querySelector('h1').textContent).toContain('Red fox');
-    expect(header.querySelector('time').getAttribute('datetime')).toBe(
+    const page: HTMLElement = fixture.nativeElement;
+    expect(page.querySelectorAll('h1')).toHaveLength(1);
+    expect(page.querySelector('h1')?.textContent).toContain('Red fox');
+    expect(page.querySelector('time')?.getAttribute('datetime')).toBe(
       occurrence().observed_at,
     );
-  });
-
-  it('offers to make a sighting public on the page once verified, and private from the menu', () => {
-    const more = (): HTMLButtonElement | null =>
-      fixture.nativeElement.querySelector('[data-test-id="occurrence-more"]');
-    const publish = (): HTMLButtonElement | null =>
-      fixture.nativeElement.querySelector('.detail-actions [data-test-id="occurrence-publish"]');
-
-    occurrenceValue.set(occurrence({ status: SubmissionStatus.IN_REVIEW }));
-    fixture.detectChanges();
-    expect(more()).toBeNull();
-    expect(publish()).toBeNull();
-
-    occurrenceValue.set(occurrence({ status: SubmissionStatus.VERIFIED }));
-    fixture.detectChanges();
-    expect(more()).toBeNull();
-    expect(publish()?.textContent?.trim()).toBe('Make public');
-
-    occurrenceValue.set(occurrence({ status: SubmissionStatus.VERIFIED, is_visible: true }));
-    fixture.detectChanges();
-    expect(publish()).toBeNull();
-    expect(more()?.getAttribute('popovertarget')).toBe('sharing-menu');
-    const items = Array.from<HTMLButtonElement>(
-      fixture.nativeElement.querySelectorAll('#sharing-menu[popover] [role="menuitem"]'),
-    ).map((item) => item.textContent?.trim());
-    expect(items).toEqual(['Make private']);
+    expect(page.querySelector('time')?.textContent?.replace(/\s+/g, ' ')).toBe(
+      'Aug 19, 2026, 7:30 – 7:50 AM',
+    );
+    expect(page.querySelector('.occurrence-description')?.textContent).toBe(
+      'Seen near the forest edge',
+    );
+    expect(
+      Array.from(page.querySelectorAll('.facts dd')).map((fact) =>
+        fact.textContent?.trim(),
+      ),
+    ).toEqual(['Saw it', 'A pair', 'Female', 'Unknown', 'Foraging', 'Certain']);
+    expect(page.querySelector('.coordinates')?.textContent?.trim()).toBe(
+      '52.5200° N, 13.4050° E',
+    );
+    expect(page.querySelector('occurrence-location-map')).toBeTruthy();
+    expect(tags()).toContain('Yours');
+    expect(tags()).toContain('Verified');
+    expect(visibility()).toBe('Private until you share it');
   });
 
   it('goes back where the reader came from, or to the list when opened directly', () => {
@@ -261,105 +260,144 @@ describe('OccurrenceViewComponent', () => {
     expect(back).toHaveBeenCalledOnce();
   });
 
-  it('names the species verification resolved under the sighting', () => {
-    occurrenceValue.set(occurrence());
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.scientific-name')).toBeNull();
-
+  it('leads to the animal once Skauz knows it', () => {
     occurrenceValue.set(occurrence({ scientific_name: 'Vulpes vulpes' }));
     fixture.detectChanges();
-    expect(
-      fixture.nativeElement.querySelector('.occurrence-summary .scientific-name').textContent,
-    ).toContain('Vulpes vulpes');
-  });
+    expect(fixture.nativeElement.querySelector('.book-strip')).toBeNull();
 
-  it('shows the title in the bar once it scrolls above the page', () => {
-    let report: IntersectionObserverCallback = () => undefined;
-    const observe = vi.fn();
-    vi.stubGlobal(
-      'IntersectionObserver',
-      class {
-        constructor(callback: IntersectionObserverCallback) {
-          report = callback;
-        }
-        observe = observe;
-        disconnect = vi.fn();
-      },
-    );
-    occurrenceValue.set(occurrence());
+    species.set({ id: 1, name: 'Red fox', binomial_name: 'Vulpes vulpes' });
     fixture.detectChanges();
-    const barTitle = () =>
-      fixture.nativeElement.querySelector('[data-test-id="occurrence-bar-title"]');
-    const scroll = (isIntersecting: boolean, top: number) => {
-      report(
-        [{ isIntersecting, boundingClientRect: { top } } as IntersectionObserverEntry],
-        {} as IntersectionObserver,
-      );
-      fixture.detectChanges();
-    };
+    const strip = fixture.nativeElement.querySelector('.book-strip');
+    expect(strip.textContent).toContain('Vulpes vulpes');
 
-    expect(observe).toHaveBeenCalledWith(fixture.nativeElement.querySelector('h1'));
-    expect(barTitle().classList).not.toContain('is-shown');
-    expect(fixture.nativeElement.querySelector('[data-test-id="occurrence-header-image"]')).not.toBeNull();
-
-    scroll(false, -40);
-    expect(barTitle().classList).toContain('is-shown');
-    expect(barTitle().getAttribute('aria-hidden')).toBe('false');
-
-    scroll(false, 900);
-    expect(barTitle().classList).not.toContain('is-shown');
-
-    scroll(true, 120);
-    expect(barTitle().classList).not.toContain('is-shown');
-    vi.unstubAllGlobals();
+    strip.click();
+    expect(loadProfile).toHaveBeenCalledWith(species());
+    expect(TestBed.inject(ModalService).isOpen('sighting-species')).toBe(true);
   });
 
   it.each([
-    [SubmissionStatus.DRAFT, false, 'Not checked yet', false, 'occurrence-verify'],
-    [SubmissionStatus.IN_REVIEW, false, 'Checking · 0 of 4', true, null],
-    [SubmissionStatus.NAME_VERIFIED, false, 'Checking · 1 of 4', true, null],
-    [SubmissionStatus.REJECTED, false, 'Needs a fix', true, 'occurrence-fix'],
-    [SubmissionStatus.GEO_COUNTRY_VERIFIED, false, 'Verified · private', true, 'occurrence-publish'],
-    [SubmissionStatus.VERIFIED, false, 'Verified · private', false, 'occurrence-publish'],
-    [SubmissionStatus.VERIFIED, true, 'Verified · public', false, 'occurrence-unpublish'],
-    [SubmissionStatus.UNKNOWN, false, 'Status unavailable', false, null],
-  ] as const)(
-    'shows one status and action for %s (public: %s)',
-    (status, is_visible, title, showsChecks, action) => {
+    [
+      SubmissionStatus.DRAFT,
+      false,
+      'Not checked',
+      'Not checked yet',
+      false,
+      ['occurrence-edit', 'occurrence-verify'],
+    ],
+    [
+      SubmissionStatus.IN_REVIEW,
+      false,
+      'Checking',
+      'checking the name and the place',
+      true,
+      ['occurrence-edit', 'occurrence-publish'],
+    ],
+    [
+      SubmissionStatus.NAME_VERIFIED,
+      false,
+      'Checking',
+      'still checking the place',
+      true,
+      ['occurrence-edit', 'occurrence-publish'],
+    ],
+    [
+      SubmissionStatus.REJECTED,
+      false,
+      'Needs a fix',
+      'keep the sighting as it is',
+      false,
+      ['occurrence-fix'],
+    ],
+    [
+      SubmissionStatus.GEO_COUNTRY_VERIFIED,
+      false,
+      'Verified',
+      'as far as Skauz knows it',
+      true,
+      ['occurrence-edit', 'occurrence-publish'],
+    ],
+    [
+      SubmissionStatus.VERIFIED,
+      false,
+      'Verified',
+      'counts for science',
+      true,
+      ['occurrence-edit', 'occurrence-publish'],
+    ],
+    [
+      SubmissionStatus.VERIFIED,
+      true,
+      'Public',
+      'counts for science',
+      true,
+      ['occurrence-edit', 'occurrence-unpublish'],
+    ],
+    [
+      SubmissionStatus.UNKNOWN,
+      false,
+      'Unavailable',
+      'available right now',
+      false,
+      ['occurrence-edit', 'occurrence-publish'],
+    ],
+  ])(
+    'explains %s (public: %s) and offers what fits',
+    (status, is_visible, tag, explained, showsChecks, actions) => {
       occurrenceValue.set(occurrence({ status, is_visible }));
       fixture.detectChanges();
 
-      expect(statusBlock()).toContain(title);
-      expect(!!fixture.nativeElement.querySelector('[role="progressbar"]')).toBe(showsChecks);
-      for (const id of [
-        'occurrence-verify',
+      expect(tags()).toContain(tag);
+      expect(text('occurrence-checks')).toContain(explained);
+      expect(
+        !!fixture.nativeElement.querySelector('[role="progressbar"]'),
+      ).toBe(showsChecks);
+      const offered = [
+        'occurrence-edit',
         'occurrence-fix',
+        'occurrence-verify',
         'occurrence-publish',
         'occurrence-unpublish',
-      ]) {
-        expect(!!fixture.nativeElement.querySelector(`[data-test-id="${id}"]`)).toBe(id === action);
-      }
+      ].filter((id) =>
+        fixture.nativeElement.querySelector(`[data-test-id="${id}"]`),
+      );
+      expect(offered).toEqual(actions);
     },
   );
 
-  it('marks the failed check of a rejected sighting', () => {
-    occurrenceValue.set(occurrence({ status: SubmissionStatus.REJECTED }));
+  it('says why a sighting cannot be shared before it is checked', () => {
+    occurrenceValue.set(occurrence({ status: SubmissionStatus.IN_REVIEW }));
     fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).not.toContain(
+      "You can share it once it's checked",
+    );
 
-    expect(fixture.nativeElement.querySelector('.validation-step--failed')).toBeTruthy();
+    fixture.nativeElement
+      .querySelector('[data-test-id="occurrence-publish"]')
+      .click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain(
+      "You can share it once it's checked",
+    );
+    expect(TestBed.inject(ModalService).isOpen('publish-occurrence')).toBe(
+      false,
+    );
   });
 
   it('starts the check of a draft', () => {
     occurrenceValue.set(occurrence({ status: SubmissionStatus.DRAFT }));
     fixture.detectChanges();
 
-    fixture.nativeElement.querySelector('[data-test-id="occurrence-verify"]').click();
+    fixture.nativeElement
+      .querySelector('[data-test-id="occurrence-verify"]')
+      .click();
     expect(validate).not.toHaveBeenCalled();
     expect(TestBed.inject(ModalService).isOpen('verify-occurrence')).toBe(true);
 
     (component as unknown as { verify(): void }).verify();
 
-    expect(TestBed.inject(ModalService).isOpen('verify-occurrence')).toBe(false);
+    expect(TestBed.inject(ModalService).isOpen('verify-occurrence')).toBe(
+      false,
+    );
     expect(validate).toHaveBeenCalledWith(
       expect.objectContaining({ id: 'test-id' }),
     );
@@ -370,7 +408,9 @@ describe('OccurrenceViewComponent', () => {
     fixture.detectChanges();
     const modals = TestBed.inject(ModalService);
 
-    fixture.nativeElement.querySelector('[data-test-id="occurrence-publish"]').click();
+    fixture.nativeElement
+      .querySelector('[data-test-id="occurrence-publish"]')
+      .click();
     expect(modals.isOpen('publish-occurrence')).toBe(true);
 
     publish.mockResolvedValue(true);
@@ -386,7 +426,9 @@ describe('OccurrenceViewComponent', () => {
     occurrenceValue.set(occurrence());
     fixture.detectChanges();
     const modals = TestBed.inject(ModalService);
-    fixture.nativeElement.querySelector('[data-test-id="occurrence-publish"]').click();
+    fixture.nativeElement
+      .querySelector('[data-test-id="occurrence-publish"]')
+      .click();
 
     publish.mockResolvedValue(false);
     await (component as unknown as { publish(): Promise<void> }).publish();
@@ -395,34 +437,21 @@ describe('OccurrenceViewComponent', () => {
     expect(reloadOccurrences).not.toHaveBeenCalled();
   });
 
-  it('asks before making a public sighting private', async () => {
+  it('makes a public sighting private at once', async () => {
     occurrenceValue.set(
       occurrence({ status: SubmissionStatus.VERIFIED, is_visible: true }),
     );
     fixture.detectChanges();
     unpublish.mockResolvedValue(true);
-    const modals = TestBed.inject(ModalService);
+    expect(visibility()).toBe('Public. Anyone can see it');
 
-    fixture.nativeElement.querySelector('[data-test-id="occurrence-unpublish"]').click();
-    expect(unpublish).not.toHaveBeenCalled();
-    expect(modals.isOpen('unpublish-occurrence')).toBe(true);
-
-    await (component as unknown as { unpublish(): Promise<void> }).unpublish();
+    fixture.nativeElement
+      .querySelector('[data-test-id="occurrence-unpublish"]')
+      .click();
+    await fixture.whenStable();
 
     expect(unpublish).toHaveBeenCalled();
-    expect(modals.isOpen('unpublish-occurrence')).toBe(false);
     expect(reloadOccurrences).toHaveBeenCalled();
-  });
-
-  it('keeps supporting fields visible in a labelled section', () => {
-    occurrenceValue.set(occurrence());
-    fixture.detectChanges();
-
-    const details = fixture.nativeElement.querySelector('.facts');
-    expect(details.textContent).toContain('Observer confidence');
-    expect(details.textContent).toContain('90%');
-    expect(fixture.nativeElement.textContent).toContain('Observation details');
-    expect(fixture.nativeElement.querySelector('details, summary')).toBeNull();
   });
 
   it('updates the observation when navigating to another route id', async () => {
@@ -441,7 +470,9 @@ describe('OccurrenceViewComponent', () => {
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain(
       'Badger',
     );
-    expect(fixture.nativeElement.querySelector('.facts').textContent).toContain('90%');
+    expect(fixture.nativeElement.querySelector('.facts').textContent).toContain(
+      'Certain',
+    );
   });
 
   it.each(['', '   '])('omits empty observation notes (%j)', (description) => {
@@ -461,22 +492,10 @@ describe('OccurrenceViewComponent', () => {
     occurrenceValue.set({ ...occurrence(), description });
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.occurrence-description').textContent).toBe(description);
-  });
-
-  it('uses readable fallbacks for missing metadata and formats detection values', () => {
-    occurrenceValue.set({
-      ...occurrence(),
-      kingdom: '',
-      evidence_type: ' ',
-      detection_method: 'human_observation',
-    });
-    fixture.detectChanges();
-
-    const details = fixture.nativeElement.querySelector('.facts');
-    expect(details.textContent.match(/Not provided/g)).toHaveLength(1);
-    expect(details.textContent).toContain('human observation');
-    expect(details.textContent).not.toContain('Evidence');
+    expect(
+      fixture.nativeElement.querySelector('.occurrence-description')
+        .textContent,
+    ).toBe(description);
   });
 
   it('keeps the current observation and controls visible during a refresh', async () => {
@@ -528,9 +547,12 @@ describe('OccurrenceViewComponent', () => {
 
       const page: HTMLElement = fixture.nativeElement;
       expect(page.querySelector('h1')?.textContent).toContain('Red fox');
-      expect(page.querySelector('.eyebrow')?.textContent).toBe('Sighting');
+      expect(tags()).not.toContain('Yours');
+      expect(visibility()).toBe('Skauz scout');
       expect(page.querySelector('[data-test-id="occurrence-edit"]')).toBeNull();
-      expect(page.querySelector('[data-test-id="occurrence-more"]')).toBeNull();
+      expect(
+        page.querySelector('[data-test-id="occurrence-unpublish"]'),
+      ).toBeNull();
       expect(
         fixture.debugElement.query(By.directive(EditOccurrenceModalComponent)),
       ).toBeNull();
@@ -588,7 +610,7 @@ describe('OccurrenceViewComponent', () => {
     fixture.detectChanges();
 
     expect(reload).toHaveBeenCalledOnce();
-    expect(statusBlock()).toContain('Verified · private');
+    expect(tags()).toContain('Verified');
 
     occurrenceStatus.set('resolved');
     TestBed.tick();

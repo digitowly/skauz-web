@@ -3,6 +3,8 @@
   // Chrome ignores ui-monospace, so name the platform fonts too rather than fall back to Courier.
   --font-mono:
     ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+  // The field guide reads like a book.
+  --font-book: Literata, Georgia, "Times New Roman", serif;
   --radius-small: 0.625rem;
   --radius-large: 1.25rem;
   --radius-sheet: 1.75rem;
@@ -60,6 +62,10 @@
   --color-on-error: #ffffff;
   --color-error-container: rgba(176, 42, 32, 0.12);
   --color-info: #285b86;
+  --color-page: #fbf7ee;
+  --color-ink: #2a231b;
+  --color-ink-muted: #5b5143;
+  --color-rule: #d3c7b0;
   --color-scrim: rgba(26, 31, 27, 0.4);
   --color-shadow: rgba(30, 30, 20, 0.16);
 }
@@ -88,6 +94,10 @@
   --color-on-error: #0f1512;
   --color-error-container: rgba(242, 149, 140, 0.16);
   --color-info: #9ec5ea;
+  --color-page: #1c1914;
+  --color-ink: #efe7d6;
+  --color-ink-muted: #c6baa4;
+  --color-rule: #4a4235;
   --color-scrim: rgba(4, 7, 5, 0.6);
   --color-shadow: rgba(0, 0, 0, 0.45);
 }
