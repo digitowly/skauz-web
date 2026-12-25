@@ -16,6 +16,17 @@
           <context context-type="linenumber">24,25</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="pageBarBack" datatype="html">
+        <source>Back</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/page-bar/page-bar.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="locationApproximate" datatype="html">
         <source>Your location may be inaccurate</source>
         <context-group purpose="location">
@@ -84,50 +95,647 @@
           <context context-type="linenumber">82,83</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3724591343089785757" datatype="html">
-        <source>Hello, <x id="INTERPOLATION" equiv-text="{{ profile()?.user?.nickname }}"/></source>
+      <trans-unit id="animalBird" datatype="html">
+        <source>Bird</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="animalMammal" datatype="html">
+        <source>Mammal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusLeastConcern" datatype="html">
+        <source>Least concern</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusNearThreatened" datatype="html">
+        <source>Near threatened</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusVulnerable" datatype="html">
+        <source>Vulnerable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusEndangered" datatype="html">
+        <source>Endangered</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusCriticallyEndangered" datatype="html">
+        <source>Critically endangered</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusExtinctInTheWild" datatype="html">
+        <source>Extinct in the wild</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusExtinct" datatype="html">
+        <source>Extinct</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatForest" datatype="html">
+        <source>forests</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatWoodland" datatype="html">
+        <source>open woodland</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatShrubland" datatype="html">
+        <source>shrubland</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatGrassland" datatype="html">
+        <source>grassland</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatMountainMeadow" datatype="html">
+        <source>mountain meadows</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatSavanna" datatype="html">
+        <source>savanna</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatTundra" datatype="html">
+        <source>tundra</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatDesert" datatype="html">
+        <source>deserts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatRocky" datatype="html">
+        <source>rocky places</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatWetland" datatype="html">
+        <source>wetlands</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatFreshwater" datatype="html">
+        <source>lakes and rivers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatCoastal" datatype="html">
+        <source>coastal areas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatMarine" datatype="html">
+        <source>the open sea</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="habitatHumanModified" datatype="html">
+        <source>towns and farmland</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="activeByDay" datatype="html">
+        <source>by day</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="activeAtDusk" datatype="html">
+        <source>at dusk and dawn</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="activeAtNight" datatype="html">
+        <source>at night</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="staysAllYear" datatype="html">
+        <source>Stays all year.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="someMigrate" datatype="html">
+        <source>Some migrate, others stay.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="migrates" datatype="html">
+        <source>Migrates.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sectionVoice" datatype="html">
+        <source>Voice</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sectionHabitat" datatype="html">
+        <source>Habitat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">111</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="livesIn" datatype="html">
+        <source>Lives in <x id="habitats" equiv-text="habitats"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sectionLife" datatype="html">
+        <source>Day and year</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sectionSize" datatype="html">
+        <source>Size</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="inMonth" datatype="html">
+        <source>in <x id="month" equiv-text="from"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fromMonthToMonth" datatype="html">
+        <source>from <x id="first" equiv-text="from"/> to <x id="last" equiv-text="to"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="heardMost" datatype="html">
+        <source>Heard most <x id="months" equiv-text="listed(stretches)"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">152</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="activeDayAndNight" datatype="html">
+        <source>Active by day and night.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="activeWhen" datatype="html">
+        <source>Active <x id="times" equiv-text="listed(times)"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">166</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="hibernates" datatype="html">
+        <source>Hibernates or rests through the cold.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="measureLength" datatype="html">
+        <source>Length</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="measureWingspan" datatype="html">
+        <source>Wingspan</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">188</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="measureWeight" datatype="html">
+        <source>Weight</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">192</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="listAnd" datatype="html">
+        <source><x id="items" equiv-text="parts.slice(0, -1).join(&apos;, &apos;)"/> and <x id="last" equiv-text="last"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-facts.ts</context>
+          <context context-type="linenumber">223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="following" datatype="html">
+        <source>Following</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">27,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="follow" datatype="html">
+        <source>Follow</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="photoWho" datatype="html">
+        <source>Who took this photo?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">55,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="photoCredit" datatype="html">
+        <source>Photo: <x id="INTERPOLATION" equiv-text="{{ photoCredit(hero) }}"/>, cropped</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">63,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="scoutForItHere" datatype="html">
+        <source>Scout for it here</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">84,85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="scoutForItHereHint" datatype="html">
+        <source>Records around your lens</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">85,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="logSighting" datatype="html">
+        <source>Log a sighting</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">91,93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="morePictures" datatype="html">
+        <source> More pictures, tap to enlarge. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">125,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="onThisPage" datatype="html">
+        <source>On this page</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">132,133</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">135,136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loggedIt" datatype="html">
+        <source>You logged it <x id="ICU" equiv-text="{own.length, plural,
+                =1 {once}
+                =2 {twice}
+                other {{{ own.length }} times}
+              }" xid="4589372886583471453"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">181,187</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="535610572601750829" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {once} =2 {twice} other {<x id="INTERPOLATION"/> times}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">182,185</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="seeYourSighting" datatype="html">
+        <source>See your sighting</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">191,193</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sources" datatype="html">
+        <source>Sources</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">200</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">202,204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sourcePhotos" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {Picture} =1 {Photo} other {Photos}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">206,209</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="photosCropped" datatype="html">
+        <source>Cropped on this page.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">240,242</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="drawnBySkauz" datatype="html">
+        <source>Illustration by Skauz</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">244,245</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sourceText" datatype="html">
+        <source>Text</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">249,251</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sourceFacts" datatype="html">
+        <source>Facts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">264,266</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lookUpFailed" datatype="html">
+        <source> The field guide can&apos;t be reached right now. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">292,294</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="occurrencesRetry" datatype="html">
+        <source> Try again </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">295,297</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">27,29</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.html</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
+          <context context-type="linenumber">28,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="animalNotInGuide" datatype="html">
+        <source> The field guide has no entry for this animal. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">299,301</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lookUpAnimal" datatype="html">
+        <source>Look up an animal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">302,305</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">4,5</context>
+          <context context-type="linenumber">28,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="animalOpening" datatype="html">
+        <source>Opening the page…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.html</context>
+          <context context-type="linenumber">305,309</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="photoOpen" datatype="html">
+        <source>Open photo <x id="number" equiv-text="index + 1"/> of <x id="count" equiv-text="this.photos().length"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/animal-page/animal-page.component.ts</context>
+          <context context-type="linenumber">203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fieldGuide" datatype="html">
+        <source>Field guide</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/home/home.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lookUpHint" datatype="html">
+        <source> The birds and mammals of Europe. Type at least three letters of a name, common or scientific. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">32,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lookUpEntries" datatype="html">
+        <source>Entries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lookUpNothing" datatype="html">
+        <source> No entry for “<x id="INTERPOLATION" equiv-text="{{ query() }}"/>”. Try part of the name, or the scientific name. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">53,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="lookUpLoading" datatype="html">
+        <source>Looking it up…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/look-up/look-up.component.html</context>
+          <context context-type="linenumber">58,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="photos" datatype="html">
+        <source>Photos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/photo-viewer/photo-viewer.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="photosClose" datatype="html">
+        <source>Close photos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/photo-viewer/photo-viewer.component.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="photoCount" datatype="html">
+        <source>Photo <x id="INTERPOLATION" equiv-text="{{ index() + 1 }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ photos().length }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/photo-viewer/photo-viewer.component.html</context>
+          <context context-type="linenumber">33,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="photoNumber" datatype="html">
+        <source>Photo <x id="number" equiv-text="index + 1"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/guide/photo-viewer/photo-viewer.component.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navigationExplore" datatype="html">
+        <source>Explore</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/home/home.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
+          <context context-type="linenumber">13,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeHello" datatype="html">
+        <source>Hello, <x id="INTERPOLATION" equiv-text="{{ nickname }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/home/home.component.html</context>
+          <context context-type="linenumber">9,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeWelcome" datatype="html">
         <source>Welcome to Skauz</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">6,9</context>
+          <context context-type="linenumber">11,13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="homeLoginTitle" datatype="html">
-        <source> Ready to get spotting? </source>
+      <trans-unit id="homeIntro" datatype="html">
+        <source> See which birds and mammals were recorded around you, learn to recognise them, and log what you find. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">14,15</context>
+          <context context-type="linenumber">15,17</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="homeLoginDescription" datatype="html">
-        <source> Sign in and keep your wildlife discoveries in one place. </source>
+      <trans-unit id="fieldGuideTitle" datatype="html">
+        <source> The birds and mammals of Europe </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">17,19</context>
+          <context context-type="linenumber">24,26</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6348109071651975687" datatype="html">
-        <source> This app is in early development. Some features may be missing or incomplete. </source>
+      <trans-unit id="lastSightings" datatype="html">
+        <source>Your last sightings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">26,27</context>
+          <context context-type="linenumber">40,41</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyLink" datatype="html">
-        <source>Privacy</source>
+      <trans-unit id="seeAll" datatype="html">
+        <source> See all </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="linenumber">43,44</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="homeOrigin" datatype="html">
+        <source> Species from Wikipedia, records from GBIF and Skauz scouts </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="sourcefile">src/app/features/home/home.component.html</context>
+          <context context-type="linenumber">52,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loginIntroTitle" datatype="html">
@@ -163,13 +771,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/login/login.component.html</context>
           <context context-type="linenumber">51,54</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="loginWrongCredentials" datatype="html">
-        <source>Login failed. Please check your email and password.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/services/login/login.service.ts</context>
-          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loginPrivacyNote" datatype="html">
@@ -256,144 +857,534 @@
           <context context-type="linenumber">12,15</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="sightingFieldSpecies" datatype="html">
+        <source>Species</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderSpecies" datatype="html">
+        <source>Search or enter species name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldDescription" datatype="html">
+        <source>Description</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderDescription" datatype="html">
+        <source>Describe your observation…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldWhen" datatype="html">
+        <source>When</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldCertainty" datatype="html">
+        <source>Certainty</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldDetectionType" datatype="html">
+        <source>Detection type</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldEvidenceType" datatype="html">
+        <source>Evidence type</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldQuantity" datatype="html">
+        <source>Quantity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldSex" datatype="html">
+        <source>Sex</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldBehaviour" datatype="html">
+        <source>Behaviour</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingPlaceholderBehaviour" datatype="html">
+        <source>What was the animal doing? (optional)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">157</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFieldLocation" datatype="html">
+        <source>Location</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">164</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="editOccurrenceMovePin" datatype="html">
         <source>Tap the map to move the pin.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">175,176</context>
+          <context context-type="linenumber">172,173</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceSaveAndResubmit" datatype="html">
         <source>Save and re-submit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">189,191</context>
+          <context context-type="linenumber">186,188</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceSave" datatype="html">
         <source>Save changes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">191,193</context>
+          <context context-type="linenumber">188,190</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceSaving" datatype="html">
         <source>Saving…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">197,199</context>
+          <context context-type="linenumber">194,196</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceSaveFailed" datatype="html">
         <source> Couldn&apos;t save your changes. Please try again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">201,203</context>
+          <context context-type="linenumber">198,200</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceCheckRunning" datatype="html">
         <source> This sighting is being checked right now. Try again in a moment. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">206,208</context>
+          <context context-type="linenumber">203,205</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editOccurrenceWhenMissing" datatype="html">
+        <source>Enter a date, a start time and an end time.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">208,209</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editOccurrenceTimesReversed" datatype="html">
+        <source>The end time must not be before the start time.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
+          <context context-type="linenumber">210,212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceImpactDetails" datatype="html">
         <source>Only details changed. Its checks and visibility stay as they are.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">213,215</context>
+          <context context-type="linenumber">215,217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceImpactDraft" datatype="html">
         <source>It stays a draft. Start the check when you&apos;re ready.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">216,218</context>
+          <context context-type="linenumber">218,220</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceImpactRejected" datatype="html">
         <source>Change the species or move the pin to have it checked again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">219,221</context>
+          <context context-type="linenumber">221,223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceImpactRecheck" datatype="html">
         <source>Species or place changed: it is checked again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">222,224</context>
+          <context context-type="linenumber">224,226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceImpactRecheckAndHide" datatype="html">
         <source>Species or place changed: it is checked again and stays private until it passes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">225,227</context>
+          <context context-type="linenumber">227,229</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceImpactNone" datatype="html">
         <source>Nothing changed yet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">228,230</context>
+          <context context-type="linenumber">230,232</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceDeleteTitle" datatype="html">
         <source> Delete this sighting? </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">243,245</context>
+          <context context-type="linenumber">246,248</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceDeleteDescription" datatype="html">
         <source> It is removed from your sightings and from the public map. This can&apos;t be undone. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">246,249</context>
+          <context context-type="linenumber">249,252</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceDeleteCancel" datatype="html">
         <source> Cancel </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">256,258</context>
+          <context context-type="linenumber">259,261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceDeleteConfirm" datatype="html">
         <source> Delete </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">265,267</context>
+          <context context-type="linenumber">268,270</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceDelete" datatype="html">
         <source>Delete sighting</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">277,279</context>
+          <context context-type="linenumber">280,282</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editOccurrenceDeleteFailed" datatype="html">
         <source> Couldn&apos;t delete this sighting. Please try again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/edit-occurrence-modal/edit-occurrence-modal.component.html</context>
-          <context context-type="linenumber">281,283</context>
+          <context context-type="linenumber">284,286</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sightingLocationPending" datatype="html">
         <source> Waiting for your location to recover before recording this sighting. Your draft is saved here. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/log-occurrence-modal/log-occurrence-modal.component.html</context>
-          <context context-type="linenumber">110,112</context>
+          <context context-type="linenumber">108,110</context>
         </context-group>
       </trans-unit>
       <trans-unit id="locationApproximateShort" datatype="html">
         <source>may be inaccurate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/modals/log-occurrence-modal/log-occurrence-modal.component.html</context>
-          <context context-type="linenumber">119,122</context>
+          <context context-type="linenumber">117,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionVisual" datatype="html">
+        <source>Visual</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionAuditory" datatype="html">
+        <source>Auditory</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionCameraTrap" datatype="html">
+        <source>Camera trap</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionAcousticSensor" datatype="html">
+        <source>Acoustic sensor</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionEdna" datatype="html">
+        <source>eDNA</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionNone" datatype="html">
+        <source>None</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionTrack" datatype="html">
+        <source>Track</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionScat" datatype="html">
+        <source>Scat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionNest" datatype="html">
+        <source>Nest</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionPellet" datatype="html">
+        <source>Pellet</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionFeather" datatype="html">
+        <source>Feather</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionCarcass" datatype="html">
+        <source>Carcass</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionFoodRemains" datatype="html">
+        <source>Food remains</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionBurrow" datatype="html">
+        <source>Burrow</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionSingle" datatype="html">
+        <source>Single</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionPair" datatype="html">
+        <source>Pair</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionSmallGroup" datatype="html">
+        <source>Small group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionLargeGroup" datatype="html">
+        <source>Large group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionHerd" datatype="html">
+        <source>Herd</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionFlock" datatype="html">
+        <source>Flock</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionUnknown" datatype="html">
+        <source>Unknown</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionMale" datatype="html">
+        <source>Male</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingOptionFemale" datatype="html">
+        <source>Female</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/modals/occurrence-form-options.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navigationScout" datatype="html">
+        <source>Scout</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
+          <context context-type="linenumber">25,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navigationCollection" datatype="html">
+        <source>Collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
+          <context context-type="linenumber">37,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navigationYou" datatype="html">
+        <source>You</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
+          <context context-type="linenumber">49,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checksProgress" datatype="html">
+        <source>Verification progress</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/occurrence-validation-indicators/occurrence-validation-indicators.component.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checkName" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/occurrence-validation-indicators/occurrence-validation-indicators.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checkContinent" datatype="html">
+        <source>Continent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/occurrence-validation-indicators/occurrence-validation-indicators.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checkCountry" datatype="html">
+        <source>Country</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/occurrence-validation-indicators/occurrence-validation-indicators.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checkRegion" datatype="html">
+        <source>Region</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/occurrence-validation-indicators/occurrence-validation-indicators.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checkLocality" datatype="html">
+        <source>Locality</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/occurrence-validation-indicators/occurrence-validation-indicators.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingNotNamed" datatype="html">
+        <source>Not named yet</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/sighting-list/sighting-list.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingVerified" datatype="html">
+        <source>Verified</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/sighting-tag/sighting-tag.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingsStatusChecking" datatype="html">
+        <source>Checking</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/sighting-tag/sighting-tag.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingsStatusNeedsFix" datatype="html">
+        <source>Needs a fix</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/sighting-tag/sighting-tag.component.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingsStatusNotChecked" datatype="html">
+        <source>Not checked</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/sighting-tag/sighting-tag.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingToName" datatype="html">
+        <source>To name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/sighting-tag/sighting-tag.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingsStatusUnavailable" datatype="html">
+        <source>Unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/components/sighting-tag/sighting-tag.component.ts</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceDetailTitle" datatype="html">
@@ -404,7 +1395,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceLoading" datatype="html">
@@ -418,181 +1409,687 @@
         <source>Back</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">11</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingYours" datatype="html">
+        <source>Yours</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingsStatusPublic" datatype="html">
+        <source>Public</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">38,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFixTitle" datatype="html">
+        <source>This sighting needs a fix</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">55,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFixReason" datatype="html">
+        <source> Skauz doesn&apos;t know this animal from this part of the world. Is it the right animal, and is the place right on the map? </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">58,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingFix" datatype="html">
+        <source> Fix sighting </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">68,69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingObservation" datatype="html">
+        <source>Observation</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">87,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingChecks" datatype="html">
+        <source>Checks</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">106,107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="occurrenceLocation" datatype="html">
+        <source>Location</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">114,115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingAnimal" datatype="html">
+        <source>About this animal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">120,122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingEdit" datatype="html">
+        <source> Edit </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">145,146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingCheckRunning" datatype="html">
+        <source>Checking…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">157,159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingCheck" datatype="html">
+        <source>Check this sighting</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">160,162</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">294,295</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakingPrivate" datatype="html">
         <source>Making private…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">56,58</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">318,320</context>
+          <context context-type="linenumber">173,175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakePrivate" datatype="html">
         <source>Make private</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">58,60</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">320,322</context>
+          <context context-type="linenumber">176,178</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="occurrenceLocation" datatype="html">
-        <source> Location </source>
+      <trans-unit id="sightingShare" datatype="html">
+        <source> Share publicly </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">157,159</context>
+          <context context-type="linenumber">190,191</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">260,262</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="occurrenceVerifyError" datatype="html">
-        <source> Verification failed. This observation is still private. Please try again. </source>
+      <trans-unit id="sightingShareTooEarly" datatype="html">
+        <source> You can share it once it&apos;s checked. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">206,208</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="occurrenceMakePublicError" datatype="html">
-        <source> Could not make this observation public. It is still private. Please try again. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">227,229</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="occurrencePublishCancel" datatype="html">
-        <source> Cancel </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">237,239</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">272,274</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">309,311</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="occurrenceMakingPublic" datatype="html">
-        <source>Making public…</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">246,248</context>
+          <context context-type="linenumber">196,198</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceMakePrivateError" datatype="html">
         <source> Could not make this observation private. It is still public. Please try again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">299,301</context>
+          <context context-type="linenumber">205,207</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="occurrenceVerifyError" datatype="html">
+        <source> Verification failed. This observation is still private. Please try again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">211,213</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingShareTitle" datatype="html">
+        <source>Share this sighting?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">223,224</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingShareDescription" datatype="html">
+        <source> Anyone can then see it on the map, with its exact place. You can make it private again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">228,230</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="occurrenceMakePublicError" datatype="html">
+        <source> Could not make this observation public. It is still private. Please try again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">237,239</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingShareNotNow" datatype="html">
+        <source> Not now </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">247,248</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="occurrenceMakingPublic" datatype="html">
+        <source>Making public…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">257,259</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingCheckTitle" datatype="html">
+        <source>Check this sighting?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">271,272</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingCheckDescription" datatype="html">
+        <source> Skauz checks the name and the place. The sighting stays private until you share it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">276,278</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="occurrencePublishCancel" datatype="html">
+        <source> Cancel </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
+          <context context-type="linenumber">285,286</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceNotFound" datatype="html">
         <source>Occurrence not found</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">339,340</context>
+          <context context-type="linenumber">313,314</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrenceUnavailable" datatype="html">
         <source> This occurrence may have been removed or is unavailable. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.html</context>
-          <context context-type="linenumber">341,345</context>
+          <context context-type="linenumber">315,319</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingYou" datatype="html">
+        <source>You</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingSkauzScout" datatype="html">
+        <source>Skauz scout</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingIsPublic" datatype="html">
+        <source>Public. Anyone can see it</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">138</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingIsPrivate" datatype="html">
+        <source>Private. Only you can see it</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="sightingUntilShared" datatype="html">
+        <source>Private until you share it</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checksPassed" datatype="html">
+        <source>Name and place checked. This record counts for science.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">149</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checksPartlyPassed" datatype="html">
+        <source>Name checked, and the place as far as Skauz knows it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checksPlaceRunning" datatype="html">
+        <source>Name checked. Skauz is still checking the place.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checksRunning" datatype="html">
+        <source>Skauz is checking the name and the place.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checksFailed" datatype="html">
+        <source>The name and the place don&apos;t fit together. You can keep the sighting as it is. It then stays private and can&apos;t be shared.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checksNotStarted" datatype="html">
+        <source>Not checked yet. You can share a sighting once it&apos;s checked.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">158</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="checksUnavailable" datatype="html">
+        <source>The checks aren&apos;t available right now.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrence-view/occurrence-view.component.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectionTitle" datatype="html">
+        <source>Collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
+          <context context-type="linenumber">3,4</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sightingsLog" datatype="html">
         <source>Log</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
-          <context context-type="linenumber">6,8</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectionSignInTitle" datatype="html">
+        <source>Sign in to see your sightings</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectionSignInDescription" datatype="html">
+        <source> The map works without an account. To log sightings, you need one. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectionSignIn" datatype="html">
+        <source>Sign in or create an account</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factOne" datatype="html">
+        <source>One</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factPair" datatype="html">
+        <source>A pair</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factSmallGroup" datatype="html">
+        <source>3 to 10</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factLargeGroup" datatype="html">
+        <source>A big group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factHerd" datatype="html">
+        <source>A herd</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factFlock" datatype="html">
+        <source>A flock</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factTracks" datatype="html">
+        <source>Tracks</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factDroppings" datatype="html">
+        <source>Droppings</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factNest" datatype="html">
+        <source>Nest</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factPellet" datatype="html">
+        <source>Pellet</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factFeathers" datatype="html">
+        <source>Feathers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factFoodRemains" datatype="html">
+        <source>Food remains</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factBurrow" datatype="html">
+        <source>Burrow</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factSawIt" datatype="html">
+        <source>Saw it</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factHeardIt" datatype="html">
+        <source>Heard it</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factUnknown" datatype="html">
+        <source>Unknown</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factMale" datatype="html">
+        <source>Male</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factFemale" datatype="html">
+        <source>Female</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factAdult" datatype="html">
+        <source>Adult</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factSubadult" datatype="html">
+        <source>Nearly adult</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factYoung" datatype="html">
+        <source>Young</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factEgg" datatype="html">
+        <source>Egg</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factNoticed" datatype="html">
+        <source>Noticed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factHowMany" datatype="html">
+        <source>How many</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factSex" datatype="html">
+        <source>Sex</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factAge" datatype="html">
+        <source>Age</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factDoing" datatype="html">
+        <source>Doing</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factHowSure" datatype="html">
+        <source>How sure</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factCondition" datatype="html">
+        <source>Condition</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factFoundDead" datatype="html">
+        <source>Found dead</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factWild" datatype="html">
+        <source>Wild?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factKept" datatype="html">
+        <source>Kept animal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factSigns" datatype="html">
+        <source>Signs: <x id="sign" equiv-text="sign"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factCertain" datatype="html">
+        <source>Certain</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factLikely" datatype="html">
+        <source>Likely</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="factNotSure" datatype="html">
+        <source>Not sure</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="timeBeforeSix" datatype="html">
+        <source>before 6:00</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">138</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="timeMorning" datatype="html">
+        <source>morning</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="timeAfternoon" datatype="html">
+        <source>afternoon</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="timeEvening" datatype="html">
+        <source>evening</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="timeNotSet" datatype="html">
+        <source>time not set</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="compassSouth" datatype="html">
+        <source>S</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="compassNorth" datatype="html">
+        <source>N</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="compassWest" datatype="html">
+        <source>W</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="compassEast" datatype="html">
+        <source>E</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/sighting.ts</context>
+          <context context-type="linenumber">167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectionIntro" datatype="html">
+        <source> Everything you&apos;ve logged. Private until you share it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.html</context>
+          <context context-type="linenumber">3,5</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencesLoadError" datatype="html">
         <source>Couldn&apos;t load your sightings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.html</context>
-          <context context-type="linenumber">53,55</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="occurrencesRetry" datatype="html">
-        <source> Try again </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.html</context>
-          <context context-type="linenumber">60,62</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">16,18</context>
+          <context context-type="linenumber">11,13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencesLoading" datatype="html">
         <source> Loading sightings… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.html</context>
-          <context context-type="linenumber">65,67</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencesEmptyTitle" datatype="html">
         <source>Your first discovery awaits!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.html</context>
-          <context context-type="linenumber">72,73</context>
+          <context context-type="linenumber">30,31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencesEmptyDescription" datatype="html">
         <source> No sightings logged yet. Head to the map and add your first wildlife discovery. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.html</context>
-          <context context-type="linenumber">74,77</context>
+          <context context-type="linenumber">32,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="occurrencesEmptyAction" datatype="html">
         <source>Explore the map</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.html</context>
-          <context context-type="linenumber">79,84</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="sightingsStatusNotChecked" datatype="html">
-        <source>Not checked</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.ts</context>
-          <context context-type="linenumber">110</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="sightingsStatusChecking" datatype="html">
-        <source>Checking</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.ts</context>
-          <context context-type="linenumber">113</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="sightingsStatusNeedsFix" datatype="html">
-        <source>Needs a fix</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.ts</context>
-          <context context-type="linenumber">115</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="sightingsStatusUnavailable" datatype="html">
-        <source>Unavailable</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.ts</context>
-          <context context-type="linenumber">118</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="sightingsStatusPublic" datatype="html">
-        <source>Public</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/submitted-occurrences/submitted-occurrences.component.ts</context>
-          <context context-type="linenumber">121</context>
+          <context context-type="linenumber">37,42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyTitle" datatype="html">
@@ -808,81 +2305,99 @@
           <context context-type="linenumber">131,139</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="youTitle" datatype="html">
+        <source>You</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settingsTitle" datatype="html">
+        <source>Settings</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="profileLoadError" datatype="html">
         <source>Couldn&apos;t load your profile</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">9,11</context>
+          <context context-type="linenumber">21,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8865441445972974631" datatype="html">
         <source>Submit Resource</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">46,47</context>
+          <context context-type="linenumber">58,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2949848596707725099" datatype="html">
         <source>Sign out</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">72,73</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profileDeleteAccount" datatype="html">
         <source> Delete account </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">81,83</context>
+          <context context-type="linenumber">76,78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profileDeleteTitle" datatype="html">
         <source>Delete your account?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">93,94</context>
+          <context context-type="linenumber">88,89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profileDeleteDescription" datatype="html">
         <source> This permanently deletes your account and all your sightings. It can&apos;t be undone. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">99,102</context>
+          <context context-type="linenumber">94,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profileDeleteTypeWord" datatype="html">
         <source>Type <x id="INTERPOLATION" equiv-text="{{ deleteWord }}"/> to confirm</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">103,104</context>
+          <context context-type="linenumber">99,101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profileDeleteFailed" datatype="html">
         <source> Your account couldn&apos;t be deleted. Please try again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">116,119</context>
+          <context context-type="linenumber">118,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profileDeleteCancel" datatype="html">
         <source> Cancel </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">128,130</context>
+          <context context-type="linenumber">130,132</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profileDeleteConfirm" datatype="html">
         <source> Yes, delete my account </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-          <context context-type="linenumber">138,141</context>
+          <context context-type="linenumber">140,143</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profileDeleteWord" datatype="html">
         <source>DELETE</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeSearchResults" datatype="html">
@@ -957,6 +2472,73 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/search/components/search-result-selection-dock/search-result-selection-dock.component.html</context>
           <context context-type="linenumber">55,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="mapShowAll" datatype="html">
+        <source> Show all </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/search/components/search-result-selection-list/search-result-selection-list.component.html</context>
+          <context context-type="linenumber">13,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settingsAppearance" datatype="html">
+        <source>Appearance</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settingsTheme" datatype="html">
+        <source>Theme</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settingsThemeHint" datatype="html">
+        <source>System follows your device&apos;s setting.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
+          <context context-type="linenumber">14,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settingsAbout" datatype="html">
+        <source>About</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyLink" datatype="html">
+        <source>Privacy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeSystem" datatype="html">
+        <source>System</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeDark" datatype="html">
+        <source>Dark</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="themeLight" datatype="html">
+        <source>Light</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/settings/settings.component.ts</context>
+          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="inboxTitle" datatype="html">
@@ -1132,6 +2714,13 @@
           <context context-type="linenumber">89,91</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="loginWrongCredentials" datatype="html">
+        <source>Login failed. Please check your email and password.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/login/login.service.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="signupUnavailable" datatype="html">
         <source>Something went wrong. Please check your connection and try again.</source>
         <context-group purpose="location">
@@ -1152,487 +2741,6 @@
           <context context-type="sourcefile">src/app/services/signup/signup.service.ts</context>
           <context context-type="linenumber">19</context>
         </context-group>
-      </trans-unit>
-      <trans-unit id="sightingFieldSpecies" datatype="html">
-        <source>Species</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldDescription" datatype="html">
-        <source>Description</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldWhen" datatype="html">
-        <source>When</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldCertainty" datatype="html">
-        <source>Certainty</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldDetectionType" datatype="html">
-        <source>Detection type</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldEvidenceType" datatype="html">
-        <source>Evidence type</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldQuantity" datatype="html">
-        <source>Quantity</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldSex" datatype="html">
-        <source>Sex</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldBehaviour" datatype="html">
-        <source>Behaviour</source>
-      </trans-unit>
-      <trans-unit id="sightingFieldLocation" datatype="html">
-        <source>Location</source>
-      </trans-unit>
-      <trans-unit id="sightingPlaceholderSpecies" datatype="html">
-        <source>Search or enter species name</source>
-      </trans-unit>
-      <trans-unit id="sightingPlaceholderDescription" datatype="html">
-        <source>Describe your observation…</source>
-      </trans-unit>
-      <trans-unit id="sightingPlaceholderBehaviour" datatype="html">
-        <source>What was the animal doing? (optional)</source>
-      </trans-unit>
-      <trans-unit id="editOccurrenceWhenMissing" datatype="html">
-        <source>Enter a date, a start time and an end time.</source>
-      </trans-unit>
-      <trans-unit id="editOccurrenceTimesReversed" datatype="html">
-        <source>The end time must not be before the start time.</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionVisual" datatype="html">
-        <source>Visual</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionAuditory" datatype="html">
-        <source>Auditory</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionCameraTrap" datatype="html">
-        <source>Camera trap</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionAcousticSensor" datatype="html">
-        <source>Acoustic sensor</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionEdna" datatype="html">
-        <source>eDNA</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionNone" datatype="html">
-        <source>None</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionTrack" datatype="html">
-        <source>Track</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionScat" datatype="html">
-        <source>Scat</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionNest" datatype="html">
-        <source>Nest</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionPellet" datatype="html">
-        <source>Pellet</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionFeather" datatype="html">
-        <source>Feather</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionCarcass" datatype="html">
-        <source>Carcass</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionFoodRemains" datatype="html">
-        <source>Food remains</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionBurrow" datatype="html">
-        <source>Burrow</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionSingle" datatype="html">
-        <source>Single</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionPair" datatype="html">
-        <source>Pair</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionSmallGroup" datatype="html">
-        <source>Small group</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionLargeGroup" datatype="html">
-        <source>Large group</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionHerd" datatype="html">
-        <source>Herd</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionFlock" datatype="html">
-        <source>Flock</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionUnknown" datatype="html">
-        <source>Unknown</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionMale" datatype="html">
-        <source>Male</source>
-      </trans-unit>
-      <trans-unit id="sightingOptionFemale" datatype="html">
-        <source>Female</source>
-      </trans-unit>
-      <trans-unit id="speciesDescriptionUnavailable" datatype="html">
-        <source> There is no description available right now. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/modals/species-overview-modal/species-overview-modal.component.html</context>
-          <context context-type="linenumber">21,25</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="navigationExplore" datatype="html">
-        <source>Explore</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="navigationScout" datatype="html">
-        <source>Scout</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="navigationCollection" datatype="html">
-        <source>Collection</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="navigationYou" datatype="html">
-        <source>You</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/navigation/navigation.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="collectionTitle" datatype="html">
-        <source>Collection</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="youTitle" datatype="html">
-        <source>You</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="settingsTitle" datatype="html">
-        <source>Settings</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="settingsAppearance" datatype="html">
-        <source>Appearance</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="settingsTheme" datatype="html">
-        <source>Theme</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="settingsThemeHint" datatype="html">
-        <source>System follows your device's setting.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="settingsAbout" datatype="html">
-        <source>About</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/settings.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="themeSystem" datatype="html">
-        <source>System</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/settings.component.ts</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="themeDark" datatype="html">
-        <source>Dark</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/settings.component.ts</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="themeLight" datatype="html">
-        <source>Light</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/settings/settings.component.ts</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="pageBarBack" datatype="html">
-        <source>Back</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/page-bar/page-bar.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="collectionSignInTitle" datatype="html">
-        <source>Sign in to see your sightings</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="collectionSignInDescription" datatype="html">
-        <source> The map works without an account. To log sightings, you need one. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="collectionSignIn" datatype="html">
-        <source>Sign in or create an account</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/occurrence/occurrences-view/occurrences-view.component.html</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="checksProgress" datatype="html">
-        <source>Verification progress</source>
-      </trans-unit>
-      <trans-unit id="checkName" datatype="html">
-        <source>Name</source>
-      </trans-unit>
-      <trans-unit id="checkContinent" datatype="html">
-        <source>Continent</source>
-      </trans-unit>
-      <trans-unit id="checkCountry" datatype="html">
-        <source>Country</source>
-      </trans-unit>
-      <trans-unit id="checkRegion" datatype="html">
-        <source>Region</source>
-      </trans-unit>
-      <trans-unit id="checkLocality" datatype="html">
-        <source>Locality</source>
-      </trans-unit>
-      <trans-unit id="sightingVerified" datatype="html">
-        <source>Verified</source>
-      </trans-unit>
-      <trans-unit id="sightingToName" datatype="html">
-        <source>To name</source>
-      </trans-unit>
-      <trans-unit id="sightingYours" datatype="html">
-        <source>Yours</source>
-      </trans-unit>
-      <trans-unit id="sightingFixTitle" datatype="html">
-        <source>This sighting needs a fix</source>
-      </trans-unit>
-      <trans-unit id="sightingFixReason" datatype="html">
-        <source>Skauz doesn&apos;t know this animal from this part of the world. Is it the right animal, and is the place right on the map?</source>
-      </trans-unit>
-      <trans-unit id="sightingFix" datatype="html">
-        <source>Fix sighting</source>
-      </trans-unit>
-      <trans-unit id="sightingObservation" datatype="html">
-        <source>Observation</source>
-      </trans-unit>
-      <trans-unit id="sightingChecks" datatype="html">
-        <source>Checks</source>
-      </trans-unit>
-      <trans-unit id="sightingAnimal" datatype="html">
-        <source>About this animal</source>
-      </trans-unit>
-      <trans-unit id="sightingEdit" datatype="html">
-        <source>Edit</source>
-      </trans-unit>
-      <trans-unit id="sightingCheckRunning" datatype="html">
-        <source>Checking…</source>
-      </trans-unit>
-      <trans-unit id="sightingCheck" datatype="html">
-        <source>Check this sighting</source>
-      </trans-unit>
-      <trans-unit id="sightingShare" datatype="html">
-        <source>Share publicly</source>
-      </trans-unit>
-      <trans-unit id="sightingShareTooEarly" datatype="html">
-        <source>You can share it once it&apos;s checked.</source>
-      </trans-unit>
-      <trans-unit id="sightingShareTitle" datatype="html">
-        <source>Share this sighting?</source>
-      </trans-unit>
-      <trans-unit id="sightingShareDescription" datatype="html">
-        <source>Anyone can then see it on the map, with its exact place. You can make it private again.</source>
-      </trans-unit>
-      <trans-unit id="sightingShareNotNow" datatype="html">
-        <source>Not now</source>
-      </trans-unit>
-      <trans-unit id="sightingCheckTitle" datatype="html">
-        <source>Check this sighting?</source>
-      </trans-unit>
-      <trans-unit id="sightingCheckDescription" datatype="html">
-        <source>Skauz checks the name and the place. The sighting stays private until you share it.</source>
-      </trans-unit>
-      <trans-unit id="sightingYou" datatype="html">
-        <source>You</source>
-      </trans-unit>
-      <trans-unit id="sightingSkauzScout" datatype="html">
-        <source>Skauz scout</source>
-      </trans-unit>
-      <trans-unit id="sightingIsPublic" datatype="html">
-        <source>Public. Anyone can see it</source>
-      </trans-unit>
-      <trans-unit id="sightingIsPrivate" datatype="html">
-        <source>Private. Only you can see it</source>
-      </trans-unit>
-      <trans-unit id="sightingUntilShared" datatype="html">
-        <source>Private until you share it</source>
-      </trans-unit>
-      <trans-unit id="checksPassed" datatype="html">
-        <source>Name and place checked. This record counts for science.</source>
-      </trans-unit>
-      <trans-unit id="checksPartlyPassed" datatype="html">
-        <source>Name checked, and the place as far as Skauz knows it.</source>
-      </trans-unit>
-      <trans-unit id="checksPlaceRunning" datatype="html">
-        <source>Name checked. Skauz is still checking the place.</source>
-      </trans-unit>
-      <trans-unit id="checksRunning" datatype="html">
-        <source>Skauz is checking the name and the place.</source>
-      </trans-unit>
-      <trans-unit id="checksFailed" datatype="html">
-        <source>The name and the place don&apos;t fit together. You can keep the sighting as it is. It then stays private and can&apos;t be shared.</source>
-      </trans-unit>
-      <trans-unit id="checksNotStarted" datatype="html">
-        <source>Not checked yet. You can share a sighting once it&apos;s checked.</source>
-      </trans-unit>
-      <trans-unit id="checksUnavailable" datatype="html">
-        <source>The checks aren&apos;t available right now.</source>
-      </trans-unit>
-      <trans-unit id="factOne" datatype="html">
-        <source>One</source>
-      </trans-unit>
-      <trans-unit id="factPair" datatype="html">
-        <source>A pair</source>
-      </trans-unit>
-      <trans-unit id="factSmallGroup" datatype="html">
-        <source>3 to 10</source>
-      </trans-unit>
-      <trans-unit id="factLargeGroup" datatype="html">
-        <source>A big group</source>
-      </trans-unit>
-      <trans-unit id="factHerd" datatype="html">
-        <source>A herd</source>
-      </trans-unit>
-      <trans-unit id="factFlock" datatype="html">
-        <source>A flock</source>
-      </trans-unit>
-      <trans-unit id="factTracks" datatype="html">
-        <source>Tracks</source>
-      </trans-unit>
-      <trans-unit id="factDroppings" datatype="html">
-        <source>Droppings</source>
-      </trans-unit>
-      <trans-unit id="factNest" datatype="html">
-        <source>Nest</source>
-      </trans-unit>
-      <trans-unit id="factPellet" datatype="html">
-        <source>Pellet</source>
-      </trans-unit>
-      <trans-unit id="factFeathers" datatype="html">
-        <source>Feathers</source>
-      </trans-unit>
-      <trans-unit id="factFoodRemains" datatype="html">
-        <source>Food remains</source>
-      </trans-unit>
-      <trans-unit id="factBurrow" datatype="html">
-        <source>Burrow</source>
-      </trans-unit>
-      <trans-unit id="factSawIt" datatype="html">
-        <source>Saw it</source>
-      </trans-unit>
-      <trans-unit id="factHeardIt" datatype="html">
-        <source>Heard it</source>
-      </trans-unit>
-      <trans-unit id="factUnknown" datatype="html">
-        <source>Unknown</source>
-      </trans-unit>
-      <trans-unit id="factMale" datatype="html">
-        <source>Male</source>
-      </trans-unit>
-      <trans-unit id="factFemale" datatype="html">
-        <source>Female</source>
-      </trans-unit>
-      <trans-unit id="factAdult" datatype="html">
-        <source>Adult</source>
-      </trans-unit>
-      <trans-unit id="factSubadult" datatype="html">
-        <source>Nearly adult</source>
-      </trans-unit>
-      <trans-unit id="factYoung" datatype="html">
-        <source>Young</source>
-      </trans-unit>
-      <trans-unit id="factEgg" datatype="html">
-        <source>Egg</source>
-      </trans-unit>
-      <trans-unit id="factNoticed" datatype="html">
-        <source>Noticed</source>
-      </trans-unit>
-      <trans-unit id="factHowMany" datatype="html">
-        <source>How many</source>
-      </trans-unit>
-      <trans-unit id="factSex" datatype="html">
-        <source>Sex</source>
-      </trans-unit>
-      <trans-unit id="factAge" datatype="html">
-        <source>Age</source>
-      </trans-unit>
-      <trans-unit id="factDoing" datatype="html">
-        <source>Doing</source>
-      </trans-unit>
-      <trans-unit id="factHowSure" datatype="html">
-        <source>How sure</source>
-      </trans-unit>
-      <trans-unit id="factCondition" datatype="html">
-        <source>Condition</source>
-      </trans-unit>
-      <trans-unit id="factFoundDead" datatype="html">
-        <source>Found dead</source>
-      </trans-unit>
-      <trans-unit id="factWild" datatype="html">
-        <source>Wild?</source>
-      </trans-unit>
-      <trans-unit id="factKept" datatype="html">
-        <source>Kept animal</source>
-      </trans-unit>
-      <trans-unit id="factSigns" datatype="html">
-        <source>Signs: <x id="sign" equiv-text="sign"/></source>
-      </trans-unit>
-      <trans-unit id="factCertain" datatype="html">
-        <source>Certain</source>
-      </trans-unit>
-      <trans-unit id="factLikely" datatype="html">
-        <source>Likely</source>
-      </trans-unit>
-      <trans-unit id="factNotSure" datatype="html">
-        <source>Not sure</source>
-      </trans-unit>
-      <trans-unit id="timeBeforeSix" datatype="html">
-        <source>before 6:00</source>
-      </trans-unit>
-      <trans-unit id="timeMorning" datatype="html">
-        <source>morning</source>
-      </trans-unit>
-      <trans-unit id="timeAfternoon" datatype="html">
-        <source>afternoon</source>
-      </trans-unit>
-      <trans-unit id="timeEvening" datatype="html">
-        <source>evening</source>
-      </trans-unit>
-      <trans-unit id="timeNotSet" datatype="html">
-        <source>time not set</source>
-      </trans-unit>
-      <trans-unit id="collectionIntro" datatype="html">
-        <source>Everything you&apos;ve logged. Private until you share it.</source>
-      </trans-unit>
-      <trans-unit id="sightingNotNamed" datatype="html">
-        <source>Not named yet</source>
-      </trans-unit>
-      <trans-unit id="compassNorth" datatype="html">
-        <source>N</source>
-      </trans-unit>
-      <trans-unit id="compassSouth" datatype="html">
-        <source>S</source>
-      </trans-unit>
-      <trans-unit id="compassEast" datatype="html">
-        <source>E</source>
-      </trans-unit>
-      <trans-unit id="compassWest" datatype="html">
-        <source>W</source>
       </trans-unit>
     </body>
   </file>
