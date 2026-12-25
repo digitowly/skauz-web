@@ -17,7 +17,6 @@ import { OccurrencePublicationService } from '../../../services/occurrence/occur
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
 import { OccurrenceValidationResponse } from '../../../services/occurrence/occurrence-validation/occurrence-validation.model';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
-import { SpeciesContentService } from '../../../services/species-content/species-content.service';
 import { ModalService } from '../../../services/modal/modal.service';
 import { EditOccurrenceModalComponent } from '../../modals/edit-occurrence-modal/edit-occurrence-modal.component';
 
@@ -45,7 +44,6 @@ describe('OccurrenceViewComponent', () => {
   const validate = vi.fn();
   const publish = vi.fn();
   const unpublish = vi.fn();
-  const loadProfile = vi.fn();
   const text = (id: string): string =>
     fixture.nativeElement.querySelector(`[data-test-id="${id}"]`)
       ?.textContent ?? '';
@@ -58,7 +56,6 @@ describe('OccurrenceViewComponent', () => {
     isLoading.set(false);
     occurrenceId.set('');
     reload.mockReset();
-    loadProfile.mockReset();
     reloadOccurrences.mockReset();
     reloadProfile.mockReset();
     profile.set({ user: { id: 'scout-id' } });
@@ -83,16 +80,6 @@ describe('OccurrenceViewComponent', () => {
     await TestBed.configureTestingModule({
       imports: [OccurrenceViewComponent],
       providers: [
-        {
-          provide: SpeciesContentService,
-          useValue: {
-            loadProfile,
-            profileResource: {
-              value: signal(undefined),
-              isLoading: signal(false),
-            },
-          },
-        },
         {
           provide: UserProfileService,
           useValue: {
@@ -250,6 +237,9 @@ describe('OccurrenceViewComponent', () => {
   });
 
   it('leads to the animal once Skauz knows it', () => {
+    const navigate = vi
+      .spyOn(TestBed.inject(Router), 'navigateByUrl')
+      .mockResolvedValue(true);
     occurrenceValue.set(occurrence({ scientific_name: 'Vulpes vulpes' }));
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.book-strip')).toBeNull();
@@ -265,12 +255,7 @@ describe('OccurrenceViewComponent', () => {
     expect(strip.textContent).toContain('Vulpes vulpes');
 
     strip.click();
-    expect(loadProfile).toHaveBeenCalledWith({
-      id: 1,
-      binomial_name: 'Vulpes vulpes',
-      thumbnail: null,
-    });
-    expect(TestBed.inject(ModalService).isOpen('sighting-species')).toBe(true);
+    expect(navigate).toHaveBeenCalledWith('/discover/animal/vulpes-vulpes');
   });
 
   it.each([

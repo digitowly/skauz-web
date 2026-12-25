@@ -1,0 +1,304 @@
+<header class="bar" [class.solid]="isPastPicture() || !entry()">
+  <button
+    type="button"
+    class="floating back"
+    aria-label="Back"
+    i18n-aria-label="@@pageBarBack"
+    (click)="goBack()"
+  >
+    <app-icon name="back" size="size-regular" />
+  </button>
+  <span class="bar-title" [attr.aria-hidden]="!isPastPicture()">{{
+    name()
+  }}</span>
+  @if (entry()) {
+    <button
+      type="button"
+      class="floating follow"
+      [attr.aria-pressed]="isFollowed()"
+      (click)="toggleFollow()"
+    >
+      <app-icon
+        [name]="isFollowed() ? 'check' : 'plus'"
+        size="size-small"
+        aria-hidden="true"
+      />
+      @if (isFollowed()) {
+        <span i18n="@@following">Following</span>
+      } @else {
+        <span i18n="@@follow">Follow</span>
+      }
+    </button>
+  }
+</header>
+
+@if (entry(); as entry) {
+  <article>
+    <div #picture class="picture" [class.emblem]="!hero()">
+      @if (hero(); as hero) {
+        <button
+          type="button"
+          class="photo"
+          [attr.aria-label]="openPhotoLabel(0)"
+          (click)="viewer.open(0)"
+        >
+          <img
+            [src]="hero.url"
+            [alt]="hero.description ?? ''"
+            (error)="heroFailed(hero.url)"
+          />
+        </button>
+        <print-dots />
+        <button
+          type="button"
+          class="credit"
+          aria-label="Who took this photo?"
+          i18n-aria-label="@@photoWho"
+          [attr.aria-expanded]="showsCredit()"
+          (click)="showsCredit.set(!showsCredit())"
+        >
+          <span class="credit-text">
+            @if (showsCredit()) {
+              <span i18n="@@photoCredit"
+                >Photo: {{ photoCredit(hero) }}, cropped</span
+              >
+            }
+            <app-icon name="info" size="size-small" />
+          </span>
+        </button>
+      } @else {
+        <app-illustration [name]="emblem()" [attr.data-emblem]="emblem()" />
+        <print-dots />
+      }
+    </div>
+
+    <div class="paper">
+      <h1 [class.long]="hasLongWord()">{{ name() }}</h1>
+      <p class="latin" lang="la">{{ entry.profile.binomial_name }}</p>
+      <p class="classification">{{ classification() }}</p>
+
+      <div class="actions">
+        <button type="button" class="scout" (click)="scoutForIt()">
+          <app-icon name="map" size="size-regular" aria-hidden="true" />
+          <span>
+            <ng-container i18n="@@scoutForItHere"
+              >Scout for it here</ng-container
+            >
+            <small i18n="@@scoutForItHereHint">Records around your lens</small>
+          </span>
+          <app-icon name="arrow" size="size-regular" aria-hidden="true" />
+        </button>
+        <button type="button" class="btn-primary log" (click)="log()">
+          <app-icon name="plus" size="size-regular" aria-hidden="true" />
+          <span i18n="@@logSighting">Log a sighting</span>
+        </button>
+      </div>
+
+      @if (paragraphs().length) {
+        <div class="text">
+          @for (paragraph of paragraphs(); track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+      }
+
+      @if (mounted().length) {
+        <div class="prints" [attr.data-count]="mounted().length">
+          @for (photo of mounted(); track photo.id) {
+            <button
+              type="button"
+              [attr.aria-label]="openPhotoLabel(photos().indexOf(photo))"
+              (click)="viewer.open(photos().indexOf(photo))"
+            >
+              <img
+                [src]="photo.url"
+                [alt]="photo.description ?? ''"
+                loading="lazy"
+              />
+              @if ($last && morePhotos().length > mounted().length) {
+                <span class="more"
+                  >+{{ morePhotos().length - mounted().length }}</span
+                >
+              }
+            </button>
+          }
+        </div>
+        <p class="prints-hint" i18n="@@morePictures">
+          More pictures, tap to enlarge.
+        </p>
+      }
+
+      @if (isNumbered()) {
+        <nav
+          class="contents"
+          aria-label="On this page"
+          i18n-aria-label="@@onThisPage"
+        >
+          <b i18n="@@onThisPage">On this page</b>
+          @for (section of sections(); track section.id) {
+            <button type="button" (click)="goTo(section.id)">
+              {{ section.title }}
+            </button>
+          }
+        </nav>
+      }
+
+      @for (section of sections(); track section.id) {
+        <section
+          id="section-{{ section.id }}"
+          [class.highlighted]="highlighted() === section.id"
+        >
+          <h2>
+            @if (isNumbered()) {
+              <span class="number">{{ $index + 1 }}</span>
+            }
+            <span>{{ section.title }}</span>
+          </h2>
+          @if (section.id === "size") {
+            <dl class="measures">
+              @for (measure of section.measures; track measure.label) {
+                <div>
+                  <dt>{{ measure.label }}</dt>
+                  <dd>{{ measure.value }}</dd>
+                </div>
+              }
+            </dl>
+          } @else {
+            <p>{{ section.text }}</p>
+          }
+          @if (section.id === "voice") {
+            <div class="year" aria-hidden="true">
+              @for (month of section.months; track $index) {
+                <span [class.peak]="month.isPeak">{{ month.letter }}</span>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      @if (ownSightings(); as own) {
+        @if (own.length) {
+          <p class="slip">
+            <ng-container i18n="@@loggedIt"
+              >You logged it
+              {own.length, plural,
+                =1 {once}
+                =2 {twice}
+                other {{{ own.length }} times}
+
+              }.</ng-container
+            >
+            <a [routerLink]="['/sightings', own[0].id]" i18n="@@seeYourSighting"
+              >See your sighting</a
+            >
+          </p>
+        }
+      }
+
+      <section class="sources" aria-label="Sources" i18n-aria-label="@@sources">
+        <h2 i18n="@@sources">Sources</h2>
+        <dl>
+          <dt>
+            <ng-container i18n="@@sourcePhotos">{photos().length, plural,
+              =0 {Picture}
+              =1 {Photo}
+              other {Photos}
+            }</ng-container>
+          </dt>
+          <dd>
+            @if (photos().length) {
+              <ol [class.single]="photos().length === 1">
+                @for (photo of photos(); track photo.id) {
+                  <li>
+                    @if (photo.photographer) {
+                      {{ photo.photographer }},
+                    }
+                    @if (photo.source_url; as url) {
+                      <a [href]="url" target="_blank" rel="noopener">{{
+                        photo.origin
+                      }}</a
+                      >{{ photo.license ? "," : "" }}
+                    } @else {
+                      {{ photo.origin }}{{ photo.license ? "," : "" }}
+                    }
+                    @if (photo.license_url; as url) {
+                      <a [href]="url" target="_blank" rel="noopener">{{
+                        photo.license
+                      }}</a>
+                    } @else {
+                      {{ photo.license }}
+                    }
+                  </li>
+                }
+              </ol>
+              <span class="cropped" i18n="@@photosCropped"
+                >Cropped on this page.</span
+              >
+            } @else {
+              <ng-container i18n="@@drawnBySkauz"
+                >Illustration by Skauz</ng-container
+              >
+            }
+          </dd>
+          @if (entry.profile.description; as description) {
+            <dt i18n="@@sourceText">Text</dt>
+            <dd>
+              @for (source of description.sources; track source.url) {
+                <a
+                  class="capitalized"
+                  [href]="source.url"
+                  target="_blank"
+                  rel="noopener"
+                  >{{ source.name }}</a
+                >{{ $last && !description.license ? "" : ", " }}
+              }
+              {{ description.license }}
+            </dd>
+          }
+          @if (factSources().length) {
+            <dt i18n="@@sourceFacts">Facts</dt>
+            <dd>
+              <ul>
+                @for (source of factSources(); track source.name) {
+                  <li>
+                    @if (source.url; as url) {
+                      <a [href]="url" target="_blank" rel="noopener">{{
+                        source.name
+                      }}</a
+                      >{{ source.license ? ", " + source.license : "" }}
+                    } @else {
+                      {{ source.name
+                      }}{{ source.license ? ", " + source.license : "" }}
+                    }
+                  </li>
+                }
+              </ul>
+            </dd>
+          }
+        </dl>
+      </section>
+    </div>
+  </article>
+  <log-occurrence-modal [modalId]="logModalId" [animal]="entry.animal" />
+} @else {
+  <div class="paper state">
+    @if (status() === "error") {
+      <p role="alert" i18n="@@lookUpFailed">
+        The field guide can't be reached right now.
+      </p>
+      <button type="button" (click)="retry()" i18n="@@occurrencesRetry">
+        Try again
+      </button>
+    } @else if (status() === "resolved") {
+      <p role="status" i18n="@@animalNotInGuide">
+        The field guide has no entry for this animal.
+      </p>
+      <a routerLink="/discover/look-up" i18n="@@lookUpAnimal"
+        >Look up an animal</a
+      >
+    } @else {
+      <p role="status" i18n="@@animalOpening">Opening the page…</p>
+    }
+  </div>
+}
+<photo-viewer #viewer [title]="name()" [photos]="photos()" />
