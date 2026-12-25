@@ -29,6 +29,9 @@ export class OccurrenceLocationMapComponent
   /** Lets a tap on the map move the pin. */
   readonly editable = input(false);
 
+  /** Only shows the place, so a finger on it scrolls the page. */
+  readonly still = input(false);
+
   readonly coordinateChange = output<Coordinate>();
 
   protected readonly mapLabel = computed(() => {
@@ -75,6 +78,13 @@ export class OccurrenceLocationMapComponent
       center: [coordinate.latitude, coordinate.longitude],
       zoom: LOCATION_ZOOM,
       scrollWheelZoom: false,
+      ...(this.still() && {
+        dragging: false,
+        touchZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
+      }),
     });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

@@ -2,9 +2,7 @@
 @use "../../../style/breakpoint";
 
 :host {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
+  display: block;
   padding-bottom: calc(72px + #{layout.$safe-area-inset-md});
 
   @media (min-width: breakpoint.$xs) {
@@ -12,64 +10,37 @@
   }
 }
 
-.sighting-group__title {
-  margin-bottom: 0.625rem;
+.intro {
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-
-  &--needs-you {
-    color: var(--color-error);
-  }
 }
 
 .sighting-list {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-large);
-  background: var(--color-background-overlay);
   list-style: none;
-
-  li + li {
-    border-top: 1px solid var(--color-border);
-  }
 }
 
 .sighting-row {
   display: flex;
+  min-height: 4rem;
   align-items: center;
-  gap: 0.875rem;
-  padding: 0.875rem 1rem;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  border-radius: var(--control-radius);
+  background: var(--color-background-overlay);
   color: inherit;
   text-decoration: none;
 
   &:hover {
-    background: color-mix(in srgb, var(--color-text) 4%, transparent);
+    background: var(--control-hover-background);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-accent-text);
-    outline-offset: -2px;
-  }
-}
-
-.sighting-thumb {
-  display: inline-flex;
-  flex: 0 0 3rem;
-  height: 3rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--control-radius);
-  background: color-mix(in srgb, var(--color-success) 18%, transparent);
-  color: var(--color-text-muted);
-
-  &--danger {
-    background: color-mix(in srgb, var(--color-error) 18%, transparent);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
   }
 }
 
@@ -78,7 +49,6 @@
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  gap: 0.125rem;
 }
 
 .sighting-name {
@@ -87,55 +57,13 @@
   overflow-wrap: anywhere;
 }
 
-.sighting-scientific {
-  color: var(--color-text-muted);
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-style: italic;
-}
-
 .sighting-observed {
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
 
-.status-pill {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: 999px;
-  background: var(--color-surface-raised);
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-
-  &::before {
-    width: 0.375rem;
-    height: 0.375rem;
-    border-radius: 50%;
-    background: currentColor;
-    content: "";
-  }
-
-  &--public {
-    background: color-mix(in srgb, var(--color-success) 12%, transparent);
-    color: var(--color-success);
-  }
-
-  &--danger {
-    background: color-mix(in srgb, var(--color-error) 10%, transparent);
-    color: var(--color-error);
-  }
-
-  &--warning {
-    color: var(--color-warning-text);
-  }
-
-  &--info {
-    color: var(--color-warning-text);
+  time {
+    font-size: inherit;
   }
 }
 

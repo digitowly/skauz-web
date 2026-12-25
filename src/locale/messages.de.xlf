@@ -200,18 +200,6 @@
         <source>Occurrence details</source>
         <target>Beobachtungsdetails</target>
       </trans-unit>
-      <trans-unit id="occurrenceNotProvided" datatype="html">
-        <source>Not provided</source>
-        <target>Nicht angegeben</target>
-      </trans-unit>
-      <trans-unit id="occurrenceObservationDetails" datatype="html">
-        <source>Observation details</source>
-        <target>Angaben zur Beobachtung</target>
-      </trans-unit>
-      <trans-unit id="occurrenceObserverConfidence" datatype="html">
-        <source>Observer confidence</source>
-        <target>Sicherheit der beobachtenden Person</target>
-      </trans-unit>
       <trans-unit id="occurrenceCoordinates" datatype="html">
         <source>Coordinates</source>
         <target>Koordinaten</target>
@@ -227,18 +215,6 @@
       <trans-unit id="occurrenceLocation" datatype="html">
         <source>Location</source>
         <target>Standort</target>
-      </trans-unit>
-      <trans-unit id="occurrenceKingdom" datatype="html">
-        <source>Kingdom</source>
-        <target>Reich</target>
-      </trans-unit>
-      <trans-unit id="occurrenceDetectionMethod" datatype="html">
-        <source>Detection method</source>
-        <target>Beobachtungsmethode</target>
-      </trans-unit>
-      <trans-unit id="occurrenceEvidence" datatype="html">
-        <source>Evidence</source>
-        <target>Nachweis</target>
       </trans-unit>
       <trans-unit id="occurrenceNotFound" datatype="html">
         <source>Occurrence not found</source>
@@ -284,10 +260,6 @@
         <source>Verification progress</source>
         <target>Fortschritt der Überprüfung</target>
       </trans-unit>
-      <trans-unit id="occurrenceVerificationExplanation" datatype="html">
-        <source>Verification checks the observation’s name and location. It does not make the observation public.</source>
-        <target>Bei der Überprüfung werden Name und Standort der Beobachtung geprüft. Dadurch wird die Beobachtung nicht veröffentlicht.</target>
-      </trans-unit>
       <trans-unit id="occurrenceVisibilitySettings" datatype="html">
         <source>Visibility settings</source>
         <target>Sichtbarkeit ändern</target>
@@ -307,10 +279,6 @@
       <trans-unit id="occurrenceOwnerOnly" datatype="html">
         <source>Only the observer can change its visibility.</source>
         <target>Nur die beobachtende Person kann die Sichtbarkeit ändern.</target>
-      </trans-unit>
-      <trans-unit id="occurrenceMakePrivateExplanation" datatype="html">
-        <source>Make it private to remove it from public view.</source>
-        <target>Wenn du sie auf privat stellst, ist sie nicht mehr öffentlich sichtbar.</target>
       </trans-unit>
       <trans-unit id="occurrenceMakingPrivate" datatype="html">
         <source>Making private…</source>
@@ -332,21 +300,9 @@
         <source>Making public…</source>
         <target>Wird veröffentlicht…</target>
       </trans-unit>
-      <trans-unit id="occurrenceMakePublic" datatype="html">
-        <source>Make public</source>
-        <target>Veröffentlichen</target>
-      </trans-unit>
       <trans-unit id="occurrenceVerifyBeforeSharing" datatype="html">
         <source>Verify this observation before making it public. It stays private until you choose to share it.</source>
         <target>Lass diese Beobachtung vor dem Veröffentlichen überprüfen. Sie bleibt privat, bis du sie selbst teilst.</target>
-      </trans-unit>
-      <trans-unit id="occurrenceVerifying" datatype="html">
-        <source>Verifying…</source>
-        <target>Wird überprüft…</target>
-      </trans-unit>
-      <trans-unit id="occurrenceVerifyObservation" datatype="html">
-        <source>Verify observation</source>
-        <target>Beobachtung überprüfen</target>
       </trans-unit>
       <trans-unit id="occurrenceRejectedSharing" datatype="html">
         <source>This observation could not be verified. It stays private.</source>
@@ -427,38 +383,6 @@
       <trans-unit id="occurrenceStatus_unknown" datatype="html">
         <source>Unknown</source>
         <target>Unbekannt</target>
-      </trans-unit>
-      <trans-unit id="2593136628042282287" datatype="html">
-        <source>Verification progress</source>
-        <target>Fortschritt der Überprüfung</target>
-      </trans-unit>
-      <trans-unit id="8384225360105280028" datatype="html">
-        <source>Complete</source>
-        <target>Abgeschlossen</target>
-      </trans-unit>
-      <trans-unit id="validationStepFailed" datatype="html">
-        <source>Failed</source>
-        <target>Fehlgeschlagen</target>
-      </trans-unit>
-      <trans-unit id="validationStepNotChecked" datatype="html">
-        <source>Not checked</source>
-        <target>Nicht geprüft</target>
-      </trans-unit>
-      <trans-unit id="8953033926734869941" datatype="html">
-        <source>Name</source>
-        <target>Name</target>
-      </trans-unit>
-      <trans-unit id="6252958452340857251" datatype="html">
-        <source>Continent</source>
-        <target>Kontinent</target>
-      </trans-unit>
-      <trans-unit id="2612153957528769606" datatype="html">
-        <source>Area</source>
-        <target>Region</target>
-      </trans-unit>
-      <trans-unit id="8731629588762729279" datatype="html">
-        <source>Locality</source>
-        <target>Ort</target>
       </trans-unit>
       <trans-unit id="8890553633144307762" datatype="html">
         <source>Back</source>
@@ -756,10 +680,6 @@
         <source>Your account couldn't be deleted. Please try again.</source>
         <target>Dein Konto konnte nicht gelöscht werden. Bitte versuche es erneut.</target>
       </trans-unit>
-      <trans-unit id="occurrenceEdit" datatype="html">
-        <source>Edit sighting</source>
-        <target>Sichtung bearbeiten</target>
-      </trans-unit>
       <trans-unit id="editOccurrenceTitle" datatype="html">
         <source>Edit sighting</source>
         <target>Sichtung bearbeiten</target>
@@ -844,97 +764,9 @@
         <source>Back to your sightings</source>
         <target>Zurück zu deinen Sichtungen</target>
       </trans-unit>
-      <trans-unit id="occurrenceYourSighting" datatype="html">
-        <source>Your sighting</source>
-        <target>Deine Sichtung</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStatusLabel" datatype="html">
-        <source>Status</source>
-        <target>Status</target>
-      </trans-unit>
-      <trans-unit id="occurrenceHowMany" datatype="html">
-        <source>How many</source>
-        <target>Anzahl</target>
-      </trans-unit>
-      <trans-unit id="occurrenceSex" datatype="html">
-        <source>Sex</source>
-        <target>Geschlecht</target>
-      </trans-unit>
-      <trans-unit id="occurrenceBehaviour" datatype="html">
-        <source>Behaviour</source>
-        <target>Verhalten</target>
-      </trans-unit>
-      <trans-unit id="occurrenceEditAndResubmit" datatype="html">
-        <source>Edit and re-submit</source>
-        <target>Bearbeiten und erneut einreichen</target>
-      </trans-unit>
-      <trans-unit id="occurrencePublishTitle" datatype="html">
-        <source>Make this sighting public?</source>
-        <target>Diese Sichtung öffentlich machen?</target>
-      </trans-unit>
-      <trans-unit id="occurrencePublishDescription" datatype="html">
-        <source>Anyone can see it and its location. You can make it private again at any time.</source>
-        <target>Alle können sie und ihren Ort sehen. Du kannst sie jederzeit wieder privat machen.</target>
-      </trans-unit>
       <trans-unit id="occurrencePublishCancel" datatype="html">
         <source>Cancel</source>
         <target>Abbrechen</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStateDraftTitle" datatype="html">
-        <source>Not checked yet</source>
-        <target>Noch nicht geprüft</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStateDraftMessage" datatype="html">
-        <source>Start the check when you're ready. It stays private until you share it.</source>
-        <target>Starte die Prüfung, wenn du so weit bist. Sie bleibt privat, bis du sie teilst.</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStateCheckingTitle" datatype="html">
-        <source>Checking · <x id="checks" equiv-text="checks"/> of 4</source>
-        <target>Wird geprüft · <x id="checks" equiv-text="checks"/> von 4</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStateCheckingMessage" datatype="html">
-        <source>Stays private while we check name and place.</source>
-        <target>Bleibt privat, während wir Name und Ort prüfen.</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStateRejectedTitle" datatype="html">
-        <source>Needs a fix</source>
-        <target>Muss korrigiert werden</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStateRejectedMessage" datatype="html">
-        <source>It didn't pass the checks. Correct the species or move the pin, then save to have it checked again.</source>
-        <target>Sie hat die Prüfung nicht bestanden. Korrigiere die Art oder verschiebe die Markierung und speichere, damit sie erneut geprüft wird.</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStateUnavailableTitle" datatype="html">
-        <source>Status unavailable</source>
-        <target>Status nicht verfügbar</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStateUnavailableMessage" datatype="html">
-        <source>This sighting can't be shared right now.</source>
-        <target>Diese Sichtung kann gerade nicht geteilt werden.</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStatePublicTitle" datatype="html">
-        <source>Verified · public</source>
-        <target>Geprüft · öffentlich</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStatePublicMessage" datatype="html">
-        <source>Anyone can see this sighting and its location.</source>
-        <target>Alle können diese Sichtung und ihren Ort sehen.</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStatePrivateTitle" datatype="html">
-        <source>Verified · private</source>
-        <target>Geprüft · privat</target>
-      </trans-unit>
-      <trans-unit id="occurrenceStatePrivateMessage" datatype="html">
-        <source>Ready to share. It stays private until you choose.</source>
-        <target>Bereit zum Teilen. Sie bleibt privat, bis du dich entscheidest.</target>
-      </trans-unit>
-      <trans-unit id="occurrenceVerifyTitle" datatype="html">
-        <source>Verify this observation?</source>
-        <target>Diese Beobachtung prüfen?</target>
-      </trans-unit>
-      <trans-unit id="occurrenceUnpublishTitle" datatype="html">
-        <source>Make this sighting private?</source>
-        <target>Diese Sichtung privat machen?</target>
       </trans-unit>
       <trans-unit id="3529690441207961507" datatype="html">
         <source>Zoom in to scout</source>
@@ -968,29 +800,9 @@
         <source> This app is in early development. Some features may be missing or incomplete. </source>
         <target> Diese App befindet sich in einer frühen Entwicklungsphase. Einige Funktionen können fehlen oder unvollständig sein. </target>
       </trans-unit>
-      <trans-unit id="occurrenceBar" datatype="html">
-        <source>Sighting</source>
-        <target>Sichtung</target>
-      </trans-unit>
-      <trans-unit id="occurrenceMore" datatype="html">
-        <source>More</source>
-        <target>Mehr</target>
-      </trans-unit>
-      <trans-unit id="occurrencePublicSummary" datatype="html">
-        <source> Public · anyone can see it </source>
-        <target> Öffentlich · für alle sichtbar </target>
-      </trans-unit>
       <trans-unit id="sightingsLog" datatype="html">
         <source>Log</source>
         <target>Erfassen</target>
-      </trans-unit>
-      <trans-unit id="sightingsNeedsYou" datatype="html">
-        <source>Needs you</source>
-        <target>Braucht dich</target>
-      </trans-unit>
-      <trans-unit id="sightingsAll" datatype="html">
-        <source> All sightings </source>
-        <target> Alle Sichtungen </target>
       </trans-unit>
       <trans-unit id="sightingsStatusNotChecked" datatype="html">
         <source>Not checked</source>
@@ -1011,10 +823,6 @@
       <trans-unit id="sightingsStatusPublic" datatype="html">
         <source>Public</source>
         <target>Öffentlich</target>
-      </trans-unit>
-      <trans-unit id="sightingsStatusPrivate" datatype="html">
-        <source>Private</source>
-        <target>Privat</target>
       </trans-unit>
       <trans-unit id="sightingFieldSpecies" datatype="html">
         <source>Species</source>
@@ -1243,6 +1051,342 @@
       <trans-unit id="collectionSignIn" datatype="html">
         <source>Sign in or create an account</source>
         <target>Anmelden oder Konto erstellen</target>
+      </trans-unit>
+      <trans-unit id="checksProgress" datatype="html">
+        <source>Verification progress</source>
+        <target>Stand der Prüfung</target>
+      </trans-unit>
+      <trans-unit id="checkName" datatype="html">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="checkContinent" datatype="html">
+        <source>Continent</source>
+        <target>Kontinent</target>
+      </trans-unit>
+      <trans-unit id="checkCountry" datatype="html">
+        <source>Country</source>
+        <target>Land</target>
+      </trans-unit>
+      <trans-unit id="checkRegion" datatype="html">
+        <source>Region</source>
+        <target>Region</target>
+      </trans-unit>
+      <trans-unit id="checkLocality" datatype="html">
+        <source>Locality</source>
+        <target>Ort</target>
+      </trans-unit>
+      <trans-unit id="sightingVerified" datatype="html">
+        <source>Verified</source>
+        <target>Geprüft</target>
+      </trans-unit>
+      <trans-unit id="sightingToName" datatype="html">
+        <source>To name</source>
+        <target>Name fehlt</target>
+      </trans-unit>
+      <trans-unit id="sightingYours" datatype="html">
+        <source>Yours</source>
+        <target>Deine</target>
+      </trans-unit>
+      <trans-unit id="sightingFixTitle" datatype="html">
+        <source>This sighting needs a fix</source>
+        <target>Diese Sichtung braucht eine Korrektur</target>
+      </trans-unit>
+      <trans-unit id="sightingFixReason" datatype="html">
+        <source>Skauz doesn&apos;t know this animal from this part of the world. Is it the right animal, and is the place right on the map?</source>
+        <target>Skauz kennt dieses Tier nicht aus diesem Teil der Welt. Ist es das richtige Tier, und stimmt der Ort auf der Karte?</target>
+      </trans-unit>
+      <trans-unit id="sightingFix" datatype="html">
+        <source>Fix sighting</source>
+        <target>Sichtung korrigieren</target>
+      </trans-unit>
+      <trans-unit id="sightingObservation" datatype="html">
+        <source>Observation</source>
+        <target>Beobachtung</target>
+      </trans-unit>
+      <trans-unit id="sightingChecks" datatype="html">
+        <source>Checks</source>
+        <target>Prüfung</target>
+      </trans-unit>
+      <trans-unit id="sightingAnimal" datatype="html">
+        <source>About this animal</source>
+        <target>Über dieses Tier</target>
+      </trans-unit>
+      <trans-unit id="sightingEdit" datatype="html">
+        <source>Edit</source>
+        <target>Bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="sightingCheckRunning" datatype="html">
+        <source>Checking…</source>
+        <target>Wird geprüft…</target>
+      </trans-unit>
+      <trans-unit id="sightingCheck" datatype="html">
+        <source>Check this sighting</source>
+        <target>Sichtung prüfen</target>
+      </trans-unit>
+      <trans-unit id="sightingShare" datatype="html">
+        <source>Share publicly</source>
+        <target>Öffentlich teilen</target>
+      </trans-unit>
+      <trans-unit id="sightingShareTooEarly" datatype="html">
+        <source>You can share it once it&apos;s checked.</source>
+        <target>Du kannst sie teilen, sobald sie geprüft ist.</target>
+      </trans-unit>
+      <trans-unit id="sightingShareTitle" datatype="html">
+        <source>Share this sighting?</source>
+        <target>Diese Sichtung teilen?</target>
+      </trans-unit>
+      <trans-unit id="sightingShareDescription" datatype="html">
+        <source>Anyone can then see it on the map, with its exact place. You can make it private again.</source>
+        <target>Alle können sie dann auf der Karte sehen, mit dem genauen Ort. Du kannst sie wieder privat machen.</target>
+      </trans-unit>
+      <trans-unit id="sightingShareNotNow" datatype="html">
+        <source>Not now</source>
+        <target>Jetzt nicht</target>
+      </trans-unit>
+      <trans-unit id="sightingCheckTitle" datatype="html">
+        <source>Check this sighting?</source>
+        <target>Diese Sichtung prüfen?</target>
+      </trans-unit>
+      <trans-unit id="sightingCheckDescription" datatype="html">
+        <source>Skauz checks the name and the place. The sighting stays private until you share it.</source>
+        <target>Skauz prüft den Namen und den Ort. Die Sichtung bleibt privat, bis du sie teilst.</target>
+      </trans-unit>
+      <trans-unit id="sightingYou" datatype="html">
+        <source>You</source>
+        <target>Du</target>
+      </trans-unit>
+      <trans-unit id="sightingSkauzScout" datatype="html">
+        <source>Skauz scout</source>
+        <target>Skauz-Scout</target>
+      </trans-unit>
+      <trans-unit id="sightingIsPublic" datatype="html">
+        <source>Public. Anyone can see it</source>
+        <target>Öffentlich. Alle können sie sehen</target>
+      </trans-unit>
+      <trans-unit id="sightingIsPrivate" datatype="html">
+        <source>Private. Only you can see it</source>
+        <target>Privat. Nur du kannst sie sehen</target>
+      </trans-unit>
+      <trans-unit id="sightingUntilShared" datatype="html">
+        <source>Private until you share it</source>
+        <target>Privat, bis du sie teilst</target>
+      </trans-unit>
+      <trans-unit id="checksPassed" datatype="html">
+        <source>Name and place checked. This record counts for science.</source>
+        <target>Name und Ort sind geprüft. Diese Sichtung zählt für die Wissenschaft.</target>
+      </trans-unit>
+      <trans-unit id="checksPartlyPassed" datatype="html">
+        <source>Name checked, and the place as far as Skauz knows it.</source>
+        <target>Der Name ist geprüft, und der Ort, soweit Skauz ihn kennt.</target>
+      </trans-unit>
+      <trans-unit id="checksPlaceRunning" datatype="html">
+        <source>Name checked. Skauz is still checking the place.</source>
+        <target>Der Name ist geprüft. Den Ort prüft Skauz noch.</target>
+      </trans-unit>
+      <trans-unit id="checksRunning" datatype="html">
+        <source>Skauz is checking the name and the place.</source>
+        <target>Skauz prüft den Namen und den Ort.</target>
+      </trans-unit>
+      <trans-unit id="checksFailed" datatype="html">
+        <source>The name and the place don&apos;t fit together. You can keep the sighting as it is. It then stays private and can&apos;t be shared.</source>
+        <target>Name und Ort passen nicht zusammen. Du kannst die Sichtung so lassen. Sie bleibt dann privat und kann nicht geteilt werden.</target>
+      </trans-unit>
+      <trans-unit id="checksNotStarted" datatype="html">
+        <source>Not checked yet. You can share a sighting once it&apos;s checked.</source>
+        <target>Noch nicht geprüft. Teilen kannst du eine Sichtung, sobald sie geprüft ist.</target>
+      </trans-unit>
+      <trans-unit id="checksUnavailable" datatype="html">
+        <source>The checks aren&apos;t available right now.</source>
+        <target>Die Prüfung ist gerade nicht verfügbar.</target>
+      </trans-unit>
+      <trans-unit id="factOne" datatype="html">
+        <source>One</source>
+        <target>Eins</target>
+      </trans-unit>
+      <trans-unit id="factPair" datatype="html">
+        <source>A pair</source>
+        <target>Ein Paar</target>
+      </trans-unit>
+      <trans-unit id="factSmallGroup" datatype="html">
+        <source>3 to 10</source>
+        <target>3 bis 10</target>
+      </trans-unit>
+      <trans-unit id="factLargeGroup" datatype="html">
+        <source>A big group</source>
+        <target>Eine große Gruppe</target>
+      </trans-unit>
+      <trans-unit id="factHerd" datatype="html">
+        <source>A herd</source>
+        <target>Ein Rudel</target>
+      </trans-unit>
+      <trans-unit id="factFlock" datatype="html">
+        <source>A flock</source>
+        <target>Ein Schwarm</target>
+      </trans-unit>
+      <trans-unit id="factTracks" datatype="html">
+        <source>Tracks</source>
+        <target>Fährte</target>
+      </trans-unit>
+      <trans-unit id="factDroppings" datatype="html">
+        <source>Droppings</source>
+        <target>Kot</target>
+      </trans-unit>
+      <trans-unit id="factNest" datatype="html">
+        <source>Nest</source>
+        <target>Nest</target>
+      </trans-unit>
+      <trans-unit id="factPellet" datatype="html">
+        <source>Pellet</source>
+        <target>Gewölle</target>
+      </trans-unit>
+      <trans-unit id="factFeathers" datatype="html">
+        <source>Feathers</source>
+        <target>Federn</target>
+      </trans-unit>
+      <trans-unit id="factFoodRemains" datatype="html">
+        <source>Food remains</source>
+        <target>Fraßspuren</target>
+      </trans-unit>
+      <trans-unit id="factBurrow" datatype="html">
+        <source>Burrow</source>
+        <target>Bau</target>
+      </trans-unit>
+      <trans-unit id="factSawIt" datatype="html">
+        <source>Saw it</source>
+        <target>Gesehen</target>
+      </trans-unit>
+      <trans-unit id="factHeardIt" datatype="html">
+        <source>Heard it</source>
+        <target>Gehört</target>
+      </trans-unit>
+      <trans-unit id="factUnknown" datatype="html">
+        <source>Unknown</source>
+        <target>Unbekannt</target>
+      </trans-unit>
+      <trans-unit id="factMale" datatype="html">
+        <source>Male</source>
+        <target>Männlich</target>
+      </trans-unit>
+      <trans-unit id="factFemale" datatype="html">
+        <source>Female</source>
+        <target>Weiblich</target>
+      </trans-unit>
+      <trans-unit id="factAdult" datatype="html">
+        <source>Adult</source>
+        <target>Ausgewachsen</target>
+      </trans-unit>
+      <trans-unit id="factSubadult" datatype="html">
+        <source>Nearly adult</source>
+        <target>Fast ausgewachsen</target>
+      </trans-unit>
+      <trans-unit id="factYoung" datatype="html">
+        <source>Young</source>
+        <target>Jungtier</target>
+      </trans-unit>
+      <trans-unit id="factEgg" datatype="html">
+        <source>Egg</source>
+        <target>Ei</target>
+      </trans-unit>
+      <trans-unit id="factNoticed" datatype="html">
+        <source>Noticed</source>
+        <target>Bemerkt</target>
+      </trans-unit>
+      <trans-unit id="factHowMany" datatype="html">
+        <source>How many</source>
+        <target>Wie viele</target>
+      </trans-unit>
+      <trans-unit id="factSex" datatype="html">
+        <source>Sex</source>
+        <target>Geschlecht</target>
+      </trans-unit>
+      <trans-unit id="factAge" datatype="html">
+        <source>Age</source>
+        <target>Alter</target>
+      </trans-unit>
+      <trans-unit id="factDoing" datatype="html">
+        <source>Doing</source>
+        <target>Verhalten</target>
+      </trans-unit>
+      <trans-unit id="factHowSure" datatype="html">
+        <source>How sure</source>
+        <target>Wie sicher</target>
+      </trans-unit>
+      <trans-unit id="factCondition" datatype="html">
+        <source>Condition</source>
+        <target>Zustand</target>
+      </trans-unit>
+      <trans-unit id="factFoundDead" datatype="html">
+        <source>Found dead</source>
+        <target>Tot gefunden</target>
+      </trans-unit>
+      <trans-unit id="factWild" datatype="html">
+        <source>Wild?</source>
+        <target>Wild?</target>
+      </trans-unit>
+      <trans-unit id="factKept" datatype="html">
+        <source>Kept animal</source>
+        <target>Gehaltenes Tier</target>
+      </trans-unit>
+      <trans-unit id="factSigns" datatype="html">
+        <source>Signs: <x id="sign" equiv-text="sign"/></source>
+        <target>Spuren: <x id="sign" equiv-text="sign"/></target>
+      </trans-unit>
+      <trans-unit id="factCertain" datatype="html">
+        <source>Certain</source>
+        <target>Sicher</target>
+      </trans-unit>
+      <trans-unit id="factLikely" datatype="html">
+        <source>Likely</source>
+        <target>Wahrscheinlich</target>
+      </trans-unit>
+      <trans-unit id="factNotSure" datatype="html">
+        <source>Not sure</source>
+        <target>Unsicher</target>
+      </trans-unit>
+      <trans-unit id="timeBeforeSix" datatype="html">
+        <source>before 6:00</source>
+        <target>vor 6 Uhr</target>
+      </trans-unit>
+      <trans-unit id="timeMorning" datatype="html">
+        <source>morning</source>
+        <target>morgens</target>
+      </trans-unit>
+      <trans-unit id="timeAfternoon" datatype="html">
+        <source>afternoon</source>
+        <target>nachmittags</target>
+      </trans-unit>
+      <trans-unit id="timeEvening" datatype="html">
+        <source>evening</source>
+        <target>abends</target>
+      </trans-unit>
+      <trans-unit id="timeNotSet" datatype="html">
+        <source>time not set</source>
+        <target>ohne Uhrzeit</target>
+      </trans-unit>
+      <trans-unit id="collectionIntro" datatype="html">
+        <source>Everything you&apos;ve logged. Private until you share it.</source>
+        <target>Alles, was du eingetragen hast. Privat, bis du es teilst.</target>
+      </trans-unit>
+      <trans-unit id="sightingNotNamed" datatype="html">
+        <source>Not named yet</source>
+        <target>Noch ohne Namen</target>
+      </trans-unit>
+      <trans-unit id="compassNorth" datatype="html">
+        <source>N</source>
+        <target>N</target>
+      </trans-unit>
+      <trans-unit id="compassSouth" datatype="html">
+        <source>S</source>
+        <target>S</target>
+      </trans-unit>
+      <trans-unit id="compassEast" datatype="html">
+        <source>E</source>
+        <target>O</target>
+      </trans-unit>
+      <trans-unit id="compassWest" datatype="html">
+        <source>W</source>
+        <target>W</target>
       </trans-unit>
     </body>
   </file>

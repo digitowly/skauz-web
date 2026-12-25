@@ -1,12 +1,17 @@
 import { Component, computed, effect, inject } from '@angular/core';
-import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { UserOccurrencesService } from '../../../services/occurrence/user-occurrences/user-occurrences.service';
-import {
-  Occurrence,
-  SubmissionStatus,
-} from '../../../services/occurrence/occurrence.model';
+import { Occurrence } from '../../../services/occurrence/occurrence.model';
 import { IconComponent } from '../../../components/icon/icon.component';
+import { SightingTagComponent } from '../components/sighting-tag/sighting-tag.component';
+import { SpeciesPictureComponent } from '../components/species-picture/species-picture.component';
+import {
+  newestFirst,
+  quantityLabel,
+  roughTime,
+  sightingState,
+} from '../sighting';
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
 
 @Component({
@@ -15,7 +20,8 @@ import { OccurrenceValidationService } from '../../../services/occurrence/occurr
     IconComponent,
     DatePipe,
     RouterLink,
-    NgTemplateOutlet,
+    SightingTagComponent,
+    SpeciesPictureComponent,
   ],
   templateUrl: './submitted-occurrences.component.html',
   styleUrl: './submitted-occurrences.component.scss',
@@ -40,7 +46,9 @@ export class SubmittedOccurrencesComponent {
 
   protected readonly occurrences = computed<Occurrence[]>(() => {
     if (this.hasLoadError()) return [];
-    const occurrences = this.userOccurrencesService.resource.value() || [];
+    const occurrences = newestFirst(
+      this.userOccurrencesService.resource.value() || [],
+    );
     if (this.validationService.resource.status() !== 'resolved') {
       return occurrences;
     }
@@ -55,17 +63,9 @@ export class SubmittedOccurrencesComponent {
     );
   });
 
-  /** What needs the observer comes first: rejected sightings and ones never sent for checking. */
-  protected readonly groups = computed(() => {
-    const needsYou: Occurrence[] = [];
-    const others: Occurrence[] = [];
-    for (const occurrence of this.occurrences()) {
-      (needsObserver(occurrence) ? needsYou : others).push(occurrence);
-    }
-    return { needsYou, others };
-  });
-
-  protected readonly statusPill = statusPill;
+  protected readonly quantityLabel = quantityLabel;
+  protected readonly roughTime = roughTime;
+  protected readonly sightingState = sightingState;
 
   constructor() {
     effect(() => {
@@ -92,33 +92,5 @@ export class SubmittedOccurrencesComponent {
 
   protected reloadOccurrences(): void {
     this.userOccurrencesService.resource.reload();
-  }
-}
-
-type PillTone = 'public' | 'private' | 'danger' | 'warning' | 'info' | 'quiet';
-
-function needsObserver(occurrence: Occurrence): boolean {
-  return (
-    occurrence.status === SubmissionStatus.REJECTED ||
-    occurrence.status === SubmissionStatus.DRAFT
-  );
-}
-
-function statusPill(occurrence: Occurrence): { tone: PillTone; label: string } {
-  switch (occurrence.status) {
-    case SubmissionStatus.DRAFT:
-      return { tone: 'warning', label: $localize`:@@sightingsStatusNotChecked:Not checked` };
-    case SubmissionStatus.IN_REVIEW:
-    case SubmissionStatus.NAME_VERIFIED:
-      return { tone: 'info', label: $localize`:@@sightingsStatusChecking:Checking` };
-    case SubmissionStatus.REJECTED:
-      return { tone: 'danger', label: $localize`:@@sightingsStatusNeedsFix:Needs a fix` };
-    case SubmissionStatus.DELETED:
-    case SubmissionStatus.UNKNOWN:
-      return { tone: 'quiet', label: $localize`:@@sightingsStatusUnavailable:Unavailable` };
-    default:
-      return occurrence.is_visible
-        ? { tone: 'public', label: $localize`:@@sightingsStatusPublic:Public` }
-        : { tone: 'private', label: $localize`:@@sightingsStatusPrivate:Private` };
   }
 }

@@ -1,51 +1,41 @@
-@if (groups().needsYou.length) {
-  <section class="sighting-group" aria-labelledby="needs-you-heading">
-    <h2 id="needs-you-heading" class="sighting-group__title sighting-group__title--needs-you">
-      <span i18n="@@sightingsNeedsYou">Needs you</span> · {{ groups().needsYou.length }}
-    </h2>
-    <ng-container
-      [ngTemplateOutlet]="rows"
-      [ngTemplateOutletContext]="{ $implicit: groups().needsYou }"
-    />
-  </section>
-}
-@if (groups().others.length) {
-  <section class="sighting-group" aria-labelledby="all-sightings-heading">
-    <h2 id="all-sightings-heading" class="sighting-group__title" i18n="@@sightingsAll">
-      All sightings
-    </h2>
-    <ng-container
-      [ngTemplateOutlet]="rows"
-      [ngTemplateOutletContext]="{ $implicit: groups().others }"
-    />
-  </section>
-}
-
-<ng-template #rows let-occurrences>
+@if (occurrences().length) {
+  <p class="intro" i18n="@@collectionIntro">
+    Everything you've logged. Private until you share it.
+  </p>
   <ul class="sighting-list">
-    @for (occurrence of occurrences; track occurrence.id) {
-      @let pill = statusPill(occurrence);
+    @for (occurrence of occurrences(); track occurrence.id) {
       <li>
         <a class="sighting-row" [routerLink]="['/sightings', occurrence.id]">
-          <span class="sighting-thumb sighting-thumb--{{ pill.tone }}" aria-hidden="true">
-            <app-icon name="binoculars" size="size-medium" />
-          </span>
+          <species-picture [url]="occurrence.species?.thumbnail" />
           <span class="sighting-text">
-            <span class="sighting-name">{{ occurrence.submitted_name }}</span>
-            @if (occurrence.scientific_name) {
-              <span class="sighting-scientific">{{ occurrence.scientific_name }}</span>
-            }
-            <time class="sighting-observed" [attr.datetime]="occurrence.observed_at">
-              {{ occurrence.observed_at | date: "mediumDate" }} ·
-              {{ occurrence.observed_at | date: "shortTime" }}
-            </time>
+            <span class="sighting-name">
+              @if (occurrence.submitted_name) {
+                {{ occurrence.submitted_name }}
+              } @else {
+                <ng-container i18n="@@sightingNotNamed"
+                  >Not named yet</ng-container
+                >
+              }
+            </span>
+            <span class="sighting-observed">
+              <time [attr.datetime]="occurrence.observed_at"
+                >{{ occurrence.observed_at | date: "mediumDate" }},
+                {{
+                  roughTime(occurrence) ??
+                    (occurrence.observed_at | date: "shortTime")
+                }}</time
+              >
+              @if (quantityLabel(occurrence.quantity_estimate); as quantity) {
+                · {{ quantity }}
+              }
+            </span>
           </span>
-          <span class="status-pill status-pill--{{ pill.tone }}">{{ pill.label }}</span>
+          <sighting-tag [state]="sightingState(occurrence)" />
         </a>
       </li>
     }
   </ul>
-</ng-template>
+}
 
 @if (!occurrences().length) {
   @if (hasLoadError()) {

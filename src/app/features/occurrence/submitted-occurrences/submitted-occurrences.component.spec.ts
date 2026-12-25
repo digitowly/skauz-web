@@ -131,15 +131,10 @@ describe('SubmittedOccurrencesComponent', () => {
     return Array.from(fixture.nativeElement.querySelectorAll('a.sighting-row'));
   }
 
-  function groups(): { title: string; ids: string[] }[] {
+  function tags(): (string | undefined)[] {
     return Array.from<HTMLElement>(
-      fixture.nativeElement.querySelectorAll('.sighting-group'),
-    ).map((group) => ({
-      title: (group.querySelector('h2')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
-      ids: Array.from(group.querySelectorAll('a.sighting-row')).map(
-        (row) => row.getAttribute('href')?.split('/').pop() ?? '',
-      ),
-    }));
+      fixture.nativeElement.querySelectorAll('sighting-tag'),
+    ).map((tag) => tag.textContent?.trim());
   }
 
   it('should create', () => {
@@ -152,68 +147,56 @@ describe('SubmittedOccurrencesComponent', () => {
     expect(links).toEqual(['/sightings/draft-id', '/sightings/review-id']);
   });
 
-  it('puts rejected and unchecked sightings under Needs you and keeps their order', () => {
+  it('shows one list, newest first, whatever a sighting needs', () => {
     occurrences.set([
-      occurrence('fox', SubmissionStatus.VERIFIED, true),
-      occurrence('buzzard', SubmissionStatus.REJECTED),
-      occurrence('heron', SubmissionStatus.VERIFIED),
-      occurrence('badger', SubmissionStatus.DRAFT),
+      {
+        ...occurrence('buzzard', SubmissionStatus.REJECTED),
+        observed_at: '2026-08-10T08:00:00Z',
+      },
+      {
+        ...occurrence('fox', SubmissionStatus.VERIFIED, true),
+        observed_at: '2026-08-12T08:00:00Z',
+      },
+      {
+        ...occurrence('badger', SubmissionStatus.DRAFT),
+        observed_at: '2026-08-11T08:00:00Z',
+      },
     ]);
     fixture.detectChanges();
 
-    const [needsYou, all] = groups();
-    expect(needsYou.title).toBe('Needs you · 2');
-    expect(needsYou.ids).toEqual(['buzzard', 'badger']);
-    expect(all.title).toBe('All sightings');
-    expect(all.ids).toEqual(['fox', 'heron']);
+    expect(rows().map((row) => row.getAttribute('href'))).toEqual([
+      '/sightings/fox',
+      '/sightings/badger',
+      '/sightings/buzzard',
+    ]);
+    expect(tags()).toEqual(['Verified', 'Not checked', 'Needs a fix']);
+    expect(fixture.nativeElement.querySelector('h2')).toBeNull();
   });
 
-  it('leaves out a group with nothing in it', () => {
-    occurrences.set([occurrence('fox', SubmissionStatus.VERIFIED, true)]);
+  it('says when it was and how many there were', () => {
+    occurrences.set([
+      {
+        ...occurrence('crane', SubmissionStatus.VERIFIED),
+        quantity_estimate: 'flock',
+        time_start: '12:00:00',
+        time_end: '18:00:00',
+      },
+    ]);
     fixture.detectChanges();
 
-    expect(groups().map((group) => group.title)).toEqual(['All sightings']);
+    expect(rows()[0].textContent?.replace(/\s+/g, ' ')).toContain(
+      'Aug 19, 2026, afternoon · A flock',
+    );
   });
 
-  it('labels each sighting with what it needs from its observer', () => {
+  it('asks to name a sighting without a name', () => {
     occurrences.set([
-      occurrence('a', SubmissionStatus.DRAFT),
-      occurrence('b', SubmissionStatus.IN_REVIEW),
-      occurrence('c', SubmissionStatus.NAME_VERIFIED),
-      occurrence('d', SubmissionStatus.REJECTED),
-      occurrence('e', SubmissionStatus.DELETED),
-      occurrence('f', SubmissionStatus.UNKNOWN),
-      occurrence('g', SubmissionStatus.VERIFIED, true),
-      occurrence('h', SubmissionStatus.GEO_COUNTRY_VERIFIED),
+      { ...occurrence('who', SubmissionStatus.DRAFT), submitted_name: '' },
     ]);
     fixture.detectChanges();
 
-    const pills = Array.from<HTMLElement>(
-      fixture.nativeElement.querySelectorAll('.status-pill'),
-    ).map((pill) => [pill.textContent?.trim(), pill.className.split('--')[1]]);
-    expect(pills).toEqual([
-      ['Not checked', 'warning'],
-      ['Needs a fix', 'danger'],
-      ['Checking', 'info'],
-      ['Checking', 'info'],
-      ['Unavailable', 'quiet'],
-      ['Unavailable', 'quiet'],
-      ['Public', 'public'],
-      ['Private', 'private'],
-    ]);
-  });
-
-  it('shows the scientific name only once verification resolved it', () => {
-    occurrences.set([
-      { ...occurrence('fox', SubmissionStatus.VERIFIED), scientific_name: 'Vulpes vulpes' },
-      occurrence('badger', SubmissionStatus.DRAFT),
-    ]);
-    fixture.detectChanges();
-
-    const names = Array.from<HTMLElement>(
-      fixture.nativeElement.querySelectorAll('.sighting-scientific'),
-    ).map((name) => name.textContent?.trim());
-    expect(names).toEqual(['Vulpes vulpes']);
+    expect(rows()[0].textContent).toContain('Not named yet');
+    expect(tags()).toEqual(['To name']);
   });
 
   it('reloads occurrences after validation resolves', () => {
@@ -233,8 +216,8 @@ describe('SubmittedOccurrencesComponent', () => {
     expect(reload).toHaveBeenCalledOnce();
     expect(clearValidationResult).not.toHaveBeenCalled();
     expect(
-      fixture.nativeElement.querySelector('.status-pill').textContent,
-    ).toContain('Private');
+      fixture.nativeElement.querySelector('sighting-tag').textContent,
+    ).toContain('Verified');
 
     occurrences.set([occurrence('draft-id', SubmissionStatus.NAME_VERIFIED)]);
     occurrencesStatus.set('resolved');
@@ -244,7 +227,7 @@ describe('SubmittedOccurrencesComponent', () => {
     expect(clearValidationResult).toHaveBeenCalledOnce();
     expect(clearValidationResult).toHaveBeenCalledWith(undefined);
     expect(
-      fixture.nativeElement.querySelector('.status-pill').textContent,
+      fixture.nativeElement.querySelector('sighting-tag').textContent,
     ).toContain('Checking');
   });
 });

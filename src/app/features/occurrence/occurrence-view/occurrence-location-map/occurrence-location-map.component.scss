@@ -12,7 +12,7 @@
   width: 100%;
   height: var(--map-height, 12rem);
   overflow: hidden;
-  border-radius: 0.75rem;
+  border-radius: var(--map-radius, 0.75rem);
 
   @media (min-width: breakpoint.$md) {
     height: var(--map-height-md, 15rem);

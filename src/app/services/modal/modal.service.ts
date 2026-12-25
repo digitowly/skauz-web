@@ -12,6 +12,11 @@ export class ModalService {
   );
   private readonly document = inject(DOCUMENT);
 
+  private readonly blockers = signal(0);
+
+  /** A question that has to be answered first keeps everything behind it out of reach. */
+  readonly blocksPage = computed(() => this.blockers() > 0);
+
   readonly hasOpenModal = computed(() => this.activeModal() !== null);
 
   constructor() {
@@ -35,6 +40,12 @@ export class ModalService {
 
   closeAll(): void {
     this.activeModal.set(null);
+  }
+
+  /** Returns how to give the page back. */
+  blockPage(): () => void {
+    this.blockers.update((count) => count + 1);
+    return () => this.blockers.update((count) => count - 1);
   }
 
   isOpen(id: string): boolean {
