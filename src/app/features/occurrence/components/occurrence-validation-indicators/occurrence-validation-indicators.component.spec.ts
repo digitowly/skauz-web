@@ -54,7 +54,7 @@ describe('OccurrenceValidationIndicatorsComponent', () => {
       fixture.nativeElement.querySelectorAll('.validation-step-dot--not-checked'),
     ).toHaveLength(2);
     expect(
-      fixture.nativeElement.querySelectorAll('app-icon[name="cross"]'),
+      fixture.nativeElement.querySelectorAll('app-icon[name="close"]'),
     ).toHaveLength(0);
   });
 
@@ -65,7 +65,7 @@ describe('OccurrenceValidationIndicatorsComponent', () => {
 
     expect(
       fixture.nativeElement.querySelectorAll(
-        '.validation-step--failed app-icon[name="cross"]',
+        '.validation-step--failed app-icon[name="close"]',
       ),
     ).toHaveLength(1);
     expect(

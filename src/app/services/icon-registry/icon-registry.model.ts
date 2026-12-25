@@ -1,30 +1,14 @@
+import { IconName as SharedIconName } from '../../icons.generated';
+
 export type IconName =
-  | 'search'
-  | 'cross'
-  | 'check'
-  | 'map'
-  | 'map-arrow'
-  | 'user'
+  | SharedIconName
   | 'home'
-  | 'discover'
-  | 'chevron'
-  | 'arrow-link'
-  | 'plus'
   | 'zoom-in'
   | 'zoom-out'
   | 'minus-circle'
   | 'plus-circle'
   | 'add-pin'
-  | 'pencil'
   | 'more'
-  | 'trash'
-  | 'reload'
-  | 'binoculars'
-  | 'clock'
-  | 'eye-open'
-  | 'eye-closed'
   | 'gps'
-  | 'logout'
-  | 'mail'
   | 'google'
   | 'apple';

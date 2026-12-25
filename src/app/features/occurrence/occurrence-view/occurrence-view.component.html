@@ -52,7 +52,7 @@
                   [disabled]="publicationService.isLoading()"
                   (click)="askToUnpublish()"
                 >
-                  <app-icon name="eye-closed" size="size-small" aria-hidden="true" />
+                  <app-icon name="eye_off" size="size-small" aria-hidden="true" />
                   @if (publicationService.isUnpublishing(occurrence.id)) {
                     <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
                   } @else {

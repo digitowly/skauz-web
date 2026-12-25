@@ -4,6 +4,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 
 import { IconComponent } from './icon.component';
 import { registerIcons } from '../../icons';
+import { ICONS, IconName } from '../../icons.generated';
 import { IconRegistryService } from '../../services/icon-registry/icon-registry.service';
 
 @Component({
@@ -44,20 +45,22 @@ describe('IconComponent', () => {
     expect(getComputedStyle(fixture.nativeElement).flexShrink).toBe('0');
   });
 
-  it('sizes the chevron SVG to fill its wrapper with a visible stroke', () => {
+  it('draws the shared chevron with a visible stroke', () => {
     const svg = fixture.nativeElement.querySelector('svg');
 
-    expect(svg.getAttribute('width')).toBe('100%');
-    expect(svg.getAttribute('height')).toBe('100%');
-    expect(svg.querySelector('polyline').getAttribute('stroke')).toBe(
-      'currentColor',
-    );
-    expect(svg.querySelector('polyline').getAttribute('stroke-width')).toBe(
-      '1.5',
-    );
+    expect(svg.getAttribute('stroke')).toBe('currentColor');
+    expect(svg.getAttribute('stroke-width')).toBe('1.5');
   });
 
-  it.each(['home', 'map', 'search', 'check', 'cross', 'apple'])(
+  it('registers every shared icon', () => {
+    const registry = TestBed.inject(IconRegistryService);
+
+    for (const name of Object.keys(ICONS) as IconName[]) {
+      expect(registry.getIcon(name), name).not.toBeNull();
+    }
+  });
+
+  it.each(['home', 'map', 'chevron', 'search', 'check', 'close', 'apple'])(
     'explicitly sizes the injected %s SVG even without width and height attributes',
     async (name) => {
       fixture.componentRef.setInput('name', name);
