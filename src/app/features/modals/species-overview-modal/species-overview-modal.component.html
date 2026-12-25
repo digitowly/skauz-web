@@ -2,16 +2,23 @@
   [title]="title()"
   [modalId]="modalId()"
   [isLoading]="isLoading()"
-  [heroImage]="heroImage"
+  [heroImage]="heroImage()"
   (handleClose)="handleClose.emit()"
 >
-  @if (introduction(); as speciesIntroduction) {
-    @for (paragraph of speciesIntroduction.content.paragraphs; track paragraph) {
+  @if (profile()?.description; as description) {
+    @for (paragraph of description.paragraphs; track $index) {
       <p>{{ paragraph }}</p>
     }
 
-    @for (source of speciesIntroduction.content.sources; track source.url) {
-      <source-link [url]="source.url" [label]="source.name" />
+    @for (source of description.sources; track source.url) {
+      <source-link [url]="source.url" [label]="source.name | titlecase" />
     }
+    @if (description.license) {
+      <small>{{ description.license }}</small>
+    }
+  } @else {
+    <p i18n="@@speciesDescriptionUnavailable">
+      There is no description available right now.
+    </p>
   }
 </app-modal>

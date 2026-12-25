@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { AnimalSearchService } from './animal-search.service';
 import { AnimalSearchResponse } from './animal-search.model';
 import { provideZonelessChangeDetection } from '@angular/core';
+import { environment } from '../../../environments/environment';
 
 describe('AnimalSearchService', () => {
   let service: AnimalSearchService;
@@ -87,7 +88,7 @@ describe('AnimalSearchService', () => {
 
     expect(service.resource.value()).toEqual(mockResponse);
     expect(fetch).toHaveBeenCalledWith(
-      expect.stringContaining('q=test'),
+      `${environment.scoutUrl}/species/search?q=test&lang=de`,
       expect.any(Object),
     );
   });

@@ -1,12 +1,13 @@
-import { Component, input, output } from '@angular/core';
+import { TitleCasePipe } from '@angular/common';
+import { Component, computed, input, output } from '@angular/core';
 import { ModalComponent } from '../../../components/modal/modal.component';
 import { SourceLinkComponent } from '../../../components/source-link/source-link.component';
-import { SpeciesIntroduction } from '../../../services/species-content/species-content.model';
+import { SpeciesProfile } from '../../../services/species-content/species-content.model';
 import { ImageSource } from '../../../model/image';
 
 @Component({
   selector: 'species-overview-modal',
-  imports: [ModalComponent, SourceLinkComponent],
+  imports: [ModalComponent, SourceLinkComponent, TitleCasePipe],
   templateUrl: './species-overview-modal.component.html',
   styleUrl: './species-overview-modal.component.scss',
 })
@@ -17,18 +18,21 @@ export class SpeciesOverviewModalComponent {
 
   readonly title = input('');
 
-  readonly introduction = input<SpeciesIntroduction | null>(null);
+  readonly profile = input<SpeciesProfile | null>(null);
 
   readonly handleClose = output();
 
-  get heroImage(): ImageSource | null {
-    if (!this.introduction()) return null;
+  readonly heroImage = computed<ImageSource | null>(() => {
+    const image = this.profile()?.header_image;
+    if (!image) return null;
     return {
-      url: this.introduction()?.image?.url || '',
-      alt: this.introduction()?.image?.description || '',
-      origin: this.introduction()?.image?.origin || '',
-      photographer: this.introduction()?.image?.photographer || '',
-      photographer_url: this.introduction()?.image?.photographer_url || '',
+      url: image.url,
+      alt: image.description ?? '',
+      origin: image.origin,
+      photographer: image.photographer ?? '',
+      photographer_url: image.photographer_url ?? '',
+      creditLine: image.credit_line ?? '',
+      sourceUrl: image.source_url ?? '',
     };
-  }
+  });
 }

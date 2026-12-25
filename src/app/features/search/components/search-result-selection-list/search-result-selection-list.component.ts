@@ -27,16 +27,16 @@ export class SearchResultSelectionListComponent {
 
   readonly selected = signal<AnimalSearchResult | null>(null);
 
-  readonly introduction = computed(
-    () => this.speciesContentService.introductionResource.value() || null,
+  readonly profile = computed(
+    () => this.speciesContentService.profileResource.value() || null,
   );
 
-  readonly isIntroductionLoading = computed(() =>
-    this.speciesContentService.introductionResource.isLoading(),
+  readonly isProfileLoading = computed(() =>
+    this.speciesContentService.profileResource.isLoading(),
   );
 
   select(selection: AnimalSearchResult) {
-    this.speciesContentService.getIntroduction(selection.id);
+    this.speciesContentService.loadProfile(selection);
     this.selected.set(selection);
     this.modalService.open(this.modalId);
   }
