@@ -180,22 +180,6 @@
           <context context-type="linenumber">59,60</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4930506384627295710" datatype="html">
-        <source>Settings</source>
-        <target>Einstellungen</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/user/profile.component.html</context>
-          <context context-type="linenumber">68,69</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3279636347259347513" datatype="html">
-        <source>Dark Mode</source>
-        <target>Dunkler Modus</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/user/profile.component.html</context>
-          <context context-type="linenumber">73,74</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="5957942244130611026" datatype="html">
         <source>Toggle between light and dark theme.</source>
         <target>Zwischen hellem und dunklem Thema umschalten.</target>
@@ -984,14 +968,6 @@
         <source> This app is in early development. Some features may be missing or incomplete. </source>
         <target> Diese App befindet sich in einer frühen Entwicklungsphase. Einige Funktionen können fehlen oder unvollständig sein. </target>
       </trans-unit>
-      <trans-unit id="navigationDiscover" datatype="html">
-        <source>Discover</source>
-        <target>Entdecken</target>
-      </trans-unit>
-      <trans-unit id="navigationSightings" datatype="html">
-        <source>Sightings</source>
-        <target>Sichtungen</target>
-      </trans-unit>
       <trans-unit id="occurrenceBar" datatype="html">
         <source>Sighting</source>
         <target>Sichtung</target>
@@ -1003,10 +979,6 @@
       <trans-unit id="occurrencePublicSummary" datatype="html">
         <source> Public · anyone can see it </source>
         <target> Öffentlich · für alle sichtbar </target>
-      </trans-unit>
-      <trans-unit id="sightingsTitle" datatype="html">
-        <source>Sightings</source>
-        <target>Sichtungen</target>
       </trans-unit>
       <trans-unit id="sightingsLog" datatype="html">
         <source>Log</source>
@@ -1199,6 +1171,78 @@
       <trans-unit id="speciesDescriptionUnavailable" datatype="html">
         <source> There is no description available right now. </source>
         <target> Zurzeit ist keine Beschreibung verfügbar. </target>
+      </trans-unit>
+      <trans-unit id="navigationExplore" datatype="html">
+        <source>Explore</source>
+        <target>Entdecken</target>
+      </trans-unit>
+      <trans-unit id="navigationScout" datatype="html">
+        <source>Scout</source>
+        <target>Scout</target>
+      </trans-unit>
+      <trans-unit id="navigationCollection" datatype="html">
+        <source>Collection</source>
+        <target>Sammlung</target>
+      </trans-unit>
+      <trans-unit id="navigationYou" datatype="html">
+        <source>You</source>
+        <target>Du</target>
+      </trans-unit>
+      <trans-unit id="collectionTitle" datatype="html">
+        <source>Collection</source>
+        <target>Sammlung</target>
+      </trans-unit>
+      <trans-unit id="youTitle" datatype="html">
+        <source>You</source>
+        <target>Du</target>
+      </trans-unit>
+      <trans-unit id="settingsTitle" datatype="html">
+        <source>Settings</source>
+        <target>Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="settingsAppearance" datatype="html">
+        <source>Appearance</source>
+        <target>Darstellung</target>
+      </trans-unit>
+      <trans-unit id="settingsTheme" datatype="html">
+        <source>Theme</source>
+        <target>Design</target>
+      </trans-unit>
+      <trans-unit id="settingsThemeHint" datatype="html">
+        <source>System follows your device's setting.</source>
+        <target>System folgt der Einstellung deines Geräts.</target>
+      </trans-unit>
+      <trans-unit id="settingsAbout" datatype="html">
+        <source>About</source>
+        <target>Über Skauz</target>
+      </trans-unit>
+      <trans-unit id="themeSystem" datatype="html">
+        <source>System</source>
+        <target>System</target>
+      </trans-unit>
+      <trans-unit id="themeDark" datatype="html">
+        <source>Dark</source>
+        <target>Dunkel</target>
+      </trans-unit>
+      <trans-unit id="themeLight" datatype="html">
+        <source>Light</source>
+        <target>Hell</target>
+      </trans-unit>
+      <trans-unit id="pageBarBack" datatype="html">
+        <source>Back</source>
+        <target>Zurück</target>
+      </trans-unit>
+      <trans-unit id="collectionSignInTitle" datatype="html">
+        <source>Sign in to see your sightings</source>
+        <target>Melde dich an, um deine Sichtungen zu sehen</target>
+      </trans-unit>
+      <trans-unit id="collectionSignInDescription" datatype="html">
+        <source> The map works without an account. To log sightings, you need one. </source>
+        <target> Die Karte funktioniert ohne Konto. Um Sichtungen zu erfassen, brauchst du eins. </target>
+      </trans-unit>
+      <trans-unit id="collectionSignIn" datatype="html">
+        <source>Sign in or create an account</source>
+        <target>Anmelden oder Konto erstellen</target>
       </trans-unit>
     </body>
   </file>

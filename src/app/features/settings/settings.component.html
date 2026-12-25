@@ -1,0 +1,25 @@
+<page-bar title="Settings" i18n-title="@@settingsTitle" parent="/user" />
+<div class="settings">
+  <h2 i18n="@@settingsAppearance">Appearance</h2>
+  <section class="group">
+    <div class="theme">
+      <h3 i18n="@@settingsTheme">Theme</h3>
+      <segmented-control
+        label="Theme"
+        i18n-label="@@settingsTheme"
+        [segments]="themes"
+        [selected]="themeService.choice()"
+        (select)="themeService.choose($event)"
+      />
+      <p i18n="@@settingsThemeHint">System follows your device's setting.</p>
+    </div>
+  </section>
+
+  <h2 i18n="@@settingsAbout">About</h2>
+  <section class="group">
+    <a routerLink="/privacy" data-test-id="settings-privacy-link">
+      <span i18n="@@privacyLink">Privacy</span>
+      <app-icon name="chevron" />
+    </a>
+  </section>
+</div>

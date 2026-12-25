@@ -1,6 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ToggleButtonComponent } from '../../components/toggle-button/toggle-button.component';
-import { UiThemeService } from '../../services/ui-theme/ui-theme.service';
 import { UserProfileService } from '../../services/user/user-data/user-profile.service';
 import { ContentContainerComponent } from '../../components/content-container/content-container.component';
 import { PermissionsService } from '../../services/permissions/permissions.service';
@@ -17,7 +15,6 @@ import { ModalService } from '../../services/modal/modal.service';
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
   imports: [
-    ToggleButtonComponent,
     ContentContainerComponent,
     IconComponent,
     RouterLink,
@@ -29,8 +26,6 @@ export class ProfileComponent {
   private readonly userProfileService = inject(UserProfileService);
 
   private readonly permissionsService = inject(PermissionsService);
-
-  private readonly themeService = inject(UiThemeService);
 
   private readonly modalService = inject(ModalService);
 
@@ -60,10 +55,6 @@ export class ProfileComponent {
 
   readonly isProfileLoading = computed(() =>
     this.userProfileService.profileResource.isLoading(),
-  );
-
-  readonly isThemeToggleChecked = computed(
-    () => this.themeService.theme() === 'dark',
   );
 
   readonly hasSpeciesResourcePermission = toSignal(
@@ -110,9 +101,5 @@ export class ProfileComponent {
     } finally {
       this.isDeleting.set(false);
     }
-  }
-
-  toggleTheme() {
-    this.themeService.toggleTheme();
   }
 }

@@ -1,4 +1,16 @@
 <content-container [hideBackButton]="true">
+  <header class="profile-title">
+    <h1 i18n="@@youTitle">You</h1>
+    <button
+      type="button"
+      class="settings-button"
+      routerLink="/user/settings"
+      aria-label="Settings"
+      i18n-aria-label="@@settingsTitle"
+    >
+      <app-icon name="gear" size="size-regular" />
+    </button>
+  </header>
   <div class="user-profile-view">
     @if (isProfileLoading()) {
       <div class="loading-state">
@@ -44,43 +56,26 @@
           <section class="profile-list">
             <a routerLink="/species-resources" class="list-row">
               <span i18n>Submit Resource</span>
-              <span class="list-row-end"><app-icon name="chevron" /></span>
+              <app-icon name="chevron" />
             </a>
           </section>
         }
 
-        <section class="profile-list">
-          <h2 i18n class="section-title">Settings</h2>
-          <div class="list-row">
-            <span i18n>Dark Mode</span>
-            <span class="list-row-end">
-              <toggle-button
-                [isChecked]="isThemeToggleChecked()"
-                (onChange)="toggleTheme()"
-              />
-            </span>
-          </div>
-          <a
-            routerLink="/privacy"
-            class="list-row"
-            data-test-id="profile-privacy-link"
-          >
-            <span i18n="@@privacyLink">Privacy</span>
-            <span class="list-row-end"><app-icon name="chevron" /></span>
-          </a>
-          <button type="button" class="list-row" (click)="logoutUser()">
+        <div class="account-actions">
+          <button type="button" class="btn-secondary" (click)="logoutUser()">
+            <app-icon name="logout" />
             <span i18n>Sign out</span>
           </button>
           <button
             type="button"
-            class="list-row list-row-danger"
+            class="delete-account"
             (click)="openDeleteConfirmation()"
             i18n="@@profileDeleteAccount"
             data-test-id="profile-delete-account"
           >
             Delete account
           </button>
-        </section>
+        </div>
       </div>
     }
   </div>
@@ -100,7 +95,9 @@
       undone.
     </p>
     <label class="delete-word">
-      <span i18n="@@profileDeleteTypeWord">Type {{ deleteWord }} to confirm</span>
+      <span i18n="@@profileDeleteTypeWord"
+        >Type {{ deleteWord }} to confirm</span
+      >
       <input
         type="text"
         autocomplete="off"
@@ -112,7 +109,12 @@
       />
     </label>
     @if (hasDeleteFailed()) {
-      <p class="error-message" role="alert" i18n="@@profileDeleteFailed" data-test-id="profile-delete-error">
+      <p
+        class="error-message"
+        role="alert"
+        i18n="@@profileDeleteFailed"
+        data-test-id="profile-delete-error"
+      >
         Your account couldn't be deleted. Please try again.
       </p>
     }

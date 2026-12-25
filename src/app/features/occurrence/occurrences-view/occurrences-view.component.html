@@ -1,12 +1,31 @@
 <content-container [hideBackButton]="true">
   <header class="sightings-header">
-    <h1 i18n="@@sightingsTitle">Sightings</h1>
-    <button type="button" class="btn-primary" data-test-id="sightings-log" (click)="openLog()">
-      <app-icon name="plus" size="size-small" aria-hidden="true" />
-      <span i18n="@@sightingsLog">Log</span>
-    </button>
+    <h1 i18n="@@collectionTitle">Collection</h1>
+    @if (!isSignedOut()) {
+      <button
+        type="button"
+        class="btn-primary"
+        data-test-id="sightings-log"
+        (click)="openLog()"
+      >
+        <app-icon name="plus" size="size-small" aria-hidden="true" />
+        <span i18n="@@sightingsLog">Log</span>
+      </button>
+    }
   </header>
-  <submitted-occurrences />
+  @if (isSignedOut()) {
+    <section class="sign-in" data-test-id="collection-sign-in">
+      <h2 i18n="@@collectionSignInTitle">Sign in to see your sightings</h2>
+      <p i18n="@@collectionSignInDescription">
+        The map works without an account. To log sightings, you need one.
+      </p>
+      <a routerLink="/user" class="btn-primary" i18n="@@collectionSignIn"
+        >Sign in or create an account</a
+      >
+    </section>
+  } @else {
+    <submitted-occurrences />
+  }
 </content-container>
 
 <log-occurrence-modal [modalId]="logModalId" />

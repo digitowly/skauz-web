@@ -2,7 +2,7 @@ import { Routes } from "@angular/router";
 import { authSpeciesResourceGuard } from "./guards/auth-species-resource-guard/auth-species-resource.guard";
 
 export const routes: Routes = [
-  { path: "", redirectTo: "discover", pathMatch: "full" },
+  { path: "", redirectTo: "map", pathMatch: "full" },
   // Addresses used before the tabs were renamed.
   { path: "home", redirectTo: "discover", pathMatch: "full" },
   { path: "user/occurrences", redirectTo: "sightings", pathMatch: "full" },
@@ -28,6 +28,13 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./features/profile/profile.component").then(
         ({ ProfileComponent }) => ProfileComponent,
+      ),
+  },
+  {
+    path: "user/settings",
+    loadComponent: () =>
+      import("./features/settings/settings.component").then(
+        ({ SettingsComponent }) => SettingsComponent,
       ),
   },
   {
