@@ -1,6 +1,7 @@
 import { describe, beforeEach, it, expect, vi } from 'vitest';
 import { UserProfileService } from './user-profile.service';
 import { TestBed } from '@angular/core/testing';
+import { SpeciesLookupService } from '../../species-lookup/species-lookup.service';
 import { UserResponse } from './user-data.model';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
@@ -37,6 +38,17 @@ describe('UserDataService', () => {
 
   it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+
+  it('forgets the animals somebody saw when they sign out', async () => {
+    const forget = vi
+      .spyOn(TestBed.inject(SpeciesLookupService), 'forget')
+      .mockReturnValue();
+    vi.mocked(fetch).mockResolvedValue({ ok: true } as Response);
+
+    await service.logout();
+
+    expect(forget).toHaveBeenCalledOnce();
   });
 
   it('should load user data on initialization', async () => {

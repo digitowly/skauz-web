@@ -3,10 +3,12 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { ProfileResponse } from './user-data.model';
 import { environment } from '../../../../environments/environment';
+import { SpeciesLookupService } from '../../species-lookup/species-lookup.service';
 
 @Injectable({ providedIn: 'root' })
 export class UserProfileService {
   private readonly http = inject(HttpClient);
+  private readonly speciesLookup = inject(SpeciesLookupService);
   private readonly apiUrl = `${environment.apiUrl}/users/me/profile`;
 
   readonly profileResource = resource({ loader: () => this.fetchProfile() });
@@ -19,6 +21,7 @@ export class UserProfileService {
     if (!response.ok && response.status !== 401) {
       throw new Error('Logout failed');
     }
+    this.speciesLookup.forget();
     this.profileResource.reload();
   }
 
@@ -28,6 +31,7 @@ export class UserProfileService {
         withCredentials: true,
       }),
     );
+    this.speciesLookup.forget();
     this.profileResource.reload();
   }
 
