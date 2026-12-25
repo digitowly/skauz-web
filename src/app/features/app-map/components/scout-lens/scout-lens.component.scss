@@ -1,10 +1,10 @@
 @use "../../../../style/breakpoint";
 @use "../../../../style/layout";
-@use "../../../../style/color";
 
-$lens-color: color.$primary-base;
-$failed-color: color.$warning;
-$user-color: color.$info;
+// The map stays light in the dark theme, so what lies on it keeps the light colours.
+$lens-color: #3a6a1e;
+$failed-color: #7d5300;
+$user-color: #285b86;
 
 :host {
   position: absolute;
@@ -91,7 +91,7 @@ $user-color: color.$info;
   box-shadow: var(--shadow-md);
   color: var(--color-text);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -137,7 +137,7 @@ $user-color: color.$info;
   justify-content: center;
   gap: 0.25rem;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   transition:
     width 0.24s cubic-bezier(0.3, 0.9, 0.35, 1),
     min-width 0.24s cubic-bezier(0.3, 0.9, 0.35, 1),

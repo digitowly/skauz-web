@@ -51,9 +51,6 @@ $btn-size: 48px;
     }
   }
 
-  &:active {
-    box-shadow: var(--control-shadow-pressed);
-  }
 
   &:disabled {
     cursor: default;
