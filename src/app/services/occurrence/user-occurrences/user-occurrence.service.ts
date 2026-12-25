@@ -8,7 +8,7 @@ import { HttpClient } from "@angular/common/http";
 export class UserOccurrenceService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = `${environment.scoutUrl}/user/occurrence`;
+  private readonly apiUrl = `${environment.apiUrl}/user/occurrence`;
 
   readonly id = signal<string>("");
 

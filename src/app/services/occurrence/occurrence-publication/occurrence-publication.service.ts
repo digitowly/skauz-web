@@ -80,7 +80,7 @@ export class OccurrencePublicationService {
     try {
       await firstValueFrom(
         this.http.patch<void>(
-          `${environment.scoutUrl}/user/occurrences/${occurrenceId}/${action}`,
+          `${environment.apiUrl}/user/occurrences/${occurrenceId}/${action}`,
           {},
           { withCredentials: true },
         ),

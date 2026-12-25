@@ -18,7 +18,7 @@ export class SpeciesResourceService {
     withCredentials: true,
   };
 
-  private readonly apiUrl = `${environment.scoutUrl}/user/species-resource`;
+  private readonly apiUrl = `${environment.apiUrl}/user/species-resource`;
 
   createOccurrenceResource(params: CreateSpeciesResourceParams) {
     return this.httpClient.post(this.apiUrl, params, this.httpOptions);

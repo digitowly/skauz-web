@@ -13,8 +13,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const isUserRead =
     req.method === 'GET' &&
     [
-      `${environment.scoutUrl}/users/me/profile`,
-      `${environment.scoutUrl}/user/occurrences`,
+      `${environment.apiUrl}/users/me/profile`,
+      `${environment.apiUrl}/user/occurrences`,
     ].includes(req.url);
 
   return next(req).pipe(
@@ -22,7 +22,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (
         error.status !== 401 ||
         req.url === SESSION_REFRESH_URL ||
-        !req.url.startsWith(`${environment.scoutUrl}/`)
+        !req.url.startsWith(`${environment.apiUrl}/`)
       ) {
         return throwError(() => error);
       }

@@ -33,7 +33,7 @@ export class SpeciesContentService {
   ): Promise<SpeciesProfile | null> {
     try {
       const response = await fetch(
-        `${environment.scoutUrl}/species/${species.id}/profile?lang=${language}`,
+        `${environment.apiUrl}/species/${species.id}/profile?lang=${language}`,
         { signal },
       );
       if (!response.ok) throw new Error('Species profile failed');

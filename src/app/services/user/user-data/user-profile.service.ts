@@ -7,12 +7,12 @@ import { environment } from '../../../../environments/environment';
 @Injectable({ providedIn: 'root' })
 export class UserProfileService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = `${environment.scoutUrl}/users/me/profile`;
+  private readonly apiUrl = `${environment.apiUrl}/users/me/profile`;
 
   readonly profileResource = resource({ loader: () => this.fetchProfile() });
 
   async logout() {
-    const response = await fetch(`${environment.scoutUrl}/auth/logout`, {
+    const response = await fetch(`${environment.apiUrl}/auth/logout`, {
       method: 'POST',
       credentials: 'include',
     });
@@ -24,7 +24,7 @@ export class UserProfileService {
 
   async deleteAccount() {
     await firstValueFrom(
-      this.http.delete(`${environment.scoutUrl}/users/me`, {
+      this.http.delete(`${environment.apiUrl}/users/me`, {
         withCredentials: true,
       }),
     );

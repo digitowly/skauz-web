@@ -18,9 +18,9 @@ import { environment } from '../../../environments/environment';
 class OtherView {}
 
 describe('Profile navigation', () => {
-  const profileUrl = `${environment.scoutUrl}/users/me/profile`;
-  const permissionsUrl = `${environment.scoutUrl}/user/permissions`;
-  const refreshUrl = `${environment.scoutUrl}/auth/refresh/web`;
+  const profileUrl = `${environment.apiUrl}/users/me/profile`;
+  const permissionsUrl = `${environment.apiUrl}/user/permissions`;
+  const refreshUrl = `${environment.apiUrl}/auth/refresh/web`;
   const profile = {
     user: {
       id: 'scout-1',

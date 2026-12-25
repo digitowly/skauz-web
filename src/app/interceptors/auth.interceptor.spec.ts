@@ -15,8 +15,8 @@ import { SESSION_REFRESH_URL } from '../services/session-refresh/session-refresh
 import { environment } from '../../environments/environment';
 
 describe('authInterceptor', () => {
-  const profileUrl = `${environment.scoutUrl}/users/me/profile`;
-  const occurrencesUrl = `${environment.scoutUrl}/user/occurrences`;
+  const profileUrl = `${environment.apiUrl}/users/me/profile`;
+  const occurrencesUrl = `${environment.apiUrl}/user/occurrences`;
   let http: HttpClient;
   let requests: HttpTestingController;
 
@@ -175,14 +175,14 @@ describe('authInterceptor', () => {
     requests
       .expectOne(occurrencesUrl)
       .flush(null, { status: 503, statusText: 'Unavailable' });
-    http.get(`${environment.scoutUrl}/other`).subscribe({ error: failed });
+    http.get(`${environment.apiUrl}/other`).subscribe({ error: failed });
     requests
-      .expectOne(`${environment.scoutUrl}/other`)
+      .expectOne(`${environment.apiUrl}/other`)
       .flush(null, { status: 503, statusText: 'Unavailable' });
     vi.advanceTimersByTime(10000);
     expect(failed).toHaveBeenCalledTimes(2);
     requests.expectNone(occurrencesUrl);
-    requests.expectNone(`${environment.scoutUrl}/other`);
+    requests.expectNone(`${environment.apiUrl}/other`);
   });
 
   it('cancels a scheduled retry when the read is cancelled', () => {

@@ -11,7 +11,7 @@ import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
   providedIn: 'root',
 })
 export class AnimalSearchService {
-  private readonly apiUrl = `${environment.scoutUrl}/species/search`;
+  private readonly apiUrl = `${environment.apiUrl}/species/search`;
 
   readonly isNotAvailable = signal(false);
 

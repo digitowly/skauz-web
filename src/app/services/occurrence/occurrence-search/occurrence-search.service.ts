@@ -11,7 +11,7 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class OccurrenceSearchService {
-  private readonly apiUrl = `${environment.scoutUrl}/occurrences/search`;
+  private readonly apiUrl = `${environment.apiUrl}/occurrences/search`;
 
   private readonly searchRequest = signal<OccurrenceSearchRequest | undefined>(
     undefined,

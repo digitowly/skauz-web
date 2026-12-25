@@ -53,7 +53,7 @@ describe('SpeciesContentService', () => {
     await settle();
 
     expect(fetch).toHaveBeenCalledWith(
-      `${environment.scoutUrl}/species/492/profile?lang=de`,
+      `${environment.apiUrl}/species/492/profile?lang=de`,
       expect.any(Object),
     );
     expect(service.profileResource.value()).toEqual(profile);
