@@ -43,4 +43,9 @@
     max-width: 960px;
     margin: 0 auto;
   }
+
+  @media (min-width: breakpoint.$lg) {
+    max-width: 1320px;
+    padding-inline: 3.5rem;
+  }
 }

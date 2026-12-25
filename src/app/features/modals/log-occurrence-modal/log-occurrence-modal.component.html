@@ -74,12 +74,11 @@
             <div class="select-field">
               <select
                 id="detection_type"
-                [value]="detectionType()"
                 [disabled]="submissionState() === SubmissionState.LOADING"
                 (change)="setDetectionType($event)"
               >
                 @for (option of detectionTypeOptions; track option.value) {
-                  <option [value]="option.value">{{ option.label }}</option>
+                  <option [value]="option.value" [selected]="option.value === detectionType()">{{ option.label }}</option>
                 }
               </select>
               <app-icon name="chevron" size="size-small" aria-hidden="true" />
@@ -91,12 +90,11 @@
               <div class="select-field">
                 <select
                   id="evidence_type"
-                  [value]="evidenceType()"
                   [disabled]="submissionState() === SubmissionState.LOADING"
                   (change)="setEvidenceType($event)"
                 >
                   @for (option of evidenceTypeOptions; track option.value) {
-                    <option [value]="option.value">{{ option.label }}</option>
+                    <option [value]="option.value" [selected]="option.value === evidenceType()">{{ option.label }}</option>
                   }
                 </select>
                 <app-icon name="chevron" size="size-small" aria-hidden="true" />

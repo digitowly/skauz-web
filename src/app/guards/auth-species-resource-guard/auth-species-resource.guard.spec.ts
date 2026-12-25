@@ -59,7 +59,7 @@ describe('authSpeciesGuard', () => {
     ]);
   });
 
-  it('should redirect to /home if RESOURCE_SUBMIT permission is missing', async () => {
+  it('should redirect to /discover if RESOURCE_SUBMIT permission is missing', async () => {
     permissionsServiceMock.hasUserPermissions.mockReturnValue(of(false));
     const mockUrlTree = {} as UrlTree;
     routerMock.parseUrl.mockReturnValue(mockUrlTree);
@@ -73,6 +73,6 @@ describe('authSpeciesGuard', () => {
     expect(res).toBeInstanceOf(RedirectCommand);
     const redirectCommand = res as RedirectCommand;
     expect(redirectCommand.redirectTo).toBe(mockUrlTree);
-    expect(routerMock.parseUrl).toHaveBeenCalledWith('/home');
+    expect(routerMock.parseUrl).toHaveBeenCalledWith('/discover');
   });
 });

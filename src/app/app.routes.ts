@@ -2,9 +2,13 @@ import { Routes } from "@angular/router";
 import { authSpeciesResourceGuard } from "./guards/auth-species-resource-guard/auth-species-resource.guard";
 
 export const routes: Routes = [
-  { path: "", redirectTo: "home", pathMatch: "full" },
+  { path: "", redirectTo: "discover", pathMatch: "full" },
+  // Addresses used before the tabs were renamed.
+  { path: "home", redirectTo: "discover", pathMatch: "full" },
+  { path: "user/occurrences", redirectTo: "sightings", pathMatch: "full" },
+  { path: "user/occurrence/:id", redirectTo: "sightings/:id", pathMatch: "full" },
   {
-    path: "home",
+    path: "discover",
     loadComponent: () =>
       import("../app/features/home/home.component").then(
         ({ HomeComponent }) => HomeComponent,
@@ -27,14 +31,14 @@ export const routes: Routes = [
       ),
   },
   {
-    path: "user/occurrence/:id",
+    path: "sightings/:id",
     loadComponent: () =>
       import("../app/features/occurrence/occurrence-view/occurrence-view.component").then(
         ({ OccurrenceViewComponent }) => OccurrenceViewComponent,
       ),
   },
   {
-    path: "user/occurrences",
+    path: "sightings",
     loadComponent: () =>
       import("../app/features/occurrence/occurrences-view/occurrences-view.component").then(
         ({ OccurrencesViewComponent }) => OccurrencesViewComponent,

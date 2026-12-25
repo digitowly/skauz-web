@@ -1,10 +1,12 @@
 import {
   Component,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
@@ -23,6 +25,10 @@ import { UserOccurrencesService } from '../../../services/occurrence/user-occurr
 import { UserOccurrenceRequest } from '../../../services/occurrence/occurrence.model';
 import { SubmissionState } from '../../species-resource/species-resource.model';
 import { LoginComponent } from '../../login/login.component';
+import {
+  DETECTION_TYPE_OPTIONS,
+  EVIDENCE_TYPE_OPTIONS,
+} from '../occurrence-form-options';
 
 @Component({
   selector: 'log-occurrence-modal',
@@ -40,25 +46,9 @@ import { LoginComponent } from '../../login/login.component';
 export class LogOccurrenceModalComponent {
   private static readonly EVIDENCE_NONE = 'none' as const;
 
-  readonly detectionTypeOptions = [
-    { label: 'Visual', value: 'visual' },
-    { label: 'Auditory', value: 'auditory' },
-    { label: 'Camera trap', value: 'camera_trap' },
-    { label: 'Acoustic sensor', value: 'acoustic_sensor' },
-    { label: 'eDNA', value: 'edna' },
-  ] as const;
+  readonly detectionTypeOptions = DETECTION_TYPE_OPTIONS;
 
-  readonly evidenceTypeOptions = [
-    { label: 'None', value: LogOccurrenceModalComponent.EVIDENCE_NONE },
-    { label: 'Track', value: 'track' },
-    { label: 'Scat', value: 'scat' },
-    { label: 'Nest', value: 'nest' },
-    { label: 'Pellet', value: 'pellet' },
-    { label: 'Feather', value: 'feather' },
-    { label: 'Carcass', value: 'carcass' },
-    { label: 'Food remains', value: 'food_remains' },
-    { label: 'Burrow', value: 'burrow' },
-  ] as const;
+  readonly evidenceTypeOptions = EVIDENCE_TYPE_OPTIONS;
 
   readonly modalId = input.required<string>();
 
@@ -136,6 +126,14 @@ export class LogOccurrenceModalComponent {
       this.occurrenceForm.description().value() !== ''
     );
   });
+
+  constructor() {
+    // The form can open on a page that never asked for the location.
+    effect(() => {
+      if (this.isOpen() && this.isLoggedIn())
+        untracked(() => this.userLocation.getLocation());
+    });
+  }
 
   setConfidence(event: Event) {
     this.confidence.set(+(event.target as HTMLInputElement).value);

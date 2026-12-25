@@ -43,6 +43,7 @@ describe('LogOccurrenceModalComponent', () => {
     speciesEntries: ReturnType<typeof signal<never[]>>;
     onChange: ReturnType<typeof vi.fn>;
   };
+  let getLocation: ReturnType<typeof vi.fn>;
   let mockUserProfileService: {
     profileResource: {
       value: typeof userValue;
@@ -73,6 +74,8 @@ describe('LogOccurrenceModalComponent', () => {
       submit: vi.fn().mockReturnValue(of(undefined)),
       reset: vi.fn(),
     };
+
+    getLocation = vi.fn();
 
     mockModalService = {
       hasOpenModal: signal(false),
@@ -112,6 +115,7 @@ describe('LogOccurrenceModalComponent', () => {
             coordinate: signal(MOCK_COORD),
             isValid: signal(true),
             isApproximate: signal(false),
+            getLocation,
           },
         },
         {
@@ -142,6 +146,46 @@ describe('LogOccurrenceModalComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  describe('when opened', () => {
+    async function open() {
+      mockModalService.isOpen.mockReturnValue(true);
+      userValue.set({ nickname: 'user' });
+      fixture = TestBed.createComponent(LogOccurrenceModalComponent);
+      component = fixture.componentInstance;
+      fixture.componentRef.setInput('modalId', MODAL_ID);
+      await fixture.whenStable();
+    }
+
+    const shown = (id: string) =>
+      document.querySelector<HTMLSelectElement>(`#${id}`)?.value;
+
+    it('asks for the location, which other pages may not have done', async () => {
+      expect(getLocation).not.toHaveBeenCalled();
+      await open();
+      expect(getLocation).toHaveBeenCalled();
+    });
+
+    it('shows the choices it would save in the dropdowns', async () => {
+      await open();
+      expect(shown('detection_type')).toBe(component.detectionType());
+      expect(shown('evidence_type')).toBe(component.evidenceType());
+    });
+
+    it('shows no evidence after switching away from visual and back', async () => {
+      await open();
+      component.setDetectionType({
+        target: { value: 'auditory' },
+      } as unknown as Event);
+      await fixture.whenStable();
+      component.setDetectionType({
+        target: { value: 'visual' },
+      } as unknown as Event);
+      await fixture.whenStable();
+      expect(shown('detection_type')).toBe('visual');
+      expect(shown('evidence_type')).toBe('none');
+    });
   });
 
   describe('isSubmittable', () => {

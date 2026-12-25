@@ -8,6 +8,7 @@ export type IconName =
   | 'minus-circle'
   | 'plus-circle'
   | 'add-pin'
+  | 'more'
   | 'gps'
   | 'google'
   | 'apple';

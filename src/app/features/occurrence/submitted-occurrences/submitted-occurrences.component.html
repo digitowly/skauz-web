@@ -1,68 +1,83 @@
-<div class="occurrence-list">
-  @for (occurrence of occurrences(); track occurrence.id) {
-    <div class="occurrence-item">
-      <div class="occurrence-item-header">
-        <p class="occurrence-item-title">{{ occurrence.submitted_name }}</p>
-        <a
-          class="occurrence-detail-link"
-          tooltip="View occurrence details"
-          [routerLink]="['/user/occurrence', occurrence.id]"
-        >
-          <span i18n>Details</span>
-          <app-icon name="chevron" size="size-xsmall" aria-hidden="true" />
+@if (groups().needsYou.length) {
+  <section class="sighting-group" aria-labelledby="needs-you-heading">
+    <h2 id="needs-you-heading" class="sighting-group__title sighting-group__title--needs-you">
+      <span i18n="@@sightingsNeedsYou">Needs you</span> · {{ groups().needsYou.length }}
+    </h2>
+    <ng-container
+      [ngTemplateOutlet]="rows"
+      [ngTemplateOutletContext]="{ $implicit: groups().needsYou }"
+    />
+  </section>
+}
+@if (groups().others.length) {
+  <section class="sighting-group" aria-labelledby="all-sightings-heading">
+    <h2 id="all-sightings-heading" class="sighting-group__title" i18n="@@sightingsAll">
+      All sightings
+    </h2>
+    <ng-container
+      [ngTemplateOutlet]="rows"
+      [ngTemplateOutletContext]="{ $implicit: groups().others }"
+    />
+  </section>
+}
+
+<ng-template #rows let-occurrences>
+  <ul class="sighting-list">
+    @for (occurrence of occurrences; track occurrence.id) {
+      @let pill = statusPill(occurrence);
+      <li>
+        <a class="sighting-row" [routerLink]="['/sightings', occurrence.id]">
+          <span class="sighting-thumb sighting-thumb--{{ pill.tone }}" aria-hidden="true">
+            <app-icon name="binoculars" size="size-medium" />
+          </span>
+          <span class="sighting-text">
+            <span class="sighting-name">{{ occurrence.submitted_name }}</span>
+            @if (occurrence.scientific_name) {
+              <span class="sighting-scientific">{{ occurrence.scientific_name }}</span>
+            }
+            <time class="sighting-observed" [attr.datetime]="occurrence.observed_at">
+              {{ occurrence.observed_at | date: "mediumDate" }} ·
+              {{ occurrence.observed_at | date: "shortTime" }}
+            </time>
+          </span>
+          <span class="status-pill status-pill--{{ pill.tone }}">{{ pill.label }}</span>
         </a>
-      </div>
-
-      <time
-        class="occurrence-item-observed-at"
-        [attr.datetime]="occurrence.observed_at"
-        >{{ occurrence.observed_at | date: "mediumDate" }}</time
-      >
-
-      @if (occurrence.description.trim()) {
-        <p class="occurrence-item-description">{{ occurrence.description }}</p>
-      }
-
-      <div class="occurrence-status-row">
-        <occurrence-state-labels
-          [occurrence]="occurrence"
-          [hasBackdrop]="true"
-          (visibilityChanged)="reloadOccurrences()"
-        />
-      </div>
-    </div>
-  } @empty {
-    @if (hasLoadError()) {
-      <div class="occurrence-empty" role="alert">
-        <h2 i18n="@@occurrencesLoadError">Couldn't load your sightings</h2>
-        <button
-          type="button"
-          class="btn-primary"
-          (click)="reloadOccurrences()"
-          i18n="@@occurrencesRetry"
-        >
-          Try again
-        </button>
-      </div>
-    } @else if (isLoading()) {
-      <div class="occurrence-empty" role="status" i18n="@@occurrencesLoading">
-        Loading sightings…
-      </div>
-    } @else if (hasLoadedOccurrences()) {
-      <div class="occurrence-empty" role="status">
-        <span class="occurrence-empty-icon" aria-hidden="true">
-          <app-icon name="binoculars" size="size-large" />
-        </span>
-        <h2 i18n="@@occurrencesEmptyTitle">Your first discovery awaits!</h2>
-        <p i18n="@@occurrencesEmptyDescription">
-          No sightings logged yet. Head to the map and add your first wildlife
-          discovery.
-        </p>
-        <a routerLink="/map" class="btn-primary">
-          <app-icon name="map" size="size-small" aria-hidden="true" />
-          <span i18n="@@occurrencesEmptyAction">Explore the map</span>
-        </a>
-      </div>
+      </li>
     }
+  </ul>
+</ng-template>
+
+@if (!occurrences().length) {
+  @if (hasLoadError()) {
+    <div class="occurrence-empty" role="alert">
+      <h2 i18n="@@occurrencesLoadError">Couldn't load your sightings</h2>
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="reloadOccurrences()"
+        i18n="@@occurrencesRetry"
+      >
+        Try again
+      </button>
+    </div>
+  } @else if (isLoading()) {
+    <div class="occurrence-empty" role="status" i18n="@@occurrencesLoading">
+      Loading sightings…
+    </div>
+  } @else if (hasLoadedOccurrences()) {
+    <div class="occurrence-empty" role="status">
+      <span class="occurrence-empty-icon" aria-hidden="true">
+        <app-icon name="binoculars" size="size-large" />
+      </span>
+      <h2 i18n="@@occurrencesEmptyTitle">Your first discovery awaits!</h2>
+      <p i18n="@@occurrencesEmptyDescription">
+        No sightings logged yet. Head to the map and add your first wildlife
+        discovery.
+      </p>
+      <a routerLink="/map" class="btn-primary">
+        <app-icon name="map" size="size-small" aria-hidden="true" />
+        <span i18n="@@occurrencesEmptyAction">Explore the map</span>
+      </a>
+    </div>
   }
-</div>
+}
