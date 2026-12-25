@@ -1,4 +1,3 @@
-@use "../../style/border";
 @use "../../style/layout";
 @use "../../style/shadow";
 @use "../../style/breakpoint";
@@ -14,7 +13,7 @@ $hero-image-height: 250px;
   left: 0;
 
   box-shadow: shadow.$xl;
-  background: var(--gradient-surface);
+  background: var(--color-background-overlay);
 
   width: 100%;
   height: 95dvh;
@@ -24,7 +23,7 @@ $hero-image-height: 250px;
   transition:
     transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
     opacity 0.25s ease-in;
-  border-radius: border.$radius border.$radius 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   overflow: hidden;
   isolation: isolate;
 
@@ -33,7 +32,7 @@ $hero-image-height: 250px;
     max-width: 650px;
     left: 50%;
     top: 50%;
-    border-radius: border.$radius;
+    border-radius: var(--radius-large);
     transform: translate(-50%, -50%);
   }
 
@@ -96,7 +95,7 @@ $hero-image-height: 250px;
     padding: 0.875rem var(--modal-inset);
     border-bottom: 1px solid
       color-mix(in srgb, var(--color-border) 65%, transparent);
-    background: var(--gradient-surface);
+    background: var(--color-background-overlay);
     z-index: 1;
 
     &::after {
@@ -138,7 +137,6 @@ $hero-image-height: 250px;
       cursor: pointer;
       display: flex;
       justify-content: center;
-      box-shadow: var(--control-shadow);
       align-items: center;
       background: var(--color-background);
       transition: var(--control-transition);
@@ -165,7 +163,7 @@ $hero-image-height: 250px;
     height: auto;
     width: 100%;
     box-shadow: shadow.$xl;
-    border-radius: border.$radius border.$radius 0 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
 
     @media (min-width: breakpoint.$sm) {
       top: auto;
@@ -174,7 +172,7 @@ $hero-image-height: 250px;
       transform: translateX(-50%);
       width: 460px;
       max-width: calc(100vw - #{layout.$safe-area-inset-sm} * 2);
-      border-radius: border.$radius;
+      border-radius: var(--radius-large);
     }
 
     .header-title {
@@ -241,8 +239,7 @@ $hero-image-height: 250px;
   width: 100%;
   height: 100%;
   transition: opacity 0.3s ease-in-out;
-  background-color: #111a14;
-  opacity: 0.55;
+  background-color: var(--color-scrim);
   isolation: isolate;
 
   &.closed {

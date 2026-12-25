@@ -4,6 +4,7 @@ import { ProfileComponent } from './profile.component';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
 
 import { ModalService } from '../../services/modal/modal.service';
 import { UserProfileService } from '../../services/user/user-data/user-profile.service';
@@ -18,6 +19,7 @@ describe('UserComponent', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideRouter([]),
         provideZonelessChangeDetection(),
       ],
     }).compileComponents();

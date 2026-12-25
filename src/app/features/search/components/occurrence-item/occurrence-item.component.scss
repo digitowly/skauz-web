@@ -1,5 +1,4 @@
 @use "../../../../style/border.scss";
-@use "../../../../style/color.scss";
 @use "sass:color" as scolor;
 
 $thumbnail-size-small: 50px;
@@ -35,14 +34,14 @@ $thumbnail-size-large: 65px;
   .details {
     margin-left: 1rem;
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 0.5;
     display: flex;
     flex-direction: column;
     justify-content: start;
 
     &-title {
-      font-family: var(--font-heading);
+      font-family: var(--font-body);
       font-weight: 400;
       font-size: 1.125rem;
     }

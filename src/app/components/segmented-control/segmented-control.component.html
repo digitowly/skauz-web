@@ -1,0 +1,11 @@
+<div class="segments" role="group" [attr.aria-label]="label()">
+  @for (segment of segments(); track segment.value) {
+    <button
+      type="button"
+      [attr.aria-pressed]="segment.value === selected()"
+      (click)="select.emit(segment.value)"
+    >
+      {{ segment.label }}
+    </button>
+  }
+</div>

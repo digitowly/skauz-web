@@ -9,26 +9,32 @@ import { routes } from './app.routes';
 @Component({ template: '' })
 class PageStub {}
 
+async function urlAfterOpening(url: string) {
+  TestBed.configureTestingModule({
+    providers: [
+      provideRouter(
+        routes.map((route) =>
+          route.loadComponent
+            ? { path: route.path, component: PageStub }
+            : route,
+        ),
+      ),
+    ],
+  });
+  await RouterTestingHarness.create(url);
+  return TestBed.inject(Router).url;
+}
+
 describe('routes', () => {
+  it('opens on the map', async () => {
+    expect(await urlAfterOpening('/')).toBe('/map');
+  });
+
   it.each([
     ['/home', '/discover'],
     ['/user/occurrences', '/sightings'],
     ['/user/occurrence/fox-1', '/sightings/fox-1'],
   ])('keeps the old address %s working', async (oldUrl, newUrl) => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideRouter(
-          routes.map((route) =>
-            route.loadComponent
-              ? { path: route.path, component: PageStub }
-              : route,
-          ),
-        ),
-      ],
-    });
-
-    await RouterTestingHarness.create(oldUrl);
-
-    expect(TestBed.inject(Router).url).toBe(newUrl);
+    expect(await urlAfterOpening(oldUrl)).toBe(newUrl);
   });
 });

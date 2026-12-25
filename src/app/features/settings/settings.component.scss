@@ -1,0 +1,63 @@
+@use "../../style/breakpoint";
+
+.settings {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 6rem;
+
+  @media (min-width: breakpoint.$xs) {
+    padding-bottom: 2rem;
+  }
+}
+
+h2 {
+  margin-bottom: 0.625rem;
+}
+
+.group {
+  overflow: hidden;
+  border-radius: var(--control-radius);
+  background: var(--color-background-overlay);
+
+  + h2 {
+    margin-top: 1.75rem;
+  }
+}
+
+.theme {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.875rem;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  p {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+}
+
+a {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.875rem;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+
+  app-icon {
+    color: var(--color-text-muted);
+  }
+
+  &:hover {
+    background: var(--control-hover-background);
+  }
+}

@@ -5,8 +5,8 @@ import { Component, input } from '@angular/core';
   template: `<div class="tooltip">{{ text() }}</div>`,
   styles: [`
     .tooltip {
-      background: #102e2d;
-      color: #f5f7f8;
+      background: var(--color-text);
+      color: var(--color-background);
       padding: 5px 10px;
       border-radius: 4px;
       font-size: 0.75rem;

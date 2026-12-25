@@ -1,4 +1,4 @@
-<content-container>
+<content-container [hideBackButton]="true">
   <div class="home-view">
     @if (!isUserLoading() && profile()) {
       <h1 class="greeting" i18n>Hello, {{ profile()?.user?.nickname }}</h1>

@@ -1,5 +1,4 @@
 @use "../../../../style/border";
-@use "../../../../style/color";
 
 $animated-transition-height: -50px;
 
@@ -15,7 +14,7 @@ $animated-transition-height: -50px;
   border-radius: 0 0 border.$radius border.$radius;
   background-color: var(--color-background);
   transform: translateY(-10px);
-  box-shadow: 0 2px 4px color.$shadow;
+  box-shadow: var(--shadow-sm);
 
   ul {
     list-style-type: none;

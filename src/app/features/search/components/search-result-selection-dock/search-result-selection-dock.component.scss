@@ -160,7 +160,6 @@ $morph-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   .item-surface {
     border-color: var(--color-border);
-    box-shadow: var(--control-shadow);
   }
 
   .toggle-button {
@@ -206,12 +205,11 @@ $morph-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--control-radius);
-  background: var(--gradient-surface);
-  box-shadow: var(--control-shadow);
+  background: var(--color-background-overlay);
   pointer-events: auto;
 
   &:hover:not(:disabled) {
-    background: var(--gradient-surface);
+    background: var(--color-background-overlay);
   }
 }
 

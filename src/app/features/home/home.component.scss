@@ -5,8 +5,6 @@
 
   .greeting {
     margin: 0;
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    font-weight: 400;
   }
 
   .login-card {
@@ -14,15 +12,14 @@
     align-items: center;
     gap: 1rem;
     width: 100%;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--color-border);
-    border-radius: 0.75rem;
-    background: var(--gradient-surface);
+    padding: 1rem;
+    border-radius: var(--radius-large);
+    background: var(--color-background-overlay);
     color: var(--color-text);
     text-decoration: none;
 
     &:hover {
-      border-color: var(--color-accent-text);
+      background: var(--control-hover-background);
     }
 
     app-icon {
@@ -40,7 +37,7 @@
   }
 
   .login-card-title {
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .login-card-description {
@@ -60,9 +57,8 @@
 
   .notice {
     background: var(--color-background-overlay);
-    border-left: 3px solid var(--color-accent-text);
-    border-radius: 0.5rem;
-    padding: 1rem 1.25rem;
+    border-radius: var(--radius-large);
+    padding: 1rem;
 
     p {
       margin: 0;

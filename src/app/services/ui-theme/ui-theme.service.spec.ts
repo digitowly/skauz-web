@@ -2,17 +2,23 @@ import { describe, beforeEach, afterEach, it, expect, vi } from 'vitest';
 import { UiThemeService } from './ui-theme.service';
 
 function clearThemeCookie() {
-  // Expire the cookie to clear it for the test environment
-  document.cookie = 'theme=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
-}
-
-function prefersDark(matches: boolean) {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: matches && query === '(prefers-color-scheme: dark)',
-  }));
+  document.cookie = 'theme=; path=/; max-age=0';
 }
 
 describe('UiThemeService', () => {
+  let reportSystemTheme: (event: { matches: boolean }) => void;
+
+  function prefersDark(matches: boolean) {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: matches && query === '(prefers-color-scheme: dark)',
+      addEventListener: (_: string, listener: typeof reportSystemTheme) => {
+        reportSystemTheme = listener;
+      },
+    }));
+  }
+
+  const themeInDom = () => document.documentElement.getAttribute('data-theme');
+
   beforeEach(() => {
     clearThemeCookie();
     document.documentElement.removeAttribute('data-theme');
@@ -20,17 +26,29 @@ describe('UiThemeService', () => {
   });
 
   afterEach(() => {
+    clearThemeCookie();
     vi.unstubAllGlobals();
   });
 
-  it('follows a dark system theme and leaves the DOM to CSS when no cookie is present', () => {
+  it('follows the system and leaves the DOM to CSS until a theme is chosen', () => {
     const service = new UiThemeService();
 
+    expect(service.choice()).toBe('system');
     expect(service.theme()).toBe('dark');
-    expect(document.documentElement.getAttribute('data-theme')).toBeNull();
+    expect(themeInDom()).toBeNull();
   });
 
-  it('follows a light system theme when no cookie is present', () => {
+  it('notices when the system changes', () => {
+    const service = new UiThemeService();
+
+    reportSystemTheme({ matches: false });
+    expect(service.theme()).toBe('light');
+
+    reportSystemTheme({ matches: true });
+    expect(service.theme()).toBe('dark');
+  });
+
+  it('follows a light system theme', () => {
     prefersDark(false);
 
     expect(new UiThemeService().theme()).toBe('light');
@@ -42,32 +60,31 @@ describe('UiThemeService', () => {
     expect(new UiThemeService().theme()).toBe('light');
   });
 
-  it('should initialize theme from cookie and update DOM', () => {
-    document.cookie = 'theme=light; path=/';
+  it('remembers the chosen theme', () => {
+    new UiThemeService().choose('light');
+    document.documentElement.removeAttribute('data-theme');
 
     const service = new UiThemeService();
 
+    expect(service.choice()).toBe('light');
     expect(service.theme()).toBe('light');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(themeInDom()).toBe('light');
   });
 
-  it('should toggle theme, update cookie and DOM', () => {
+  it('goes back to the system', () => {
     const service = new UiThemeService();
+    service.choose('light');
 
-    // Initial
+    service.choose('system');
+
     expect(service.theme()).toBe('dark');
-    expect(document.documentElement.getAttribute('data-theme')).toBeNull();
+    expect(themeInDom()).toBeNull();
+    expect(document.cookie).not.toContain('theme=');
+  });
 
-    // First toggle -> light
-    service.toggleTheme();
-    expect(service.theme()).toBe('light');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
-    expect(document.cookie).toContain('theme=light');
+  it('ignores an unknown stored theme', () => {
+    document.cookie = 'theme=sepia; path=/';
 
-    // Second toggle -> dark
-    service.toggleTheme();
-    expect(service.theme()).toBe('dark');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(document.cookie).toContain('theme=dark');
+    expect(new UiThemeService().choice()).toBe('system');
   });
 });

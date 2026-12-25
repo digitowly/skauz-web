@@ -2,43 +2,51 @@
   <nav>
     <ul>
       <li>
-        <a routerLink="/map" [routerLinkActive]="['active']">
-          <div class="navigation-item">
-            <div class="navigation-icon">
-              <app-icon name="map" size="size-medium" />
-            </div>
-            <p>Map</p>
-          </div>
+        <a
+          routerLink="/discover"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          <span class="navigation-icon"
+            ><app-icon name="compass" size="size-regular"
+          /></span>
+          <span i18n="@@navigationExplore">Explore</span>
         </a>
       </li>
       <li>
-        <a routerLink="/discover" [routerLinkActive]="['active']">
-          <div class="navigation-item">
-            <div class="navigation-icon">
-              <app-icon name="compass" size="size-medium" />
-            </div>
-            <p i18n="@@navigationDiscover">Discover</p>
-          </div>
+        <a
+          routerLink="/map"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          <span class="navigation-icon"
+            ><app-icon name="map" size="size-regular"
+          /></span>
+          <span i18n="@@navigationScout">Scout</span>
         </a>
       </li>
       <li>
-        <a routerLink="/sightings" [routerLinkActive]="['active']">
-          <div class="navigation-item">
-            <div class="navigation-icon">
-              <app-icon name="binoculars" size="size-medium" />
-            </div>
-            <p i18n="@@navigationSightings">Sightings</p>
-          </div>
+        <a
+          routerLink="/sightings"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          <span class="navigation-icon"
+            ><app-icon name="cards" size="size-regular"
+          /></span>
+          <span i18n="@@navigationCollection">Collection</span>
         </a>
       </li>
       <li>
-        <a routerLink="/user" [routerLinkActive]="['active']">
-          <div class="navigation-item">
-            <div class="navigation-icon">
-              <app-icon name="user" size="size-medium" />
-            </div>
-            <p>Profile</p>
-          </div>
+        <a
+          routerLink="/user"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          <span class="navigation-icon"
+            ><app-icon name="user" size="size-regular"
+          /></span>
+          <span i18n="@@navigationYou">You</span>
         </a>
       </li>
     </ul>

@@ -58,8 +58,8 @@ export class OccurrenceLocationMapComponent
       } else {
         this.marker = L.circleMarker(location, {
           className: 'occurrence-location-marker',
-          color: '#fbfcf7',
-          fillColor: '#277873',
+          color: '#ffffff',
+          fillColor: 'var(--color-map-accent)',
           fillOpacity: 1,
           opacity: 1,
           radius: 9,
