@@ -232,7 +232,7 @@ p {
 }
 
 .default-marker-icon {
-  background: #3a6a1e;
+  background: var(--color-map-accent);
   border: 2px solid white;
   border-radius: 50% 50% 50% 0;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
