@@ -33,7 +33,7 @@ describe('OccurrenceValidationService', () => {
     TestBed.tick();
 
     const request = http.expectOne(
-      `${environment.scoutUrl}/user/occurrence/occurrence-id/validate`,
+      `${environment.apiUrl}/user/occurrence/occurrence-id/validate`,
     );
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({});
@@ -52,7 +52,7 @@ describe('OccurrenceValidationService', () => {
     TestBed.tick();
 
     http.expectNone(
-      `${environment.scoutUrl}/user/occurrence/occurrence-id/validate`,
+      `${environment.apiUrl}/user/occurrence/occurrence-id/validate`,
     );
   });
 
@@ -68,7 +68,7 @@ describe('OccurrenceValidationService', () => {
     ).toBe(false);
 
     const request = http.expectOne(
-      `${environment.scoutUrl}/user/occurrence/occurrence-id/validate`,
+      `${environment.apiUrl}/user/occurrence/occurrence-id/validate`,
     );
     request.flush(validationResponse());
   });

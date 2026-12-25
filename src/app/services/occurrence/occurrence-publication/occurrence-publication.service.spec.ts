@@ -37,7 +37,7 @@ describe('OccurrencePublicationService', () => {
     const result = service.publish({ ...occurrence(), status });
 
     const request = http.expectOne(
-      `${environment.scoutUrl}/user/occurrences/occurrence-id/publish`,
+      `${environment.apiUrl}/user/occurrences/occurrence-id/publish`,
     );
     expect(request.request.method).toBe('PATCH');
     expect(request.request.body).toEqual({});
@@ -56,7 +56,7 @@ describe('OccurrencePublicationService', () => {
     ).resolves.toBe(false);
 
     http.expectNone(
-      `${environment.scoutUrl}/user/occurrences/occurrence-id/publish`,
+      `${environment.apiUrl}/user/occurrences/occurrence-id/publish`,
     );
   });
 
@@ -66,7 +66,7 @@ describe('OccurrencePublicationService', () => {
     ).resolves.toBe(false);
 
     http.expectNone(
-      `${environment.scoutUrl}/user/occurrences/occurrence-id/publish`,
+      `${environment.apiUrl}/user/occurrences/occurrence-id/publish`,
     );
   });
 
@@ -74,7 +74,7 @@ describe('OccurrencePublicationService', () => {
     const result = service.unpublish({ ...occurrence(), is_visible: true });
 
     const request = http.expectOne(
-      `${environment.scoutUrl}/user/occurrences/occurrence-id/unpublish`,
+      `${environment.apiUrl}/user/occurrences/occurrence-id/unpublish`,
     );
     expect(request.request.method).toBe('PATCH');
     expect(request.request.body).toEqual({});
@@ -89,7 +89,7 @@ describe('OccurrencePublicationService', () => {
 
     http
       .expectOne(
-        `${environment.scoutUrl}/user/occurrences/occurrence-id/unpublish`,
+        `${environment.apiUrl}/user/occurrences/occurrence-id/unpublish`,
       )
       .flush(null, { status: 500, statusText: 'Server Error' });
 
@@ -101,9 +101,7 @@ describe('OccurrencePublicationService', () => {
     const result = service.publish(occurrence());
 
     http
-      .expectOne(
-        `${environment.scoutUrl}/user/occurrences/occurrence-id/publish`,
-      )
+      .expectOne(`${environment.apiUrl}/user/occurrences/occurrence-id/publish`)
       .flush(null, { status: 500, statusText: 'Server Error' });
 
     await expect(result).resolves.toBe(false);

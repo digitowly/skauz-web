@@ -1196,6 +1196,10 @@
         <source>Female</source>
         <target>Weiblich</target>
       </trans-unit>
+      <trans-unit id="speciesDescriptionUnavailable" datatype="html">
+        <source> There is no description available right now. </source>
+        <target> Zurzeit ist keine Beschreibung verfügbar. </target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

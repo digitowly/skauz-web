@@ -56,7 +56,7 @@ export class SignupService {
     body: Record<string, string>,
   ): Promise<RegistrationResult> {
     try {
-      const response = await fetch(`${environment.scoutUrl}${path}`, {
+      const response = await fetch(`${environment.apiUrl}${path}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

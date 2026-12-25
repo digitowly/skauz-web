@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { finalize, Observable, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-export const SESSION_REFRESH_URL = `${environment.scoutUrl}/auth/refresh/web`;
+export const SESSION_REFRESH_URL = `${environment.apiUrl}/auth/refresh/web`;
 
 @Injectable({ providedIn: 'root' })
 export class SessionRefreshService {

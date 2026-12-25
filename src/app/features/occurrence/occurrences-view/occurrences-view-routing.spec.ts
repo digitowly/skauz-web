@@ -37,8 +37,8 @@ describe('Occurrences view navigation', () => {
     evidence_type: 'photo',
     coordinates: { latitude: 52.52, longitude: 13.405 },
   };
-  const url = `${environment.scoutUrl}/user/occurrences`;
-  const refreshUrl = `${environment.scoutUrl}/auth/refresh/web`;
+  const url = `${environment.apiUrl}/user/occurrences`;
+  const refreshUrl = `${environment.apiUrl}/auth/refresh/web`;
   let http: HttpTestingController;
   let harness: RouterTestingHarness;
   let service: UserOccurrencesService;

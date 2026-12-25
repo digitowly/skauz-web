@@ -28,7 +28,7 @@ export class LoginButtonComponent {
 
   readonly config = computed(() => PROVIDER_CONFIG[this.provider()]);
   readonly href = computed(
-    () => `${environment.scoutUrl}/auth/${this.provider()}`,
+    () => `${environment.apiUrl}/auth/${this.provider()}`,
   );
 
   click = output<void>();

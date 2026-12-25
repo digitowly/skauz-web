@@ -21,7 +21,7 @@ export class OccurrenceValidationService {
     if (!request) return undefined;
 
     return {
-      url: `${environment.scoutUrl}/user/occurrence/${request.occurrenceId}/validate`,
+      url: `${environment.apiUrl}/user/occurrence/${request.occurrenceId}/validate`,
       method: 'POST',
       body: {},
       withCredentials: true,

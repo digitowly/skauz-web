@@ -8,7 +8,7 @@ import { Occurrence, UserOccurrenceRequest } from './occurrence.model';
 export class OccurrenceService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = `${environment.scoutUrl}/user/occurrence`;
+  private readonly apiUrl = `${environment.apiUrl}/user/occurrence`;
 
   readonly submissionState = signal<SubmissionState>(SubmissionState.INITIAL);
 

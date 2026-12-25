@@ -6,7 +6,7 @@ import { environment } from '../../../../environments/environment';
 @Injectable({ providedIn: 'root' })
 export class UserOccurrencesService {
   readonly resource = httpResource<Occurrence[]>(() => ({
-    url: `${environment.scoutUrl}/user/occurrences`,
+    url: `${environment.apiUrl}/user/occurrences`,
     withCredentials: true,
   }));
 }

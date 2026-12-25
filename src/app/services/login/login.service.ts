@@ -3,7 +3,7 @@ import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class LoginService {
-  private readonly baseUrl = `${environment.scoutUrl}/auth/email/login/web`;
+  private readonly baseUrl = `${environment.apiUrl}/auth/email/login/web`;
 
   readonly errorMessage = signal<string>('');
 

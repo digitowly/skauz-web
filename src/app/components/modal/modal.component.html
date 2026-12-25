@@ -37,18 +37,30 @@
         <div class="hero-image">
           <img [src]="heroImage()?.url" alt="{{ heroImage()?.alt }}" />
           <div class="hero-image-source">
-            <span>{{ heroImage()?.origin }}</span>
-            <span>{{ " | " }}</span>
-            @if (heroImage()?.photographer && heroImage()?.photographer_url) {
+            @if (heroImage()?.creditLine && heroImage()?.sourceUrl) {
               <a
-                [href]="heroImage()?.photographer_url"
+                [href]="heroImage()?.sourceUrl"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {{ heroImage()?.photographer }}
+                {{ heroImage()?.creditLine }}
               </a>
-            } @else if (heroImage()?.photographer) {
-              <span>{{ heroImage()?.photographer }}</span>
+            } @else if (heroImage()?.creditLine) {
+              <span>{{ heroImage()?.creditLine }}</span>
+            } @else {
+              <span>{{ heroImage()?.origin }}</span>
+              <span>{{ " | " }}</span>
+              @if (heroImage()?.photographer && heroImage()?.photographer_url) {
+                <a
+                  [href]="heroImage()?.photographer_url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ heroImage()?.photographer }}
+                </a>
+              } @else if (heroImage()?.photographer) {
+                <span>{{ heroImage()?.photographer }}</span>
+              }
             }
           </div>
         </div>

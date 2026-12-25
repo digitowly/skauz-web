@@ -6,9 +6,9 @@
 @if (isVisible()) {
   <species-overview-modal
     [modalId]="modalId"
-    [isLoading]="isIntroductionLoading()"
+    [isLoading]="isProfileLoading()"
     [title]="selected()?.name || ''"
-    [introduction]="introduction()"
+    [profile]="profile()"
     (handleClose)="closeModal()"
   />
 }

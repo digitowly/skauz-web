@@ -1,29 +1,32 @@
-export interface Source {
+export interface DescriptionSource {
   name: string;
   url: string;
   timestamp: string;
 }
 
-export interface SpeciesContent {
-  binomial_name: string;
+export interface SpeciesDescription {
+  kind: 'summary' | 'wikipedia_lead';
   language: string;
   paragraphs: string[];
-  sources: Source[];
-  title: string;
+  license: string | null;
+  sources: DescriptionSource[];
 }
 
 export interface SpeciesImage {
-  description: string;
   id: number;
   species_id: number;
   url: string;
+  description: string | null;
   origin: string;
-  photographer?: string;
-  photographer_url?: string;
+  photographer: string | null;
+  photographer_url: string | null;
+  source_url: string | null;
+  credit_line: string | null;
 }
 
-export interface SpeciesIntroduction {
-  content: SpeciesContent;
-  image?: SpeciesImage;
+export interface SpeciesProfile {
   species_id: number;
+  binomial_name: string;
+  description: SpeciesDescription | null;
+  header_image: SpeciesImage | null;
 }

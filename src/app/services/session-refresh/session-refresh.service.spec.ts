@@ -9,7 +9,7 @@ import { environment } from '../../../environments/environment';
 import { SessionRefreshService } from './session-refresh.service';
 
 describe('SessionRefreshService', () => {
-  const refreshUrl = `${environment.scoutUrl}/auth/refresh/web`;
+  const refreshUrl = `${environment.apiUrl}/auth/refresh/web`;
   let service: SessionRefreshService;
   let requests: HttpTestingController;
 
