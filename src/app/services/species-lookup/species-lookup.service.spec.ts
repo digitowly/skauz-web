@@ -1,115 +1,86 @@
-import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SpeciesLookupService } from './species-lookup.service';
 
 const buzzard = {
   id: 450,
-  name: 'Common buzzard',
   binomial_name: 'Buteo buteo',
-  gbif_key: '2480537',
   thumbnail: 'https://images.example/buzzard.jpg',
 };
 
 describe('SpeciesLookupService', () => {
   const fetchMock = vi.fn();
+  let service: SpeciesLookupService;
+
+  const names = (call: number) =>
+    new URL(fetchMock.mock.calls[call][0]).searchParams
+      .get('names')
+      ?.split(',');
 
   beforeEach(() => {
-    const stored = new Map<string, string>();
-    vi.stubGlobal('localStorage', {
-      getItem: (key: string) => stored.get(key) ?? null,
-      setItem: (key: string, value: string) => stored.set(key, value),
-      removeItem: (key: string) => stored.delete(key),
-    });
+    vi.useFakeTimers();
     fetchMock.mockReset();
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => ({ data: [buzzard] }),
     });
     vi.stubGlobal('fetch', fetchMock);
+    service = TestBed.inject(SpeciesLookupService);
   });
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
-  it('remembers an answer for a day, also after a reload', async () => {
-    vi.useFakeTimers({ now: new Date('2026-12-25T12:00:00Z') });
-    const reopen = () => {
-      TestBed.resetTestingModule();
-      return TestBed.inject(SpeciesLookupService);
-    };
-    await TestBed.inject(SpeciesLookupService).load('Buteo buteo');
+  it('asks for a whole list with one request', async () => {
+    service.load('Buteo buteo');
+    service.load('Ardea cinerea');
+    service.load('Buteo buteo');
+    await vi.runAllTimersAsync();
 
-    vi.setSystemTime(new Date('2026-12-26T11:59:00Z'));
-    let service = reopen();
-    expect(service.species('Buteo buteo')?.id).toBe(450);
-    await service.load('Buteo buteo');
     expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock.mock.calls[0][0]).toContain('/species/thumbnails?');
+    expect(names(0)).toEqual(['Buteo buteo', 'Ardea cinerea']);
+    expect(service.species('Buteo buteo')).toEqual(buzzard);
+    expect(service.species('Ardea cinerea')).toBeNull();
+  });
 
-    vi.setSystemTime(new Date('2026-12-26T12:01:00Z'));
-    service = reopen();
-    expect(service.species('Buteo buteo')).toBeNull();
-    await service.load('Buteo buteo');
+  it('does not ask again for what it already asked', async () => {
+    service.load('Buteo buteo');
+    service.load('Ardea cinerea');
+    await vi.runAllTimersAsync();
+    service.load('Ardea cinerea');
+    service.load('Strix aluco');
+    await vi.runAllTimersAsync();
+
     expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(names(1)).toEqual(['Strix aluco']);
+    expect(service.species('Buteo buteo')).toEqual(buzzard);
   });
 
-  it('finds a species by its scientific or common name, whatever the case', async () => {
-    const service = TestBed.inject(SpeciesLookupService);
-    await service.load('buteo buteo');
-    await service.load('Common Buzzard');
+  it('splits lists longer than Scout takes', async () => {
+    for (let i = 0; i < 101; i++) service.load(`Avis ${i}`);
+    await vi.runAllTimersAsync();
 
-    expect(service.species('Buteo buteo')?.taxonKey).toBe('2480537');
-    expect(service.species('common buzzard')?.id).toBe(450);
-    expect(fetchMock.mock.calls[0][0]).toContain('q=buteo%20buteo&lang=en');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(names(0)).toHaveLength(100);
+    expect(names(1)).toEqual(['Avis 100']);
   });
 
-  it('asks only once per name', async () => {
-    const service = TestBed.inject(SpeciesLookupService);
-    await Promise.all([
-      service.load('Buteo buteo'),
-      service.load('Buteo buteo '),
-    ]);
-    expect(fetchMock).toHaveBeenCalledOnce();
-  });
-
-  it('does not take a species that only sounds similar', async () => {
-    const service = TestBed.inject(SpeciesLookupService);
-    await service.load('buzzard');
-    expect(service.species('buzzard')).toBeNull();
-  });
-
-  it('skips names that are too short to search for', async () => {
-    await TestBed.inject(SpeciesLookupService).load(' a ');
+  it('asks nothing for a sighting without a scientific name', async () => {
+    service.load('');
+    await vi.runAllTimersAsync();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('asks again after a failure', async () => {
-    const service = TestBed.inject(SpeciesLookupService);
     fetchMock.mockResolvedValueOnce({ ok: false });
-    await service.load('Buteo buteo');
+    service.load('Buteo buteo');
+    await vi.runAllTimersAsync();
     expect(service.species('Buteo buteo')).toBeNull();
 
-    await service.load('Buteo buteo');
-    expect(service.species('Buteo buteo')?.id).toBe(450);
-  });
-
-  it('forgets everything on request', async () => {
-    const service = TestBed.inject(SpeciesLookupService);
-    await service.load('Buteo buteo');
-    service.forget();
-
-    expect(service.species('Buteo buteo')).toBeNull();
-    expect(localStorage.getItem('SPECIES')).toBeNull();
-    await service.load('Buteo buteo');
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
-
-  it('searches German names in the German app', async () => {
-    TestBed.configureTestingModule({
-      providers: [{ provide: LOCALE_ID, useValue: 'de' }],
-    });
-    await TestBed.inject(SpeciesLookupService).load('Mäusebussard');
-    expect(fetchMock.mock.calls[0][0]).toContain('lang=de');
+    service.load('Buteo buteo');
+    await vi.runAllTimersAsync();
+    expect(service.species('Buteo buteo')).toEqual(buzzard);
   });
 });

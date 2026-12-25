@@ -131,10 +131,7 @@ export class OccurrenceViewComponent {
     this.speciesLookup.species(this.speciesName()),
   );
   private readonly speciesName = computed(
-    () =>
-      this.occurrence()?.scientific_name ||
-      this.occurrence()?.submitted_name ||
-      '',
+    () => this.occurrence()?.scientific_name ?? '',
   );
   protected readonly observerName = computed(() =>
     this.isOwner()
@@ -196,7 +193,7 @@ export class OccurrenceViewComponent {
   );
 
   constructor() {
-    effect(() => void this.speciesLookup.load(this.speciesName()));
+    effect(() => this.speciesLookup.load(this.speciesName()));
     effect(() => {
       const id = this.params().id;
       untracked(() => {

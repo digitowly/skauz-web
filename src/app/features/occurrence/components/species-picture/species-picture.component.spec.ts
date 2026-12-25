@@ -7,7 +7,7 @@ import { SpeciesPictureComponent } from './species-picture.component';
 describe('SpeciesPictureComponent', () => {
   it('shows an icon until the photo is known, and when the photo is broken', async () => {
     const thumbnail = signal<string | null>(null);
-    const load = vi.fn().mockResolvedValue(undefined);
+    const load = vi.fn();
     TestBed.configureTestingModule({
       providers: [
         {

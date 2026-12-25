@@ -1,91 +1,61 @@
-import { inject, Injectable, LOCALE_ID, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import {
-  AnimalSearchApiResponse,
-  AnimalSearchResult,
-} from '../animal-search/animal-search.model';
-import {
-  ClientStorageKey,
-  ClientStorageService,
-} from '../client-storage/client-storage.service';
 
-interface Answer {
-  species: AnimalSearchResult | null;
-  until: number;
+export interface KnownSpecies {
+  id: number;
+  binomial_name: string;
+  /** Empty when there is no photo. */
+  thumbnail: string;
 }
 
-const ONE_DAY = 24 * 60 * 60 * 1000;
+/** The most names Scout takes in one request. */
+const MAX_NAMES = 100;
 
 /**
- * Finds the species of a sighting, which only holds a name. Scout limits
- * searches, and a collection can hold many species, so answers are kept for a day.
+ * Finds the species of sightings by their scientific names. A list asks for
+ * each of its rows, so everything asked for at the same moment goes out as one request.
  */
 @Injectable({ providedIn: 'root' })
 export class SpeciesLookupService {
-  private readonly language = inject(LOCALE_ID).startsWith('de') ? 'de' : 'en';
-  private readonly storage = inject(ClientStorageService);
-  private readonly answers = signal(this.stored());
+  private readonly found = signal<Record<string, KnownSpecies>>({});
   private readonly asked = new Set<string>();
+  private waiting: string[] = [];
 
-  species(name: string): AnimalSearchResult | null {
-    return this.answers()[this.key(name)]?.species ?? null;
+  species(name: string): KnownSpecies | null {
+    return this.found()[name] ?? null;
   }
 
-  async load(name: string): Promise<void> {
-    const key = this.key(name);
-    if (name.trim().length < 3 || this.asked.has(key)) return;
-    this.asked.add(key);
-    if (this.stored()[key]) return;
-    try {
-      const response = await fetch(
-        `${environment.apiUrl}/species/search?q=${encodeURIComponent(name.trim())}&lang=${this.language}`,
-      );
-      if (!response.ok) throw new Error('Species search failed');
-      const { data } = (await response.json()) as AnimalSearchApiResponse;
-      const match = data.find((species) =>
-        [species.binomial_name, species.name].some(
-          (known) => this.key(known) === key,
-        ),
-      );
-      this.answers.update((answers) => ({
-        ...answers,
-        [key]: {
-          species: match ? toResult(match) : null,
-          until: Date.now() + ONE_DAY,
-        },
-      }));
-      this.storage.set(ClientStorageKey.SPECIES, this.answers());
-    } catch {
-      this.asked.delete(key);
+  load(name: string): void {
+    if (!name || this.asked.has(name)) return;
+    this.asked.add(name);
+    if (!this.waiting.length) setTimeout(() => this.requestWaiting());
+    this.waiting.push(name);
+  }
+
+  private requestWaiting(): void {
+    const names = this.waiting;
+    this.waiting = [];
+    for (let start = 0; start < names.length; start += MAX_NAMES) {
+      void this.request(names.slice(start, start + MAX_NAMES));
     }
   }
 
-  /** The names tell what somebody saw, so they go when that person signs out. */
-  forget(): void {
-    this.asked.clear();
-    this.answers.set({});
-    this.storage.remove(ClientStorageKey.SPECIES);
+  private async request(names: string[]): Promise<void> {
+    try {
+      const query = new URLSearchParams({ names: names.join(',') });
+      const response = await fetch(
+        `${environment.apiUrl}/species/thumbnails?${query}`,
+      );
+      if (!response.ok) throw new Error('Species thumbnails failed');
+      const { data } = (await response.json()) as { data: KnownSpecies[] };
+      this.found.update((found) => ({
+        ...found,
+        ...Object.fromEntries(
+          data.map((species) => [species.binomial_name, species]),
+        ),
+      }));
+    } catch {
+      names.forEach((name) => this.asked.delete(name));
+    }
   }
-
-  private stored(): Record<string, Answer> {
-    const answers = this.storage.get<Record<string, Answer>>(
-      ClientStorageKey.SPECIES,
-    );
-    return Object.fromEntries(
-      Object.entries(answers ?? {}).filter(
-        ([, answer]) => answer.until > Date.now(),
-      ),
-    );
-  }
-
-  private key(name: string): string {
-    return `${this.language}:${name.trim().toLowerCase()}`;
-  }
-}
-
-function toResult({
-  gbif_key,
-  ...species
-}: AnimalSearchApiResponse['data'][number]): AnimalSearchResult {
-  return { ...species, taxonKey: gbif_key };
 }

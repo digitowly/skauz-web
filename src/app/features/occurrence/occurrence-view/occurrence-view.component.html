@@ -8,7 +8,10 @@
   } @else if (occurrence(); as occurrence) {
     <article class="occurrence-detail">
       <div class="place">
-        <occurrence-location-map [still]="true" [coordinate]="occurrence.coordinates" />
+        <occurrence-location-map
+          [still]="true"
+          [coordinate]="occurrence.coordinates"
+        />
         <button
           class="back-button"
           type="button"
@@ -40,7 +43,8 @@
         <h1>{{ pageTitle() }}</h1>
         <p class="when">
           <time [attr.datetime]="occurrence.observed_at"
-            >{{ occurrence.observed_at | date: "mediumDate" }}, {{ observedTime() }}</time
+            >{{ occurrence.observed_at | date: "mediumDate" }},
+            {{ observedTime() }}</time
           >
         </p>
 
@@ -51,8 +55,8 @@
               <span i18n="@@sightingFixTitle">This sighting needs a fix</span>
             </h2>
             <p i18n="@@sightingFixReason">
-              Skauz doesn't know this animal from this part of the world.
-              Is it the right animal, and is the place right on the map?
+              Skauz doesn't know this animal from this part of the world. Is it
+              the right animal, and is the place right on the map?
             </p>
             <button
               class="btn-primary"
@@ -67,7 +71,9 @@
         }
 
         <div class="observer">
-          <span class="avatar" aria-hidden="true">{{ observerName().charAt(0) }}</span>
+          <span class="avatar" aria-hidden="true">{{
+            observerName().charAt(0)
+          }}</span>
           <div>
             <strong>{{ observerName() }}</strong>
             <span data-test-id="occurrence-visibility">{{ visibility() }}</span>
@@ -85,7 +91,11 @@
               <dt>{{ fact.label }}</dt>
               <dd>
                 @if (fact.icon; as icon) {
-                  <app-icon [name]="icon" size="size-small" aria-hidden="true" />
+                  <app-icon
+                    [name]="icon"
+                    size="size-small"
+                    aria-hidden="true"
+                  />
                 }
                 <span>{{ fact.value }}</span>
               </dd>
@@ -97,7 +107,9 @@
         @if (state() === "verified" || state() === "checking") {
           <occurrence-validation-indicators [status]="occurrence.status" />
         }
-        <p class="hint" data-test-id="occurrence-checks">{{ checksExplained() }}</p>
+        <p class="hint" data-test-id="occurrence-checks">
+          {{ checksExplained() }}
+        </p>
 
         <h2 i18n="@@occurrenceLocation">Location</h2>
         <p class="coordinates">
@@ -106,10 +118,15 @@
 
         @if (species(); as species) {
           <h2 i18n="@@sightingAnimal">About this animal</h2>
-          <button class="book-strip" type="button" data-test-id="occurrence-species" (click)="openSpecies()">
+          <button
+            class="book-strip"
+            type="button"
+            data-test-id="occurrence-species"
+            (click)="openSpecies()"
+          >
             <species-picture [species]="species.binomial_name" />
             <span class="book-strip__text">
-              <strong>{{ species.name }}</strong>
+              <strong>{{ occurrence.submitted_name }}</strong>
               <em>{{ species.binomial_name }}</em>
             </span>
             <app-icon name="arrow" size="size-small" aria-hidden="true" />
@@ -136,7 +153,9 @@
                 (click)="askToVerify()"
               >
                 @if (validationService.isValidating(occurrence.id)) {
-                  <span role="status" i18n="@@sightingCheckRunning">Checking…</span>
+                  <span role="status" i18n="@@sightingCheckRunning"
+                    >Checking…</span
+                  >
                 } @else {
                   <span i18n="@@sightingCheck">Check this sighting</span>
                 }
@@ -150,14 +169,18 @@
                 (click)="unpublish()"
               >
                 @if (publicationService.isUnpublishing(occurrence.id)) {
-                  <span role="status" i18n="@@occurrenceMakingPrivate">Making private…</span>
+                  <span role="status" i18n="@@occurrenceMakingPrivate"
+                    >Making private…</span
+                  >
                 } @else {
                   <span i18n="@@occurrenceMakePrivate">Make private</span>
                 }
               </button>
             } @else {
               <button
-                [class]="state() === 'verified' ? 'btn-primary' : 'btn-secondary'"
+                [class]="
+                  state() === 'verified' ? 'btn-primary' : 'btn-secondary'
+                "
                 type="button"
                 data-test-id="occurrence-publish"
                 [disabled]="publicationService.isLoading()"
@@ -174,9 +197,13 @@
             </p>
           }
           @if (publicationService.hasUnpublishError(occurrence.id)) {
-            <p class="action-error" role="alert" i18n="@@occurrenceMakePrivateError">
-              Could not make this observation private. It is still public. Please
-              try again.
+            <p
+              class="action-error"
+              role="alert"
+              i18n="@@occurrenceMakePrivateError"
+            >
+              Could not make this observation private. It is still public.
+              Please try again.
             </p>
           }
           @if (validationService.hasError(occurrence.id)) {
@@ -202,7 +229,11 @@
               make it private again.
             </p>
             @if (publicationService.hasPublishError(occurrence.id)) {
-              <p class="action-error" role="alert" i18n="@@occurrenceMakePublicError">
+              <p
+                class="action-error"
+                role="alert"
+                i18n="@@occurrenceMakePublicError"
+              >
                 Could not make this observation public. It is still private.
                 Please try again.
               </p>
@@ -222,7 +253,9 @@
                 (click)="publish()"
               >
                 @if (publicationService.isPublishing(occurrence.id)) {
-                  <span role="status" i18n="@@occurrenceMakingPublic">Making public…</span>
+                  <span role="status" i18n="@@occurrenceMakingPublic"
+                    >Making public…</span
+                  >
                 } @else {
                   <span i18n="@@sightingShare">Share publicly</span>
                 }
@@ -274,7 +307,7 @@
 
       <species-overview-modal
         [modalId]="speciesModalId"
-        [title]="species()?.name ?? ''"
+        [title]="occurrence.submitted_name || ''"
         [isLoading]="speciesContent.profileResource.isLoading()"
         [profile]="speciesContent.profileResource.value() || null"
         (handleClose)="closeDialog(speciesModalId)"

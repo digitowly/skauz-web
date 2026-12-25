@@ -25,7 +25,7 @@ import { SpeciesLookupService } from '../../../../services/species-lookup/specie
 export class SpeciesPictureComponent {
   private readonly lookup = inject(SpeciesLookupService);
 
-  /** The scientific name where there is one, because common names depend on the language. */
+  /** The scientific name. A sighting only has one once its name is checked. */
   readonly species = input.required<string>();
 
   protected readonly broken = signal<string | null>(null);
@@ -35,6 +35,6 @@ export class SpeciesPictureComponent {
   });
 
   constructor() {
-    effect(() => void this.lookup.load(this.species()));
+    effect(() => this.lookup.load(this.species()));
   }
 }

@@ -48,7 +48,6 @@ describe('OccurrenceViewComponent', () => {
   const unpublish = vi.fn();
   const species = signal<{
     id: number;
-    name: string;
     binomial_name: string;
   } | null>(null);
   const loadProfile = vi.fn();
@@ -92,7 +91,7 @@ describe('OccurrenceViewComponent', () => {
       providers: [
         {
           provide: SpeciesLookupService,
-          useValue: { load: async () => undefined, species },
+          useValue: { load: () => undefined, species },
         },
         {
           provide: SpeciesContentService,
@@ -265,7 +264,7 @@ describe('OccurrenceViewComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.book-strip')).toBeNull();
 
-    species.set({ id: 1, name: 'Red fox', binomial_name: 'Vulpes vulpes' });
+    species.set({ id: 1, binomial_name: 'Vulpes vulpes' });
     fixture.detectChanges();
     const strip = fixture.nativeElement.querySelector('.book-strip');
     expect(strip.textContent).toContain('Vulpes vulpes');

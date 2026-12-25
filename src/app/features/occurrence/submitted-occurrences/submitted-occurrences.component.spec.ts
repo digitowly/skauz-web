@@ -68,7 +68,7 @@ describe('SubmittedOccurrencesComponent', () => {
         provideRouter([]),
         {
           provide: SpeciesLookupService,
-          useValue: { load: async () => undefined, species: () => null },
+          useValue: { load: () => undefined, species: () => null },
         },
         {
           provide: UserProfileService,

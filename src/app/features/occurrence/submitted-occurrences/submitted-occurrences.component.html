@@ -6,21 +6,24 @@
     @for (occurrence of occurrences(); track occurrence.id) {
       <li>
         <a class="sighting-row" [routerLink]="['/sightings', occurrence.id]">
-          <species-picture
-            [species]="occurrence.scientific_name || occurrence.submitted_name || ''"
-          />
+          <species-picture [species]="occurrence.scientific_name ?? ''" />
           <span class="sighting-text">
             <span class="sighting-name">
               @if (occurrence.submitted_name) {
                 {{ occurrence.submitted_name }}
               } @else {
-                <ng-container i18n="@@sightingNotNamed">Not named yet</ng-container>
+                <ng-container i18n="@@sightingNotNamed"
+                  >Not named yet</ng-container
+                >
               }
             </span>
             <span class="sighting-observed">
               <time [attr.datetime]="occurrence.observed_at"
                 >{{ occurrence.observed_at | date: "mediumDate" }},
-                {{ roughTime(occurrence) ?? (occurrence.observed_at | date: "shortTime") }}</time
+                {{
+                  roughTime(occurrence) ??
+                    (occurrence.observed_at | date: "shortTime")
+                }}</time
               >
               @if (quantityLabel(occurrence.quantity_estimate); as quantity) {
                 · {{ quantity }}
