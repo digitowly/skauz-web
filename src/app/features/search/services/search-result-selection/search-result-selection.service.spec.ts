@@ -84,6 +84,38 @@ describe('SearchResultSelectionService', () => {
       { ...mockSelection, taxonKey: undefined, gbif_key: '123' },
     ]);
 
-    expect((service as any).getSelections()).toEqual([mockSelection]);
+    expect((service as any).getStored()).toEqual([mockSelection]);
+  });
+
+  it('shows a single animal without following it', () => {
+    service.addSelection(mockSelection);
+    mockClientStorageService.set.mockClear();
+
+    service.showOnly(mockSelection2);
+    expect(service.selections()).toEqual([mockSelection2]);
+    expect(service.followed()).toEqual([mockSelection]);
+    expect(service.isFollowed(mockSelection2)).toBe(false);
+    expect(mockClientStorageService.set).not.toHaveBeenCalled();
+
+    service.removeSelection(mockSelection2.id);
+    expect(service.selections()).toEqual([mockSelection]);
+  });
+
+  it('shows all animals again once another one is added', () => {
+    service.addSelection(mockSelection);
+    service.showOnly(mockSelection);
+
+    service.addSelection(mockSelection2);
+
+    expect(service.selections()).toEqual([mockSelection, mockSelection2]);
+  });
+
+  it('knows a followed animal by its taxon, also under a new id', () => {
+    service.addSelection(mockSelection);
+    const imported = { ...mockSelection, id: 99 };
+    expect(service.isFollowed(imported)).toBe(true);
+
+    service.unfollow(imported);
+    expect(service.followed()).toEqual([]);
   });
 });

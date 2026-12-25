@@ -1,51 +1,41 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { SearchResultSelectionService } from '../../services/search-result-selection/search-result-selection.service';
 import { AnimalSearchResult } from '../../../../services/animal-search/animal-search.model';
+import { animalLink } from '../../../guide/animal-link';
 import { SearchResultSelectionDockComponent } from '../search-result-selection-dock/search-result-selection-dock.component';
-import { SpeciesContentService } from '../../../../services/species-content/species-content.service';
-import { SpeciesOverviewModalComponent } from '../../../modals/species-overview-modal/species-overview-modal.component';
-import { ModalService } from '../../../../services/modal/modal.service';
-
-const MODAL_ID = 'species-overview';
 
 @Component({
   selector: 'search-result-selection-list',
-  imports: [SearchResultSelectionDockComponent, SpeciesOverviewModalComponent],
+  imports: [SearchResultSelectionDockComponent],
   templateUrl: './search-result-selection-list.component.html',
   styleUrl: './search-result-selection-list.component.scss',
 })
 export class SearchResultSelectionListComponent {
   private readonly selectionService = inject(SearchResultSelectionService);
-  private readonly speciesContentService = inject(SpeciesContentService);
-  private readonly modalService = inject(ModalService);
+  private readonly router = inject(Router);
 
-  readonly modalId = MODAL_ID;
+  readonly selections = this.selectionService.selections;
 
-  readonly selections = computed(() => this.selectionService.selections());
+  /** Animals that aren't on the map while it shows a single one. */
+  readonly hiddenCount = computed(() => {
+    const only = this.selectionService.only();
+    return only
+      ? this.selectionService
+          .followed()
+          .filter(({ taxonKey }) => taxonKey !== only.taxonKey).length
+      : 0;
+  });
 
-  readonly isVisible = computed(() => this.selections().length > 0);
-
-  readonly selected = signal<AnimalSearchResult | null>(null);
-
-  readonly profile = computed(
-    () => this.speciesContentService.profileResource.value() || null,
-  );
-
-  readonly isProfileLoading = computed(() =>
-    this.speciesContentService.profileResource.isLoading(),
-  );
-
-  select(selection: AnimalSearchResult) {
-    this.speciesContentService.loadProfile(selection);
-    this.selected.set(selection);
-    this.modalService.open(this.modalId);
+  open(selection: AnimalSearchResult) {
+    void this.router.navigateByUrl(animalLink(selection.binomial_name));
   }
 
   removeSelection(id: number) {
     this.selectionService.removeSelection(id);
   }
 
-  closeModal() {
-    this.modalService.close(this.modalId);
+  showAll() {
+    this.selectionService.showAll();
   }
 }
