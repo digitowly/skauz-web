@@ -68,6 +68,12 @@ export class ModalComponent implements OnDestroy {
     });
 
     effect((onCleanup) => {
+      if (this.open() && this.showBackdrop()) {
+        onCleanup(this.modalService.blockPage());
+      }
+    });
+
+    effect((onCleanup) => {
       if (!this.viewReady()) return;
       if (this.open()) {
         this.attachView();

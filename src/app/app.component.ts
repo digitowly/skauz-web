@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NavigationComponent } from './features/navigation/navigation.component';
 import { RouterOutlet } from '@angular/router';
 import { IconRegistryService } from './services/icon-registry/icon-registry.service';
 import { registerIcons } from './icons';
 import { BannerComponent } from './components/banner/banner.component';
+import { ModalService } from './services/modal/modal.service';
 import { GlobalBannerService } from './services/banner/global-banner.service';
 
 @Component({
@@ -14,6 +15,8 @@ import { GlobalBannerService } from './services/banner/global-banner.service';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+  protected readonly modalService = inject(ModalService);
+
   constructor(
     iconRegistry: IconRegistryService,
     private readonly globalBannerService: GlobalBannerService,

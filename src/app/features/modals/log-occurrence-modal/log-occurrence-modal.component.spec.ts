@@ -34,6 +34,7 @@ describe('LogOccurrenceModalComponent', () => {
     reset: ReturnType<typeof vi.fn>;
   };
   let mockModalService: {
+    blockPage: () => () => void;
     hasOpenModal: ReturnType<typeof signal<boolean>>;
     isOpen: ReturnType<typeof vi.fn>;
     open: ReturnType<typeof vi.fn>;
@@ -78,6 +79,7 @@ describe('LogOccurrenceModalComponent', () => {
     getLocation = vi.fn();
 
     mockModalService = {
+      blockPage: () => () => undefined,
       hasOpenModal: signal(false),
       isOpen: vi.fn().mockReturnValue(false),
       open: vi.fn(),

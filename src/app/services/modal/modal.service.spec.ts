@@ -25,6 +25,15 @@ describe('ModalService', () => {
     expect(service.isOpen('unknown')).toBe(false);
   });
 
+  it('blocks the page until every blocking modal gave it back', () => {
+    const first = service.blockPage();
+    const second = service.blockPage();
+    first();
+    expect(service.blocksPage()).toBe(true);
+    second();
+    expect(service.blocksPage()).toBe(false);
+  });
+
   it('should open a modal by id', () => {
     service.open('a');
     expect(service.isOpen('a')).toBe(true);
