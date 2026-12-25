@@ -124,7 +124,7 @@
             data-test-id="occurrence-species"
             (click)="openSpecies()"
           >
-            <species-picture [species]="species.binomial_name" />
+            <species-picture [url]="species.thumbnail" />
             <span class="book-strip__text">
               <strong>{{ occurrence.submitted_name }}</strong>
               <em>{{ species.binomial_name }}</em>

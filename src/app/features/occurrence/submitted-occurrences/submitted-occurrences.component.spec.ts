@@ -12,7 +12,6 @@ import {
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
 import { OccurrencePublicationService } from '../../../services/occurrence/occurrence-publication/occurrence-publication.service';
 import { OccurrenceValidationResponse } from '../../../services/occurrence/occurrence-validation/occurrence-validation.model';
-import { SpeciesLookupService } from '../../../services/species-lookup/species-lookup.service';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
 
 describe('SubmittedOccurrencesComponent', () => {
@@ -66,10 +65,6 @@ describe('SubmittedOccurrencesComponent', () => {
       imports: [SubmittedOccurrencesComponent],
       providers: [
         provideRouter([]),
-        {
-          provide: SpeciesLookupService,
-          useValue: { load: () => undefined, species: () => null },
-        },
         {
           provide: UserProfileService,
           useValue: { profileResource: { status: signal('idle') } },

@@ -18,7 +18,6 @@ import { OccurrenceValidationService } from '../../../services/occurrence/occurr
 import { OccurrenceValidationResponse } from '../../../services/occurrence/occurrence-validation/occurrence-validation.model';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
 import { SpeciesContentService } from '../../../services/species-content/species-content.service';
-import { SpeciesLookupService } from '../../../services/species-lookup/species-lookup.service';
 import { ModalService } from '../../../services/modal/modal.service';
 import { EditOccurrenceModalComponent } from '../../modals/edit-occurrence-modal/edit-occurrence-modal.component';
 
@@ -46,10 +45,6 @@ describe('OccurrenceViewComponent', () => {
   const validate = vi.fn();
   const publish = vi.fn();
   const unpublish = vi.fn();
-  const species = signal<{
-    id: number;
-    binomial_name: string;
-  } | null>(null);
   const loadProfile = vi.fn();
   const text = (id: string): string =>
     fixture.nativeElement.querySelector(`[data-test-id="${id}"]`)
@@ -63,7 +58,6 @@ describe('OccurrenceViewComponent', () => {
     isLoading.set(false);
     occurrenceId.set('');
     reload.mockReset();
-    species.set(null);
     loadProfile.mockReset();
     reloadOccurrences.mockReset();
     reloadProfile.mockReset();
@@ -89,10 +83,6 @@ describe('OccurrenceViewComponent', () => {
     await TestBed.configureTestingModule({
       imports: [OccurrenceViewComponent],
       providers: [
-        {
-          provide: SpeciesLookupService,
-          useValue: { load: () => undefined, species },
-        },
         {
           provide: SpeciesContentService,
           useValue: {
@@ -264,13 +254,22 @@ describe('OccurrenceViewComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.book-strip')).toBeNull();
 
-    species.set({ id: 1, binomial_name: 'Vulpes vulpes' });
+    occurrenceValue.set(
+      occurrence({
+        scientific_name: 'Vulpes vulpes',
+        species: { id: 1, thumbnail: null },
+      }),
+    );
     fixture.detectChanges();
     const strip = fixture.nativeElement.querySelector('.book-strip');
     expect(strip.textContent).toContain('Vulpes vulpes');
 
     strip.click();
-    expect(loadProfile).toHaveBeenCalledWith(species());
+    expect(loadProfile).toHaveBeenCalledWith({
+      id: 1,
+      binomial_name: 'Vulpes vulpes',
+      thumbnail: null,
+    });
     expect(TestBed.inject(ModalService).isOpen('sighting-species')).toBe(true);
   });
 

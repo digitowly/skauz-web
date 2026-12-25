@@ -17,7 +17,6 @@ import { EditOccurrenceModalComponent } from '../../modals/edit-occurrence-modal
 import { ModalService } from '../../../services/modal/modal.service';
 import { Occurrence } from '../../../services/occurrence/occurrence.model';
 import { SpeciesContentService } from '../../../services/species-content/species-content.service';
-import { SpeciesLookupService } from '../../../services/species-lookup/species-lookup.service';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
 import { UserOccurrenceService } from '../../../services/occurrence/user-occurrences/user-occurrence.service';
@@ -62,7 +61,6 @@ export class OccurrenceViewComponent {
   private readonly location = inject(Location);
   private readonly modalService = inject(ModalService);
   private readonly locale = inject(LOCALE_ID);
-  private readonly speciesLookup = inject(SpeciesLookupService);
   protected readonly speciesContent = inject(SpeciesContentService);
   private readonly userProfileService = inject(UserProfileService);
   private readonly userOccurrenceService = inject(UserOccurrenceService);
@@ -127,12 +125,12 @@ export class OccurrenceViewComponent {
       ? formatCoordinates(occurrence.coordinates, this.locale)
       : '';
   });
-  protected readonly species = computed(() =>
-    this.speciesLookup.species(this.speciesName()),
-  );
-  private readonly speciesName = computed(
-    () => this.occurrence()?.scientific_name ?? '',
-  );
+  protected readonly species = computed(() => {
+    const { species, scientific_name } = this.occurrence() ?? {};
+    return species && scientific_name
+      ? { ...species, binomial_name: scientific_name }
+      : null;
+  });
   protected readonly observerName = computed(() =>
     this.isOwner()
       ? $localize`:@@sightingYou:You`
@@ -193,7 +191,6 @@ export class OccurrenceViewComponent {
   );
 
   constructor() {
-    effect(() => this.speciesLookup.load(this.speciesName()));
     effect(() => {
       const id = this.params().id;
       untracked(() => {

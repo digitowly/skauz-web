@@ -6,7 +6,7 @@
     @for (occurrence of occurrences(); track occurrence.id) {
       <li>
         <a class="sighting-row" [routerLink]="['/sightings', occurrence.id]">
-          <species-picture [species]="occurrence.scientific_name ?? ''" />
+          <species-picture [url]="occurrence.species?.thumbnail" />
           <span class="sighting-text">
             <span class="sighting-name">
               @if (occurrence.submitted_name) {

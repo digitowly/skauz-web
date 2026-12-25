@@ -30,12 +30,19 @@ export enum SubmissionStatus {
   UNKNOWN = 'unknown',
 }
 
+export interface OccurrenceSpecies {
+  id: number;
+  thumbnail: string | null;
+}
+
 export interface Occurrence {
   id: string;
   author: { id: string; nickname: string; image: string; role: string };
   submitted_name: string;
   /** The species name verification resolved; null until it has. */
   scientific_name?: string | null;
+  /** Null until verification has, and while it can't be looked up. */
+  species?: OccurrenceSpecies | null;
   description: string | null;
   confidence: number;
   observed_at: string;
