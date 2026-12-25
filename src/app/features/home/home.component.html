@@ -1,39 +1,54 @@
 <content-container [hideBackButton]="true">
-  <div class="home-view">
-    @if (!isUserLoading() && profile()) {
-      <h1 class="greeting" i18n>Hello, {{ profile()?.user?.nickname }}</h1>
-    } @else {
-      <h1 class="greeting" i18n="@@homeWelcome">Welcome to Skauz</h1>
-    }
+  <h1 i18n="@@navigationExplore">Explore</h1>
 
-    @if (!isUserLoading() && profile() === null) {
-      <a routerLink="/user" class="login-card">
-        <app-icon name="user" />
-        <span class="login-card-text">
-          <span class="login-card-title" i18n="@@homeLoginTitle">
-            Ready to get spotting?
-          </span>
-          <span class="login-card-description" i18n="@@homeLoginDescription">
-            Sign in and keep your wildlife discoveries in one place.
-          </span>
-        </span>
-        <app-icon name="chevron" size="size-small" />
-      </a>
-    }
-
-    <div class="notice">
-      <p i18n>
-        This app is in early development. Some features may be missing or
-        incomplete.
+  <section class="greeting">
+    <app-illustration name="hoobert_wave" />
+    <div>
+      <h2>
+        @if (nickname(); as nickname) {
+          <ng-container i18n="@@homeHello">Hello, {{ nickname }}</ng-container>
+        } @else {
+          <ng-container i18n="@@homeWelcome">Welcome to Skauz</ng-container>
+        }
+      </h2>
+      <p i18n="@@homeIntro">
+        See which birds and mammals were recorded around you, learn to recognise
+        them, and log what you find.
       </p>
     </div>
+  </section>
 
-    <a
-      routerLink="/privacy"
-      class="privacy-link"
-      data-test-id="home-privacy-link"
-      i18n="@@privacyLink"
-      >Privacy</a
-    >
-  </div>
+  <section class="guide" aria-labelledby="guide-title">
+    <span class="guide-label" i18n="@@fieldGuide">Field guide</span>
+    <h2 id="guide-title" i18n="@@fieldGuideTitle">
+      The birds and mammals of Europe
+    </h2>
+    <button type="button" class="look-up" routerLink="/discover/look-up">
+      <app-icon name="search" size="size-regular" aria-hidden="true" />
+      <span i18n="@@lookUpAnimal">Look up an animal</span>
+    </button>
+    <div class="emblems">
+      @for (emblem of emblems; track emblem) {
+        <app-illustration [name]="emblem" />
+      }
+    </div>
+  </section>
+
+  @if (lastSightings().length) {
+    <section class="last">
+      <header>
+        <h2 i18n="@@lastSightings">Your last sightings</h2>
+        @if (hasMore()) {
+          <button type="button" routerLink="/sightings" i18n="@@seeAll">
+            See all
+          </button>
+        }
+      </header>
+      <sighting-list [sightings]="lastSightings()" />
+    </section>
+  }
+
+  <p class="origin" i18n="@@homeOrigin">
+    Species from Wikipedia, records from GBIF and Skauz scouts
+  </p>
 </content-container>
