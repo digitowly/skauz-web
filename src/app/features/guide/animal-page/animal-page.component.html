@@ -12,12 +12,7 @@
     name()
   }}</span>
   @if (entry()) {
-    <button
-      type="button"
-      class="floating follow"
-      [attr.aria-pressed]="isFollowed()"
-      (click)="toggleFollow()"
-    >
+    <button type="button" class="floating follow" (click)="toggleFollow()">
       <app-icon
         [name]="isFollowed() ? 'check' : 'plus'"
         size="size-small"
@@ -52,8 +47,7 @@
         <button
           type="button"
           class="credit"
-          aria-label="Who took this photo?"
-          i18n-aria-label="@@photoWho"
+          [attr.aria-label]="showsCredit() ? null : whoTookIt"
           [attr.aria-expanded]="showsCredit()"
           (click)="showsCredit.set(!showsCredit())"
         >
@@ -148,7 +142,7 @@
           id="section-{{ section.id }}"
           [class.highlighted]="highlighted() === section.id"
         >
-          <h2>
+          <h2 tabindex="-1">
             @if (isNumbered()) {
               <span class="number">{{ $index + 1 }}</span>
             }

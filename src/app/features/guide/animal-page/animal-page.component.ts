@@ -150,6 +150,7 @@ export class AnimalPageComponent {
   protected readonly isPastPicture = signal(false);
   protected readonly highlighted = signal('');
   protected readonly photoCredit = photoCredit;
+  protected readonly whoTookIt = $localize`:@@photoWho:Who took this photo?`;
   protected readonly logModalId = 'animal-log-sighting';
 
   constructor() {
@@ -195,11 +196,13 @@ export class AnimalPageComponent {
 
   protected goTo(section: string) {
     this.highlighted.set('');
-    this.element.nativeElement
-      .querySelector(`#section-${section}`)
-      ?.scrollIntoView({
-        behavior: this.prefersStillness() ? 'instant' : 'smooth',
-      });
+    const target = this.element.nativeElement.querySelector(
+      `#section-${section}`,
+    );
+    target?.scrollIntoView({
+      behavior: this.prefersStillness() ? 'instant' : 'smooth',
+    });
+    target?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
     requestAnimationFrame(() => this.highlighted.set(section));
   }
 
@@ -215,8 +218,15 @@ export class AnimalPageComponent {
   private followScrolling() {
     const follow = (event: Event) => {
       const picture = this.picture()?.nativeElement;
-      const scrolled = (event.target as HTMLElement).scrollTop;
-      if (!picture || scrolled === undefined) return;
+      const scroller = event.target;
+      // Photos and forms on top of the page scroll too.
+      if (
+        !picture ||
+        !(scroller instanceof Element) ||
+        !scroller.contains(this.element.nativeElement)
+      )
+        return;
+      const scrolled = scroller.scrollTop;
       this.isPastPicture.set(scrolled > picture.offsetHeight - BAR_HEIGHT);
       if (!this.prefersStillness()) {
         const shift = Math.min(scrolled, picture.offsetHeight) * 0.3;

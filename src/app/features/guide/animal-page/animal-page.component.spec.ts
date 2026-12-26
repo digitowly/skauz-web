@@ -215,9 +215,47 @@ describe('AnimalPageComponent', () => {
 
     button('Who took this photo?').click();
     await fixture.whenStable();
-    expect(page.querySelector('.credit')?.textContent).toContain(
+    const credit = page.querySelector('.credit');
+    expect(credit?.textContent).toContain(
       'Photo: Person 1, CC BY 4.0, cropped',
     );
+    expect(credit?.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('only follows the scrolling of its own page', async () => {
+    const scroller = document.body.appendChild(document.createElement('div'));
+    const form = document.body.appendChild(document.createElement('div'));
+    await render({});
+    scroller.append(page);
+    const isSolid = () => page.querySelector('.bar.solid') !== null;
+    const scroll = async (element: HTMLElement) => {
+      element.scrollTop = 500;
+      element.dispatchEvent(new Event('scroll'));
+      await fixture.whenStable();
+    };
+
+    await scroll(form);
+    expect(isSolid()).toBe(false);
+
+    await scroll(scroller);
+    expect(isSolid()).toBe(true);
+    scroller.remove();
+    form.remove();
+  });
+
+  it('moves the focus along to a section', async () => {
+    await render({});
+    document.body.append(page);
+    const section = page.querySelector<HTMLElement>('#section-size')!;
+    section.scrollIntoView = vi.fn();
+
+    [...page.querySelectorAll<HTMLButtonElement>('.contents button')]
+      .at(-1)!
+      .click();
+
+    expect(section.scrollIntoView).toHaveBeenCalled();
+    expect(document.activeElement).toBe(section.querySelector('h2'));
+    page.remove();
   });
 
   it('follows and unfollows the animal', async () => {
