@@ -1,4 +1,5 @@
 import {
+  afterNextRender,
   Component,
   computed,
   ElementRef,
@@ -32,22 +33,37 @@ export class PhotoViewerComponent {
   );
   protected readonly photoCredit = photoCredit;
 
+  constructor() {
+    // Added here, because a listener in the template would check the page on every scrolled pixel.
+    afterNextRender(() =>
+      this.stage().nativeElement.addEventListener(
+        'scroll',
+        () => this.follow(),
+        { passive: true },
+      ),
+    );
+  }
+
   open(index: number) {
     this.isOpen.set(true);
     this.dialog().nativeElement.showModal();
-    this.show(index, 'instant');
+    this.show(index);
   }
 
   close() {
     this.dialog().nativeElement.close();
   }
 
-  protected show(index: number, behavior: ScrollBehavior = 'smooth') {
+  /** At once, so no photo in between is announced. */
+  protected show(index: number) {
     this.index.set(index);
     // The photos are only drawn once the dialog is open.
     requestAnimationFrame(() => {
       const stage = this.stage().nativeElement;
-      stage.scrollTo({ left: index * stage.clientWidth, behavior });
+      stage.scrollTo({
+        left: index * stage.clientWidth,
+        behavior: 'instant',
+      });
     });
   }
 
@@ -55,10 +71,10 @@ export class PhotoViewerComponent {
     return $localize`:@@photoNumber:Photo ${index + 1}:number:`;
   }
 
-  protected follow() {
+  private follow() {
     const stage = this.stage().nativeElement;
-    if (stage.clientWidth) {
-      this.index.set(Math.round(stage.scrollLeft / stage.clientWidth));
-    }
+    if (!stage.clientWidth) return;
+    const index = Math.round(stage.scrollLeft / stage.clientWidth);
+    this.index.set(Math.max(0, Math.min(index, this.photos().length - 1)));
   }
 }
