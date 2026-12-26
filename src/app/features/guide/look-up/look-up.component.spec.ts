@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { AnimalSearchService } from '../../../services/animal-search/animal-search.service';
+import { GuideSearchService } from './guide-search.service';
 import { LookUpComponent } from './look-up.component';
 
 describe('LookUpComponent', () => {
@@ -16,9 +16,10 @@ describe('LookUpComponent', () => {
   let fixture: ComponentFixture<LookUpComponent>;
   let search: any;
 
-  async function render(query: string | null = null) {
+  async function render(query: string | null = null, kept = '') {
     search = {
-      query: signal(''),
+      query: signal(kept),
+      debouncedQuery: signal(kept),
       isLoading: signal(false),
       isNotAvailable: signal(false),
       resource: { value: signal<{ data: unknown[] } | undefined>(undefined) },
@@ -32,12 +33,11 @@ describe('LookUpComponent', () => {
           provide: ActivatedRoute,
           useValue: { snapshot: { queryParamMap: { get: () => query } } },
         },
+        { provide: GuideSearchService, useValue: search },
       ],
     });
-    TestBed.overrideComponent(LookUpComponent, {
-      set: { providers: [{ provide: AnimalSearchService, useValue: search }] },
-    });
     fixture = TestBed.createComponent(LookUpComponent);
+    document.body.append(fixture.nativeElement);
     await fixture.whenStable();
   }
 
@@ -61,19 +61,45 @@ describe('LookUpComponent', () => {
     expect(entry.getAttribute('href')).toBe('/discover/animal/strix-aluco');
   });
 
-  it('keeps the search in the address', async () => {
+  it('keeps the search in the address once typing pauses', async () => {
     await render();
     const navigate = vi
       .spyOn(TestBed.inject(Router), 'navigate')
       .mockResolvedValue(true);
     const field = fixture.nativeElement.querySelector('input');
-    field.value = 'mole ';
+    field.value = 'mole';
     field.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(search.searchAnimals).toHaveBeenCalledWith('mole');
+    expect(navigate).not.toHaveBeenCalled();
 
-    expect(navigate).toHaveBeenCalledWith(
+    search.debouncedQuery.set('mole');
+    await fixture.whenStable();
+    expect(navigate).toHaveBeenCalledExactlyOnceWith(
       [],
       expect.objectContaining({ queryParams: { q: 'mole' }, replaceUrl: true }),
     );
+  });
+
+  it('keeps the results on the way back from an animal', async () => {
+    await render('owl', 'owl');
+    expect(search.searchAnimals).not.toHaveBeenCalled();
+  });
+
+  it('starts anew when it is opened without a search', async () => {
+    await render(null, 'owl');
+    expect(search.searchAnimals).toHaveBeenCalledWith('');
+  });
+
+  it('only opens the keyboard for a new search', async () => {
+    const hasFocus = () =>
+      document.activeElement === fixture.nativeElement.querySelector('input');
+    await render('owl');
+    expect(hasFocus()).toBe(false);
+
+    TestBed.resetTestingModule();
+    await render();
+    expect(hasFocus()).toBe(true);
   });
 
   it('says when it is still looking or found nothing', async () => {

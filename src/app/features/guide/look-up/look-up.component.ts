@@ -2,6 +2,7 @@ import {
   afterNextRender,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   viewChild,
@@ -9,11 +10,11 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { IconComponent } from '../../../components/icon/icon.component';
 import { PageBarComponent } from '../../../components/page-bar/page-bar.component';
-import { AnimalSearchService } from '../../../services/animal-search/animal-search.service';
 import { SpeciesPictureComponent } from '../../occurrence/components/species-picture/species-picture.component';
 import { animalLink } from '../animal-link';
+import { GuideSearchService } from './guide-search.service';
 
-/** Looks up an animal in the field guide. The search has its own service, so the map keeps its own. */
+/** Looks up an animal in the field guide. */
 @Component({
   selector: 'look-up',
   imports: [
@@ -22,12 +23,11 @@ import { animalLink } from '../animal-link';
     RouterLink,
     SpeciesPictureComponent,
   ],
-  providers: [AnimalSearchService],
   templateUrl: './look-up.component.html',
   styleUrl: './look-up.component.scss',
 })
 export class LookUpComponent {
-  private readonly search = inject(AnimalSearchService);
+  private readonly search = inject(GuideSearchService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly field =
@@ -43,19 +43,32 @@ export class LookUpComponent {
   protected readonly animalLink = animalLink;
 
   constructor() {
-    const query = this.route.snapshot.queryParamMap.get('q');
-    if (query) this.search.searchAnimals(query);
-    afterNextRender(() => this.field().nativeElement.focus());
+    const asked = this.askedInAddress();
+    if (asked !== this.query() || this.hasFailed()) {
+      this.search.searchAnimals(asked);
+    }
+    afterNextRender(() => {
+      if (!asked) this.field().nativeElement.focus();
+    });
+    effect(() => this.keepInAddress(this.search.debouncedQuery()));
   }
 
-  /** Kept in the address, so the results are still there on the way back from an animal. */
   protected lookUp(query: string) {
     this.search.searchAnimals(query);
+  }
+
+  /** Once typing pauses, so going back from an animal or reloading the page asks the same again. */
+  private keepInAddress(query: string) {
+    if (query !== this.query() || query === this.askedInAddress()) return;
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { q: query.trim() || null },
+      queryParams: { q: query || null },
       replaceUrl: true,
     });
+  }
+
+  private askedInAddress() {
+    return this.route.snapshot.queryParamMap.get('q') ?? '';
   }
 
   protected retry() {

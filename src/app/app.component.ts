@@ -1,4 +1,11 @@
-import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NavigationComponent } from './features/navigation/navigation.component';
@@ -35,6 +42,7 @@ export class AppComponent {
   /** The page scrolls inside the layout, which the router doesn't know about. */
   private keepScrollPositions() {
     const router = inject(Router);
+    const injector = inject(Injector);
     const positions = new Map<string, number>();
     let goesBack = false;
     let leftPath = '';
@@ -48,7 +56,8 @@ export class AppComponent {
       } else if (event instanceof NavigationEnd) {
         if (event.urlAfterRedirects.split('?')[0] !== leftPath) {
           const top = goesBack ? positions.get(event.urlAfterRedirects) : 0;
-          requestAnimationFrame(() => (page.scrollTop = top ?? 0));
+          // The page has to be there before it can be scrolled.
+          afterNextRender(() => (page.scrollTop = top ?? 0), { injector });
         }
       }
     });
