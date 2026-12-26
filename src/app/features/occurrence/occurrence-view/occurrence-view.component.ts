@@ -18,6 +18,11 @@ import { ModalService } from '../../../services/modal/modal.service';
 import { Occurrence } from '../../../services/occurrence/occurrence.model';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
+import {
+  canShare,
+  nextAction,
+  sightingState,
+} from '../../../services/occurrence/sighting-state';
 import { UserOccurrenceService } from '../../../services/occurrence/user-occurrences/user-occurrence.service';
 import { UserOccurrencesService } from '../../../services/occurrence/user-occurrences/user-occurrences.service';
 import { OccurrencePublicationService } from '../../../services/occurrence/occurrence-publication/occurrence-publication.service';
@@ -29,12 +34,7 @@ import {
 import { SightingTagComponent } from '../components/sighting-tag/sighting-tag.component';
 import { SpeciesPictureComponent } from '../components/species-picture/species-picture.component';
 import { animalLink } from '../../guide/animal-link';
-import {
-  formatCoordinates,
-  observationFacts,
-  roughTime,
-  sightingState,
-} from '../sighting';
+import { formatCoordinates, observationFacts, roughTime } from '../sighting';
 import { OccurrenceLocationMapComponent } from './occurrence-location-map/occurrence-location-map.component';
 
 @Component({
@@ -84,10 +84,12 @@ export class OccurrenceViewComponent {
 
     return { ...occurrence, status: validationResult.status };
   });
+  /** Whose sighting it is shows once the profile is known. */
   protected readonly isLoading = computed(
     () =>
-      this.userOccurrenceService.resource.isLoading() &&
-      !this.userOccurrenceService.resource.value(),
+      (this.userOccurrenceService.resource.isLoading() &&
+        !this.userOccurrenceService.resource.value()) ||
+      this.userProfileService.profileResource.status() === 'loading',
   );
   protected readonly pageTitle = computed(
     () =>
@@ -110,6 +112,14 @@ export class OccurrenceViewComponent {
   protected readonly state = computed(() => {
     const occurrence = this.occurrence();
     return occurrence && sightingState(occurrence);
+  });
+  protected readonly nextAction = computed(() => {
+    const occurrence = this.occurrence();
+    return occurrence ? nextAction(occurrence) : null;
+  });
+  protected readonly canShare = computed(() => {
+    const occurrence = this.occurrence();
+    return !!occurrence && canShare(occurrence);
   });
   protected readonly facts = computed(() => {
     const occurrence = this.occurrence();
@@ -137,7 +147,7 @@ export class OccurrenceViewComponent {
     if (this.occurrence()?.is_visible) {
       return $localize`:@@sightingIsPublic:Public. Anyone can see it`;
     }
-    return this.state() === 'needs-fix'
+    return this.nextAction() === 'fix'
       ? $localize`:@@sightingIsPrivate:Private. Only you can see it`
       : $localize`:@@sightingUntilShared:Private until you share it`;
   });
@@ -149,13 +159,15 @@ export class OccurrenceViewComponent {
           ? $localize`:@@checksPassed:Name and place checked. This record counts for science.`
           : $localize`:@@checksPartlyPassed:Name checked, and the place as far as Skauz knows it.`;
       case 'checking':
-        return completedChecks(occurrence!.status)
-          ? $localize`:@@checksPlaceRunning:Name checked. Skauz is still checking the place.`
-          : $localize`:@@checksRunning:Skauz is checking the name and the place.`;
+        return $localize`:@@checksRunning:Skauz is checking the name and the place.`;
+      case 'place-not-checked':
+        return $localize`:@@checksPlaceNotChecked:Name checked. Skauz couldn't check the place. You can share the sighting once that worked.`;
       case 'needs-fix':
-        return $localize`:@@checksFailed:The name and the place don't fit together. You can keep the sighting as it is. It then stays private and can't be shared.`;
+        return $localize`:@@checksFailed:Skauz couldn't confirm this animal at this place. You can keep the sighting as it is. It then stays private and can't be shared.`;
       case 'not-checked':
         return $localize`:@@checksNotStarted:Not checked yet. You can share a sighting once it's checked.`;
+      case 'to-name':
+        return $localize`:@@checksNeedName:Skauz can check the sighting once it has a name.`;
       default:
         return $localize`:@@checksUnavailable:The checks aren't available right now.`;
     }
@@ -182,7 +194,8 @@ export class OccurrenceViewComponent {
   private readonly triedToShare = signal('');
   protected readonly sharesTooEarly = computed(
     () =>
-      this.state() !== 'verified' &&
+      this.nextAction() === 'share' &&
+      !this.canShare() &&
       this.triedToShare() === this.occurrence()?.id,
   );
 
@@ -244,7 +257,7 @@ export class OccurrenceViewComponent {
   }
 
   protected askToPublish(): void {
-    if (this.state() !== 'verified') {
+    if (!this.canShare()) {
       this.triedToShare.set(this.occurrence()?.id ?? '');
       return;
     }

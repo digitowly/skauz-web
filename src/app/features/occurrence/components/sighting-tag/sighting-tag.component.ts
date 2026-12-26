@@ -1,13 +1,16 @@
 import { Component, computed, input } from '@angular/core';
 import { IconComponent } from '../../../../components/icon/icon.component';
 import { IconName } from '../../../../services/icon-registry/icon-registry.model';
-import { SightingState } from '../../sighting';
+import { SightingState } from '../../../../services/occurrence/sighting-state';
 
 const TAGS: Record<SightingState, { label: string; icon?: IconName }> = {
   verified: { label: $localize`:@@sightingVerified:Verified`, icon: 'check' },
   checking: {
     label: $localize`:@@sightingsStatusChecking:Checking`,
     icon: 'clock',
+  },
+  'place-not-checked': {
+    label: $localize`:@@sightingPlaceNotChecked:Place not checked`,
   },
   'needs-fix': {
     label: $localize`:@@sightingsStatusNeedsFix:Needs a fix`,

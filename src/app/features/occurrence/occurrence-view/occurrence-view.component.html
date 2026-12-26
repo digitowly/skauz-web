@@ -48,24 +48,40 @@
           >
         </p>
 
-        @if (state() === "needs-fix" && isOwner()) {
+        @if (nextAction() === "fix" && isOwner()) {
           <section class="fix" role="note">
             <h2>
               <app-icon name="warning" size="size-small" aria-hidden="true" />
-              <span i18n="@@sightingFixTitle">This sighting needs a fix</span>
+              @if (state() === "to-name") {
+                <span i18n="@@sightingNameTitle"
+                  >This sighting needs a name</span
+                >
+              } @else {
+                <span i18n="@@sightingFixTitle">This sighting needs a fix</span>
+              }
             </h2>
-            <p i18n="@@sightingFixReason">
-              Skauz doesn't know this animal from this part of the world. Is it
-              the right animal, and is the place right on the map?
-            </p>
+            @if (state() === "to-name") {
+              <p i18n="@@sightingNameReason">
+                Which animal was it? Skauz can check the sighting once it has a
+                name.
+              </p>
+            } @else {
+              <p i18n="@@sightingFixReason">
+                Skauz couldn't confirm this animal at this place. Check the
+                name, and whether the place is right on the map.
+              </p>
+            }
             <button
               class="btn-primary"
               type="button"
               data-test-id="occurrence-fix"
               (click)="openEdit()"
-              i18n="@@sightingFix"
             >
-              Fix sighting
+              @if (state() === "to-name") {
+                <span i18n="@@sightingName">Name it</span>
+              } @else {
+                <span i18n="@@sightingFix">Fix sighting</span>
+              }
             </button>
           </section>
         }
@@ -104,7 +120,11 @@
         </dl>
 
         <h2 i18n="@@sightingChecks">Checks</h2>
-        @if (state() === "verified" || state() === "checking") {
+        @if (
+          state() === "verified" ||
+          state() === "checking" ||
+          state() === "place-not-checked"
+        ) {
           <occurrence-validation-indicators [status]="occurrence.status" />
         }
         <p class="hint" data-test-id="occurrence-checks">
@@ -133,7 +153,7 @@
           </button>
         }
 
-        @if (isOwner() && state() !== "needs-fix") {
+        @if (isOwner() && nextAction() !== "fix") {
           <div class="actions">
             <button
               class="btn-secondary"
@@ -144,7 +164,7 @@
             >
               Edit
             </button>
-            @if (state() === "not-checked") {
+            @if (nextAction() === "verify") {
               <button
                 class="btn-primary"
                 type="button"
@@ -156,11 +176,13 @@
                   <span role="status" i18n="@@sightingCheckRunning"
                     >Checking…</span
                   >
+                } @else if (state() === "place-not-checked") {
+                  <span i18n="@@sightingCheckAgain">Check again</span>
                 } @else {
                   <span i18n="@@sightingCheck">Check this sighting</span>
                 }
               </button>
-            } @else if (occurrence.is_visible) {
+            } @else if (nextAction() === "make-private") {
               <button
                 class="btn-secondary"
                 type="button"
@@ -176,11 +198,9 @@
                   <span i18n="@@occurrenceMakePrivate">Make private</span>
                 }
               </button>
-            } @else {
+            } @else if (nextAction() === "share") {
               <button
-                [class]="
-                  state() === 'verified' ? 'btn-primary' : 'btn-secondary'
-                "
+                [class]="canShare() ? 'btn-primary' : 'btn-secondary'"
                 type="button"
                 data-test-id="occurrence-publish"
                 [disabled]="publicationService.isLoading()"

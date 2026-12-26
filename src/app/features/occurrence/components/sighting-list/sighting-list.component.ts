@@ -2,7 +2,8 @@ import { Component, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Occurrence } from '../../../../services/occurrence/occurrence.model';
-import { quantityLabel, roughTime, sightingState } from '../../sighting';
+import { sightingState } from '../../../../services/occurrence/sighting-state';
+import { quantityLabel, roughTime } from '../../sighting';
 import { SightingTagComponent } from '../sighting-tag/sighting-tag.component';
 import { SpeciesPictureComponent } from '../species-picture/species-picture.component';
 

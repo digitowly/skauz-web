@@ -40,6 +40,7 @@ describe('OccurrenceViewComponent', () => {
   );
   const clearValidationResult = vi.fn();
   const reloadProfile = vi.fn();
+  const profileStatus = signal('resolved');
   const profile = signal<{ user: { id: string } } | null>(null);
   const validate = vi.fn();
   const publish = vi.fn();
@@ -59,6 +60,7 @@ describe('OccurrenceViewComponent', () => {
     reloadOccurrences.mockReset();
     reloadProfile.mockReset();
     profile.set({ user: { id: 'scout-id' } });
+    profileStatus.set('resolved');
     validate.mockReset();
     publish.mockReset();
     unpublish.mockReset();
@@ -84,7 +86,7 @@ describe('OccurrenceViewComponent', () => {
           provide: UserProfileService,
           useValue: {
             profileResource: {
-              status: signal('resolved'),
+              status: profileStatus,
               value: profile,
               reload: reloadProfile,
             },
@@ -116,10 +118,6 @@ describe('OccurrenceViewComponent', () => {
             isLoading: signal(false),
             publish,
             unpublish,
-            canPublish: (value: Occurrence) =>
-              !value.is_visible &&
-              (value.status === SubmissionStatus.VERIFIED ||
-                value.status.startsWith('geo_')),
             isPublishing: () => false,
             isUnpublishing: () => false,
             hasPublishError: () => false,
@@ -278,10 +276,10 @@ describe('OccurrenceViewComponent', () => {
     [
       SubmissionStatus.NAME_VERIFIED,
       false,
-      'Checking',
-      'still checking the place',
+      'Place not checked',
+      "couldn't check the place",
       true,
-      ['occurrence-edit', 'occurrence-publish'],
+      ['occurrence-edit', 'occurrence-verify'],
     ],
     [
       SubmissionStatus.REJECTED,
@@ -321,7 +319,7 @@ describe('OccurrenceViewComponent', () => {
       'Unavailable',
       'available right now',
       false,
-      ['occurrence-edit', 'occurrence-publish'],
+      ['occurrence-edit'],
     ],
   ])(
     'explains %s (public: %s) and offers what fits',
@@ -500,6 +498,35 @@ describe('OccurrenceViewComponent', () => {
     expect(
       fixture.nativeElement.querySelector('[role="status"]').textContent,
     ).toContain('Loading occurrence');
+  });
+
+  it('waits for the profile before it says whose sighting it is', () => {
+    profileStatus.set('loading');
+    occurrenceValue.set(occurrence());
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Loading occurrence');
+    expect(fixture.nativeElement.textContent).not.toContain('Skauz scout');
+
+    profileStatus.set('resolved');
+    fixture.detectChanges();
+    expect(tags()).toContain('Yours');
+  });
+
+  it('asks for a name before anything else', () => {
+    occurrenceValue.set(occurrence({ submitted_name: '' }));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.fix').textContent).toContain(
+      'This sighting needs a name',
+    );
+    expect(text('occurrence-fix')).toContain('Name it');
+    expect(text('occurrence-checks')).toContain('once it has a name');
+  });
+
+  it('can check a place again', () => {
+    occurrenceValue.set(occurrence({ status: SubmissionStatus.NAME_VERIFIED }));
+    fixture.detectChanges();
+    expect(text('occurrence-verify')).toContain('Check again');
   });
 
   it('shows an empty state when the occurrence is unavailable', () => {

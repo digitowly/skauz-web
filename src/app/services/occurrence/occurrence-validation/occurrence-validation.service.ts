@@ -1,7 +1,8 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
-import { Occurrence, SubmissionStatus } from '../occurrence.model';
+import { Occurrence } from '../occurrence.model';
+import { nextAction } from '../sighting-state';
 import { OccurrenceValidationResponse } from './occurrence-validation.model';
 
 interface ValidationRequest {
@@ -28,11 +29,13 @@ export class OccurrenceValidationService {
     };
   });
 
-  validate(occurrence: Pick<Occurrence, 'id' | 'status'>): boolean {
-    if (
-      occurrence.status !== SubmissionStatus.DRAFT ||
-      this.resource.isLoading()
-    ) {
+  validate(
+    occurrence: Pick<
+      Occurrence,
+      'id' | 'status' | 'submitted_name' | 'is_visible'
+    >,
+  ): boolean {
+    if (nextAction(occurrence) !== 'verify' || this.resource.isLoading()) {
       return false;
     }
 
