@@ -56,6 +56,8 @@ export interface SpeciesProfile {
   name: string | null;
   binomial_name: string;
   taxonomy: { class: string; family: string };
+  /** Its chapter in the field guide. */
+  group: string | null;
   conservation_status: string | null;
   size: SpeciesSize;
   ecology: SpeciesEcology;

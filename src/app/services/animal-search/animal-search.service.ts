@@ -1,5 +1,6 @@
 import { computed, Injectable, resource, signal } from '@angular/core';
 import {
+  animalFromApi,
   AnimalSearchApiResponse,
   AnimalSearchResponse,
   AnimalSearchResult,
@@ -65,10 +66,7 @@ export class AnimalSearchService {
     );
     if (!response.ok) throw new Error('Species search failed');
     const { data } = (await response.json()) as AnimalSearchApiResponse;
-    return data.map(({ gbif_key, ...animal }) => ({
-      ...animal,
-      taxonKey: gbif_key,
-    }));
+    return data.map(animalFromApi);
   }
 
   private async fetchAnimals(
