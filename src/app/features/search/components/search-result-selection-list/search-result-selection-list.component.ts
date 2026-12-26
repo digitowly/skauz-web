@@ -1,6 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { SearchResultSelectionService } from '../../services/search-result-selection/search-result-selection.service';
+import {
+  isSameAnimal,
+  SearchResultSelectionService,
+} from '../../services/search-result-selection/search-result-selection.service';
 import { AnimalSearchResult } from '../../../../services/animal-search/animal-search.model';
 import { animalLink } from '../../../guide/animal-link';
 import { SearchResultSelectionDockComponent } from '../search-result-selection-dock/search-result-selection-dock.component';
@@ -23,7 +26,7 @@ export class SearchResultSelectionListComponent {
     return only
       ? this.selectionService
           .followed()
-          .filter(({ taxonKey }) => taxonKey !== only.taxonKey).length
+          .filter((followed) => !isSameAnimal(followed, only)).length
       : 0;
   });
 
@@ -31,8 +34,8 @@ export class SearchResultSelectionListComponent {
     void this.router.navigateByUrl(animalLink(selection.binomial_name));
   }
 
-  removeSelection(id: number) {
-    this.selectionService.removeSelection(id);
+  removeSelection(selection: AnimalSearchResult) {
+    this.selectionService.removeSelection(selection);
   }
 
   showAll() {

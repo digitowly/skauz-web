@@ -100,7 +100,7 @@ describe('SearchResultSelectionListComponent', () => {
       fixture.nativeElement.querySelectorAll('.list-expanded img'),
     ).toHaveLength(3);
 
-    selectionService.removeSelection(savedResults[2].id);
+    selectionService.removeSelection(savedResults[2]);
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelectorAll('.item')).toHaveLength(2);
     expect(

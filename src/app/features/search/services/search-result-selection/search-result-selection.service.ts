@@ -7,6 +7,14 @@ import {
 
 export type SearchResultSelection = AnimalSearchResult;
 
+/** Ids change when the species are imported again, the taxon doesn't. */
+export function isSameAnimal(
+  one: SearchResultSelection,
+  other: SearchResultSelection,
+): boolean {
+  return one.taxonKey === other.taxonKey;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SearchResultSelectionService {
   readonly followed = signal<SearchResultSelection[]>([]);
@@ -30,22 +38,20 @@ export class SearchResultSelectionService {
     this.save([...this.followed(), selection]);
   }
 
-  removeSelection(id: number) {
-    if (this.only()?.id === id) {
-      this.showAll();
-      return;
-    }
-    this.save(this.followed().filter((selection) => selection.id !== id));
+  /** Takes an animal off the map, also when it is followed and was shown alone. */
+  removeSelection(animal: SearchResultSelection) {
+    const only = this.only();
+    if (only && isSameAnimal(only, animal)) this.showAll();
+    this.unfollow(animal);
   }
 
   unfollow(animal: SearchResultSelection) {
-    this.save(
-      this.followed().filter(({ taxonKey }) => taxonKey !== animal.taxonKey),
-    );
+    if (!this.isFollowed(animal)) return;
+    this.save(this.followed().filter((other) => !isSameAnimal(other, animal)));
   }
 
   isFollowed(animal: SearchResultSelection): boolean {
-    return this.followed().some(({ taxonKey }) => taxonKey === animal.taxonKey);
+    return this.followed().some((other) => isSameAnimal(other, animal));
   }
 
   showOnly(animal: SearchResultSelection) {
@@ -59,7 +65,7 @@ export class SearchResultSelectionService {
   hasIdenticalSelections(selections: SearchResultSelection[]): boolean {
     if (selections.length !== this.selections().length) return false;
     return selections.every((selection) =>
-      this.selections().some(({ id }) => id === selection.id),
+      this.selections().some((other) => isSameAnimal(other, selection)),
     );
   }
 
