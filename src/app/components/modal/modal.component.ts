@@ -16,7 +16,6 @@ import {
   ViewChild,
 } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
-import { ImageSource } from '../../model/image';
 import { ModalService } from '../../services/modal/modal.service';
 
 type ModalType = 'large' | 'compact';
@@ -32,7 +31,6 @@ export class ModalComponent implements OnDestroy {
   readonly modalType = input<ModalType>('large');
   readonly modalId = input.required<string>();
   readonly title = input('');
-  readonly heroImage = input<ImageSource | null>(null);
   readonly isLoading = input(false);
   readonly hasBackdrop = input<boolean>();
 

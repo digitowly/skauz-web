@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { describe, beforeEach, it, expect } from 'vitest';
+import { Router } from '@angular/router';
+import { describe, beforeEach, it, expect, vi } from 'vitest';
 
 import { SearchResultSelectionListComponent } from './search-result-selection-list.component';
 import { localStorageMock } from '../../../../../mock/localStorage';
@@ -48,7 +49,7 @@ describe('SearchResultSelectionListComponent', () => {
   it.each([1, 2])(
     'opens %i saved results automatically and still allows manual toggling',
     async (count) => {
-      selectionService.selections.set(savedResults.slice(0, count));
+      selectionService.followed.set(savedResults.slice(0, count));
       await fixture.whenStable();
 
       expect(fixture.nativeElement.querySelectorAll('.item')).toHaveLength(
@@ -110,7 +111,7 @@ describe('SearchResultSelectionListComponent', () => {
   });
 
   it('removes a saved result through the dock', async () => {
-    selectionService.selections.set(savedResults.slice(0, 2));
+    selectionService.followed.set(savedResults.slice(0, 2));
     await fixture.whenStable();
 
     fixture.nativeElement.querySelector('.item-remove-button').click();
@@ -123,7 +124,7 @@ describe('SearchResultSelectionListComponent', () => {
   });
 
   it('preserves manual expansion when a larger list grows', async () => {
-    selectionService.selections.set(savedResults.slice(0, 3));
+    selectionService.followed.set(savedResults.slice(0, 3));
     await fixture.whenStable();
     fixture.nativeElement.querySelector('.toggle-button').click();
     await fixture.whenStable();
@@ -137,5 +138,39 @@ describe('SearchResultSelectionListComponent', () => {
         .querySelector('.toggle-button')
         .getAttribute('aria-expanded'),
     ).toBe('true');
+  });
+
+  it('opens the page of an animal', async () => {
+    const navigate = vi
+      .spyOn(TestBed.inject(Router), 'navigateByUrl')
+      .mockResolvedValue(true);
+
+    component.open({ ...savedResults[0], binomial_name: 'Vulpes vulpes' });
+
+    expect(navigate).toHaveBeenCalledWith('/discover/animal/vulpes-vulpes');
+  });
+
+  it('offers all animals again while the map shows a single one', async () => {
+    const showAll = () => fixture.nativeElement.querySelector('.show-all');
+    selectionService.followed.set(savedResults.slice(0, 2));
+    await fixture.whenStable();
+    expect(showAll()).toBeNull();
+
+    selectionService.showOnly(savedResults[0]);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelectorAll('.item')).toHaveLength(1);
+
+    showAll().click();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelectorAll('.item')).toHaveLength(2);
+    expect(showAll()).toBeNull();
+  });
+
+  it('has nothing more to show when the single animal is the only one', async () => {
+    selectionService.followed.set(savedResults.slice(0, 1));
+    selectionService.showOnly(savedResults[0]);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.show-all')).toBeNull();
   });
 });

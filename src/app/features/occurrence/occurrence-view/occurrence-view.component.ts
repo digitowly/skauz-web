@@ -16,7 +16,6 @@ import { IconComponent } from '../../../components/icon/icon.component';
 import { EditOccurrenceModalComponent } from '../../modals/edit-occurrence-modal/edit-occurrence-modal.component';
 import { ModalService } from '../../../services/modal/modal.service';
 import { Occurrence } from '../../../services/occurrence/occurrence.model';
-import { SpeciesContentService } from '../../../services/species-content/species-content.service';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
 import { UserOccurrenceService } from '../../../services/occurrence/user-occurrences/user-occurrence.service';
@@ -29,7 +28,7 @@ import {
 } from '../components/occurrence-validation-indicators/occurrence-validation-indicators.component';
 import { SightingTagComponent } from '../components/sighting-tag/sighting-tag.component';
 import { SpeciesPictureComponent } from '../components/species-picture/species-picture.component';
-import { SpeciesOverviewModalComponent } from '../../modals/species-overview-modal/species-overview-modal.component';
+import { animalLink } from '../../guide/animal-link';
 import {
   formatCoordinates,
   observationFacts,
@@ -49,7 +48,6 @@ import { OccurrenceLocationMapComponent } from './occurrence-location-map/occurr
     OccurrenceLocationMapComponent,
     OccurrenceValidationIndicatorsComponent,
     SightingTagComponent,
-    SpeciesOverviewModalComponent,
     SpeciesPictureComponent,
   ],
   templateUrl: './occurrence-view.component.html',
@@ -61,7 +59,6 @@ export class OccurrenceViewComponent {
   private readonly location = inject(Location);
   private readonly modalService = inject(ModalService);
   private readonly locale = inject(LOCALE_ID);
-  protected readonly speciesContent = inject(SpeciesContentService);
   private readonly userProfileService = inject(UserProfileService);
   private readonly userOccurrenceService = inject(UserOccurrenceService);
   private readonly userOccurrencesService = inject(UserOccurrencesService);
@@ -109,7 +106,6 @@ export class OccurrenceViewComponent {
   protected readonly editModalId = 'edit-occurrence';
   protected readonly publishModalId = 'publish-occurrence';
   protected readonly verifyModalId = 'verify-occurrence';
-  protected readonly speciesModalId = 'sighting-species';
 
   protected readonly state = computed(() => {
     const occurrence = this.occurrence();
@@ -257,9 +253,9 @@ export class OccurrenceViewComponent {
 
   protected openSpecies(): void {
     const species = this.species();
-    if (!species) return;
-    this.speciesContent.loadProfile(species);
-    this.modalService.open(this.speciesModalId);
+    if (species) {
+      void this.router.navigateByUrl(animalLink(species.binomial_name));
+    }
   }
 
   protected closeDialog(modalId: string): void {

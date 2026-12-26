@@ -1,0 +1,60 @@
+<page-bar
+  class="on-paper"
+  title="Field guide"
+  i18n-title="@@fieldGuide"
+  parent="/discover"
+/>
+<div class="paper">
+  <label class="field">
+    <app-icon name="search" size="size-regular" aria-hidden="true" />
+    <input
+      #field
+      type="search"
+      autocomplete="off"
+      placeholder="Look up an animal"
+      i18n-placeholder="@@lookUpAnimal"
+      aria-label="Look up an animal"
+      i18n-aria-label="@@lookUpAnimal"
+      [value]="query()"
+      (input)="lookUp(field.value)"
+    />
+  </label>
+
+  @if (hasFailed()) {
+    <div class="message" role="alert">
+      <p i18n="@@lookUpFailed">The field guide can't be reached right now.</p>
+      <button type="button" (click)="retry()" i18n="@@occurrencesRetry">
+        Try again
+      </button>
+    </div>
+  } @else if (needsMore()) {
+    <p class="message" i18n="@@lookUpHint">
+      The birds and mammals of Europe. Type at least three letters of a name,
+      common or scientific.
+    </p>
+  } @else if (animals(); as animals) {
+    @if (animals.length) {
+      <h2 i18n="@@lookUpEntries">Entries</h2>
+      <ul>
+        @for (animal of animals; track animal.id) {
+          <li>
+            <a [routerLink]="animalLink(animal.binomial_name)">
+              <species-picture [url]="animal.thumbnail" />
+              <span>
+                <b>{{ animal.name }}</b>
+                <i lang="la">{{ animal.binomial_name }}</i>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="message" role="status" i18n="@@lookUpNothing">
+        No entry for “{{ query() }}”. Try part of the name, or the scientific
+        name.
+      </p>
+    }
+  } @else if (isLoading()) {
+    <p class="message" role="status" i18n="@@lookUpLoading">Looking it up…</p>
+  }
+</div>

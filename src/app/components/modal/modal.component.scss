@@ -2,8 +2,6 @@
 @use "../../style/shadow";
 @use "../../style/breakpoint";
 
-$hero-image-height: 250px;
-
 .modal {
   --modal-inset: 1.5rem;
   display: flex;
@@ -42,32 +40,6 @@ $hero-image-height: 250px;
 
     @media (min-width: breakpoint.$sm) {
       transform: translate(-50%, 170%);
-    }
-  }
-
-  .hero-image {
-    width: 100%;
-
-    &-source {
-      padding: 0.5rem var(--modal-inset) 0;
-      color: var(--color-text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: end;
-      gap: 0.25rem;
-      overflow-wrap: anywhere;
-
-      span,
-      a {
-        font-size: 0.75rem;
-      }
-    }
-
-    img {
-      display: block;
-      width: 100%;
-      height: $hero-image-height;
-      object-fit: cover;
     }
   }
 

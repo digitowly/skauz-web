@@ -15,6 +15,7 @@ import { IconComponent } from '../../../components/icon/icon.component';
 import { FieldContainerComponent } from '../../../components/forms/field-container/field-container.component';
 import { AutosuggestComponent } from '../../../components/autosuggest/autosuggest.component';
 import { AutoSuggestEntry } from '../../../components/autosuggest/autosuggest.model';
+import { AnimalSearchResult } from '../../../services/animal-search/animal-search.model';
 import { LoginButtonComponent } from '../../../components/login-button/login-button.component';
 import { SpeciesAutosuggestService } from '../../../services/forms/species-autosuggest/species-autosuggest.service';
 import { UserLocationService } from '../../../services/user/user-location/user-location.service';
@@ -51,6 +52,9 @@ export class LogOccurrenceModalComponent {
   readonly evidenceTypeOptions = EVIDENCE_TYPE_OPTIONS;
 
   readonly modalId = input.required<string>();
+
+  /** Filled in when the form opens from this animal's page. */
+  readonly animal = input<AnimalSearchResult>();
 
   readonly handleClose = output();
 
@@ -132,6 +136,14 @@ export class LogOccurrenceModalComponent {
     effect(() => {
       if (this.isOpen() && this.isLoggedIn())
         untracked(() => this.userLocation.getLocation());
+    });
+    effect(() => {
+      const animal = this.animal();
+      if (!this.isOpen() || !animal) return;
+      untracked(() => {
+        this.occurrenceForm.name().value.set(animal.name);
+        this.taxonKey.set(animal.taxonKey);
+      });
     });
   }
 

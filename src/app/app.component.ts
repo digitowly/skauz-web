@@ -1,7 +1,13 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NavigationComponent } from './features/navigation/navigation.component';
-import { RouterOutlet } from '@angular/router';
+import {
+  NavigationEnd,
+  NavigationStart,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
 import { IconRegistryService } from './services/icon-registry/icon-registry.service';
 import { registerIcons } from './icons';
 import { BannerComponent } from './components/banner/banner.component';
@@ -16,12 +22,36 @@ import { GlobalBannerService } from './services/banner/global-banner.service';
 })
 export class AppComponent {
   protected readonly modalService = inject(ModalService);
+  private readonly page = viewChild<ElementRef<HTMLElement>>('page');
 
   constructor(
     iconRegistry: IconRegistryService,
     private readonly globalBannerService: GlobalBannerService,
   ) {
     registerIcons(iconRegistry);
+    this.keepScrollPositions();
+  }
+
+  /** The page scrolls inside the layout, which the router doesn't know about. */
+  private keepScrollPositions() {
+    const router = inject(Router);
+    const positions = new Map<string, number>();
+    let goesBack = false;
+    let leftPath = '';
+    router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      const page = this.page()?.nativeElement;
+      if (!page) return;
+      if (event instanceof NavigationStart) {
+        positions.set(router.url, page.scrollTop);
+        leftPath = router.url.split('?')[0];
+        goesBack = event.navigationTrigger === 'popstate';
+      } else if (event instanceof NavigationEnd) {
+        if (event.urlAfterRedirects.split('?')[0] !== leftPath) {
+          const top = goesBack ? positions.get(event.urlAfterRedirects) : 0;
+          requestAnimationFrame(() => (page.scrollTop = top ?? 0));
+        }
+      }
+    });
   }
 
   get globalBannerMessage() {

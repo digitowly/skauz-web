@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { AnimalSearchResult } from '../../../../services/animal-search/animal-search.model';
 import {
   ClientStorageService,
@@ -9,52 +9,66 @@ export type SearchResultSelection = AnimalSearchResult;
 
 @Injectable({ providedIn: 'root' })
 export class SearchResultSelectionService {
-  selections = signal<SearchResultSelection[]>([]);
+  readonly followed = signal<SearchResultSelection[]>([]);
+
+  /** Shown on the map alone until someone asks for all again. Isn't kept. */
+  readonly only = signal<SearchResultSelection | null>(null);
+
+  /** What the map shows. */
+  readonly selections = computed(() => {
+    const only = this.only();
+    return only ? [only] : this.followed();
+  });
 
   constructor(private clientStorage: ClientStorageService) {
-    this.initSelections();
+    this.followed.set(this.getStored() ?? []);
   }
 
   addSelection(selection: SearchResultSelection) {
-    if (this.isSelected(selection)) return;
-
-    const updatedSelections = [...this.selections(), selection];
-
-    this.clientStorage.set(
-      ClientStorageKey.SEARCH_SELECTIONS,
-      updatedSelections,
-    );
-
-    this.selections.set(updatedSelections);
+    this.showAll();
+    if (this.isFollowed(selection)) return;
+    this.save([...this.followed(), selection]);
   }
 
   removeSelection(id: number) {
-    const updatedSelections = this.selections().filter(
-      (selection) => selection.id !== id,
-    );
+    if (this.only()?.id === id) {
+      this.showAll();
+      return;
+    }
+    this.save(this.followed().filter((selection) => selection.id !== id));
+  }
 
-    this.clientStorage.set(
-      ClientStorageKey.SEARCH_SELECTIONS,
-      updatedSelections,
+  unfollow(animal: SearchResultSelection) {
+    this.save(
+      this.followed().filter(({ taxonKey }) => taxonKey !== animal.taxonKey),
     );
+  }
 
-    this.selections.set(updatedSelections);
+  isFollowed(animal: SearchResultSelection): boolean {
+    return this.followed().some(({ taxonKey }) => taxonKey === animal.taxonKey);
+  }
+
+  showOnly(animal: SearchResultSelection) {
+    this.only.set(animal);
+  }
+
+  showAll() {
+    this.only.set(null);
   }
 
   hasIdenticalSelections(selections: SearchResultSelection[]): boolean {
     if (selections.length !== this.selections().length) return false;
-    return selections.every((selection) => this.isSelected(selection));
+    return selections.every((selection) =>
+      this.selections().some(({ id }) => id === selection.id),
+    );
   }
 
-  private initSelections() {
-    const storedSelections = this.getSelections();
-
-    if (storedSelections) {
-      this.selections.set(storedSelections);
-    }
+  private save(followed: SearchResultSelection[]) {
+    this.clientStorage.set(ClientStorageKey.SEARCH_SELECTIONS, followed);
+    this.followed.set(followed);
   }
 
-  private getSelections(): SearchResultSelection[] | null {
+  private getStored(): SearchResultSelection[] | null {
     const selections = this.clientStorage.get<StoredSearchResultSelection[]>(
       ClientStorageKey.SEARCH_SELECTIONS,
     );
@@ -64,10 +78,6 @@ export class SearchResultSelectionService {
       const key = taxonKey ?? gbif_key;
       return key ? [{ ...selection, taxonKey: key }] : [];
     });
-  }
-
-  private isSelected(selection: SearchResultSelection): boolean {
-    return this.selections().some(({ id }) => id === selection.id);
   }
 }
 

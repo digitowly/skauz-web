@@ -1,0 +1,54 @@
+<dialog
+  #dialog
+  aria-label="Photos"
+  i18n-aria-label="@@photos"
+  (close)="isOpen.set(false)"
+>
+  <header>
+    <h2>{{ title() }}</h2>
+    <button
+      type="button"
+      class="close"
+      aria-label="Close photos"
+      i18n-aria-label="@@photosClose"
+      (click)="close()"
+    >
+      <app-icon name="close" size="size-small" />
+    </button>
+  </header>
+  <div #stage class="stage" tabindex="0" (scrollend)="follow()">
+    @if (isOpen()) {
+      @for (photo of photos(); track photo.id) {
+        <img [src]="photo.url" [alt]="photo.description ?? ''" loading="lazy" />
+      }
+    }
+  </div>
+  @if (photo(); as photo) {
+    <p class="caption" aria-live="polite">
+      <b i18n="@@photoCount"
+        >Photo {{ index() + 1 }} of {{ photos().length }}</b
+      >
+      <span>
+        {{ photoCredit(photo) }}
+        @if (photo.source_url; as url) {
+          ·
+          <a [href]="url" target="_blank" rel="noopener">{{ photo.origin }}</a>
+        }
+      </span>
+    </p>
+  }
+  @if (photos().length > 1 && isOpen()) {
+    <div class="film">
+      @for (photo of photos(); track photo.id) {
+        <button
+          type="button"
+          [attr.aria-current]="$index === index()"
+          [attr.aria-label]="photoLabel($index)"
+          (click)="show($index)"
+        >
+          <img [src]="photo.url" alt="" loading="lazy" />
+        </button>
+      }
+    </div>
+  }
+</dialog>

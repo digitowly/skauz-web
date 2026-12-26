@@ -304,14 +304,6 @@
           (deleted)="leaveAfterDelete()"
         />
       }
-
-      <species-overview-modal
-        [modalId]="speciesModalId"
-        [title]="occurrence.submitted_name || ''"
-        [isLoading]="speciesContent.profileResource.isLoading()"
-        [profile]="speciesContent.profileResource.value() || null"
-        (handleClose)="closeDialog(speciesModalId)"
-      />
     </article>
   } @else {
     <div class="page-state page-state-empty">

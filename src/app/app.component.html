@@ -4,7 +4,7 @@
   [attr.aria-hidden]="modalService.blocksPage() || null"
 >
   <navigation />
-  <div class="main-layout">
+  <div #page class="main-layout">
     <app-banner
       [message]="globalBannerMessage"
       [variant]="globalBannerVariant"

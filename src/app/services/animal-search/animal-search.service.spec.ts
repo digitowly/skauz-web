@@ -88,7 +88,7 @@ describe('AnimalSearchService', () => {
 
     expect(service.resource.value()).toEqual(mockResponse);
     expect(fetch).toHaveBeenCalledWith(
-      `${environment.apiUrl}/species/search?q=test&lang=de`,
+      `${environment.apiUrl}/species/search?q=test&lang=en`,
       expect.any(Object),
     );
   });

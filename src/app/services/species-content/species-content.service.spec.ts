@@ -1,25 +1,31 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { SpeciesContentService } from './species-content.service';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LOCALE_ID, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideZonelessChangeDetection } from '@angular/core';
 import { environment } from '../../../environments/environment';
+import { SpeciesContentService } from './species-content.service';
 
 describe('SpeciesContentService', () => {
-  let service: SpeciesContentService;
-
-  const owl = { id: 492, binomial_name: 'Strix aluco' };
-  const profile = {
-    species_id: 492,
+  const owl = {
+    id: 492,
+    name: 'Tawny owl',
     binomial_name: 'Strix aluco',
-    description: null,
-    header_image: null,
+    taxonKey: '2497513',
+    thumbnail: '',
   };
+  const profile = { species_id: 492, binomial_name: 'Strix aluco' };
+  const { taxonKey: gbif_key, ...named } = owl;
+  const found = { ...named, gbif_key };
+  let animals: unknown[];
+  let profileAnswer: { status: number; body: unknown };
 
-  function answer(body: unknown, ok = true) {
-    vi.mocked(fetch).mockResolvedValue({
-      ok,
-      json: async () => body,
-    } as Response);
+  function create(locale = 'en-US') {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        { provide: LOCALE_ID, useValue: locale },
+      ],
+    });
+    return TestBed.inject(SpeciesContentService);
   }
 
   async function settle() {
@@ -28,86 +34,92 @@ describe('SpeciesContentService', () => {
     TestBed.tick();
   }
 
+  const profileRequests = () =>
+    vi
+      .mocked(fetch)
+      .mock.calls.map(([url]) => String(url))
+      .filter((url) => url.includes('/profile'));
+
   beforeEach(() => {
-    vi.stubGlobal('fetch', vi.fn());
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection()],
-    });
-    service = TestBed.inject(SpeciesContentService);
+    animals = [found];
+    profileAnswer = { status: 200, body: profile };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        const { status, body } = String(url).includes('/profile')
+          ? profileAnswer
+          : { status: 200, body: { data: animals } };
+        return { ok: status < 400, status, json: async () => body };
+      }),
+    );
   });
 
-  it('requests nothing before a species is chosen', async () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('requests nothing before an animal is opened', async () => {
+    const service = create();
     await settle();
 
     expect(fetch).not.toHaveBeenCalled();
-    expect(service.profileResource.isLoading()).toBe(false);
+    expect(service.entryResource.isLoading()).toBe(false);
   });
 
-  it('loads the profile from Scout', async () => {
-    answer(profile);
-
-    service.loadProfile(owl);
-    TestBed.tick();
-    expect(service.profileResource.isLoading()).toBe(true);
+  it.each([
+    ['en-US', 'en'],
+    ['de', 'de'],
+  ])('opens an animal by its scientific name in %s', async (locale, lang) => {
+    const service = create(locale);
+    service.open('strix aluco');
     await settle();
 
-    expect(fetch).toHaveBeenCalledWith(
-      `${environment.apiUrl}/species/492/profile?lang=de`,
-      expect.any(Object),
-    );
-    expect(service.profileResource.value()).toEqual(profile);
-    expect(service.profileResource.isLoading()).toBe(false);
+    expect(profileRequests()).toEqual([
+      `${environment.apiUrl}/species/492/profile?lang=${lang}`,
+    ]);
+    expect(service.entryResource.value()).toEqual({ animal: owl, profile });
   });
 
-  it('has no profile when Scout answers with an error', async () => {
-    answer({ error: 'service unavailable' }, false);
-
-    service.loadProfile(owl);
+  it('has no entry when only other animals are found', async () => {
+    animals = [{ ...found, binomial_name: 'Strix uralensis' }];
+    const service = create();
+    service.open('strix aluco');
     await settle();
 
-    expect(service.profileResource.value()).toBeNull();
+    expect(service.entryResource.value()).toBeNull();
+    expect(profileRequests()).toEqual([]);
   });
 
-  it('has no profile when the network fails', async () => {
-    vi.mocked(fetch).mockRejectedValue(new Error('Network error'));
-
-    service.loadProfile(owl);
+  it('has no entry when the guide has no page for the animal', async () => {
+    profileAnswer = { status: 404, body: {} };
+    const service = create();
+    service.open('strix aluco');
     await settle();
 
-    expect(service.profileResource.value()).toBeNull();
-    expect(service.profileResource.error()).toBeUndefined();
+    expect(service.entryResource.value()).toBeNull();
   });
 
-  it('ignores the profile of another species', async () => {
-    answer({ ...profile, binomial_name: 'Vulpes vulpes' });
-
-    service.loadProfile(owl);
+  it('fails when Scout answers with an error, and can try again', async () => {
+    profileAnswer = { status: 503, body: {} };
+    const service = create();
+    service.open('strix aluco');
     await settle();
+    expect(service.entryResource.status()).toBe('error');
 
-    expect(service.profileResource.value()).toBeNull();
+    profileAnswer = { status: 200, body: profile };
+    service.entryResource.reload();
+    await settle();
+    expect(service.entryResource.value()).toEqual({ animal: owl, profile });
   });
 
-  it('tries again when a species without a profile is reopened', async () => {
-    answer({ error: 'service unavailable' }, false);
-    service.loadProfile(owl);
+  it('keeps the animals that were opened before', async () => {
+    const service = create();
+    service.open('strix aluco');
+    await settle();
+    service.open('talpa europaea');
+    await settle();
+    service.open('Strix aluco');
     await settle();
 
-    answer(profile);
-    service.loadProfile(owl);
-    await settle();
-
-    expect(service.profileResource.value()).toEqual(profile);
-  });
-
-  it('keeps a loaded profile when the species is reopened', async () => {
-    answer(profile);
-    service.loadProfile(owl);
-    await settle();
-
-    service.loadProfile({ ...owl });
-    await settle();
-
-    expect(service.profileResource.value()).toEqual(profile);
+    expect(profileRequests()).toHaveLength(1);
+    expect(service.entryResource.value()?.animal).toEqual(owl);
   });
 });

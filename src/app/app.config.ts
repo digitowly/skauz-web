@@ -6,6 +6,7 @@ import {
 import {
   provideRouter,
   RouteReuseStrategy,
+  withComponentInputBinding,
   withViewTransitions,
 } from '@angular/router';
 
@@ -19,7 +20,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     provideHttpClient(withInterceptors([authInterceptor])),
-    provideRouter(routes, withViewTransitions()),
+    provideRouter(routes, withViewTransitions(), withComponentInputBinding()),
     { provide: RouteReuseStrategy, useClass: CustomRouteReuseStrategy },
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),

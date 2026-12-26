@@ -1,48 +1,56 @@
-import { Injectable, signal, resource } from '@angular/core';
+import { inject, Injectable, resource, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
+import { AnimalSearchService } from '../animal-search/animal-search.service';
 import { AnimalSearchResult } from '../animal-search/animal-search.model';
+import { injectContentLanguage } from '../content-language';
 import { SpeciesProfile } from './species-content.model';
 
-type Species = Pick<AnimalSearchResult, 'id' | 'binomial_name'>;
+export interface GuideEntry {
+  animal: AnimalSearchResult;
+  profile: SpeciesProfile;
+}
 
 @Injectable({ providedIn: 'root' })
 export class SpeciesContentService {
-  private readonly species = signal<Species | undefined>(undefined);
-  private readonly language = signal('de');
+  private readonly search = inject(AnimalSearchService);
+  private readonly language = injectContentLanguage();
+  private readonly entries = new Map<string, GuideEntry>();
+  private readonly scientificName = signal<string | undefined>(undefined);
 
-  readonly profileResource = resource({
-    params: () => {
-      const species = this.species();
-      return species && { species, language: this.language() };
-    },
-    loader: ({ params, abortSignal }) =>
-      this.fetchProfile(params.species, params.language, abortSignal),
+  /** Null when the guide has no such animal. */
+  readonly entryResource = resource({
+    params: () => this.scientificName(),
+    loader: ({ params, abortSignal }) => this.load(params, abortSignal),
   });
 
-  loadProfile(species: Species) {
-    if (this.species()?.id === species.id && !this.profileResource.value()) {
-      this.profileResource.reload();
-    }
-    this.species.set(species);
+  /** Animals are opened by their scientific name, because their ids change when the species are imported again. */
+  open(scientificName: string) {
+    this.scientificName.set(scientificName.toLowerCase());
   }
 
-  private async fetchProfile(
-    species: Species,
-    language: string,
+  private async load(
+    name: string,
     signal: AbortSignal,
-  ): Promise<SpeciesProfile | null> {
-    try {
-      const response = await fetch(
-        `${environment.apiUrl}/species/${species.id}/profile?lang=${language}`,
-        { signal },
-      );
-      if (!response.ok) throw new Error('Species profile failed');
-      const profile = (await response.json()) as SpeciesProfile;
-      // Saved species can hold an id that has since been given to another species.
-      return profile.binomial_name === species.binomial_name ? profile : null;
-    } catch (error) {
-      if (!signal.aborted) console.error(error);
-      return null;
-    }
+  ): Promise<GuideEntry | null> {
+    const known = this.entries.get(name);
+    if (known) return known;
+
+    const animal = (await this.search.find(name, signal)).find(
+      ({ binomial_name }) => binomial_name.toLowerCase() === name,
+    );
+    if (!animal) return null;
+
+    const response = await fetch(
+      `${environment.apiUrl}/species/${animal.id}/profile?lang=${this.language}`,
+      { signal },
+    );
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error('Species profile failed');
+    const entry = {
+      animal,
+      profile: (await response.json()) as SpeciesProfile,
+    };
+    this.entries.set(name, entry);
+    return entry;
   }
 }

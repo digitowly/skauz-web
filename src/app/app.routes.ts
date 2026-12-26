@@ -1,81 +1,99 @@
-import { Routes } from "@angular/router";
-import { authSpeciesResourceGuard } from "./guards/auth-species-resource-guard/auth-species-resource.guard";
+import { Routes } from '@angular/router';
+import { authSpeciesResourceGuard } from './guards/auth-species-resource-guard/auth-species-resource.guard';
 
 export const routes: Routes = [
-  { path: "", redirectTo: "map", pathMatch: "full" },
+  { path: '', redirectTo: 'map', pathMatch: 'full' },
   // Addresses used before the tabs were renamed.
-  { path: "home", redirectTo: "discover", pathMatch: "full" },
-  { path: "user/occurrences", redirectTo: "sightings", pathMatch: "full" },
-  { path: "user/occurrence/:id", redirectTo: "sightings/:id", pathMatch: "full" },
+  { path: 'home', redirectTo: 'discover', pathMatch: 'full' },
+  { path: 'user/occurrences', redirectTo: 'sightings', pathMatch: 'full' },
   {
-    path: "discover",
+    path: 'user/occurrence/:id',
+    redirectTo: 'sightings/:id',
+    pathMatch: 'full',
+  },
+  {
+    path: 'discover',
     loadComponent: () =>
-      import("../app/features/home/home.component").then(
+      import('../app/features/home/home.component').then(
         ({ HomeComponent }) => HomeComponent,
       ),
     data: { reuse: true },
   },
   {
-    path: "map",
+    path: 'discover/look-up',
     loadComponent: () =>
-      import("../app/features/map-view/map-view.component").then(
+      import('./features/guide/look-up/look-up.component').then(
+        ({ LookUpComponent }) => LookUpComponent,
+      ),
+  },
+  {
+    path: 'discover/animal/:animal',
+    loadComponent: () =>
+      import('./features/guide/animal-page/animal-page.component').then(
+        ({ AnimalPageComponent }) => AnimalPageComponent,
+      ),
+  },
+  {
+    path: 'map',
+    loadComponent: () =>
+      import('../app/features/map-view/map-view.component').then(
         ({ MapViewComponent }) => MapViewComponent,
       ),
     data: { reuse: true },
   },
   {
-    path: "user",
+    path: 'user',
     loadComponent: () =>
-      import("./features/profile/profile.component").then(
+      import('./features/profile/profile.component').then(
         ({ ProfileComponent }) => ProfileComponent,
       ),
   },
   {
-    path: "user/settings",
+    path: 'user/settings',
     loadComponent: () =>
-      import("./features/settings/settings.component").then(
+      import('./features/settings/settings.component').then(
         ({ SettingsComponent }) => SettingsComponent,
       ),
   },
   {
-    path: "sightings/:id",
+    path: 'sightings/:id',
     loadComponent: () =>
-      import("../app/features/occurrence/occurrence-view/occurrence-view.component").then(
+      import('../app/features/occurrence/occurrence-view/occurrence-view.component').then(
         ({ OccurrenceViewComponent }) => OccurrenceViewComponent,
       ),
   },
   {
-    path: "sightings",
+    path: 'sightings',
     loadComponent: () =>
-      import("../app/features/occurrence/occurrences-view/occurrences-view.component").then(
+      import('../app/features/occurrence/occurrences-view/occurrences-view.component').then(
         ({ OccurrencesViewComponent }) => OccurrencesViewComponent,
       ),
   },
   {
-    path: "signup",
+    path: 'signup',
     loadComponent: () =>
-      import("./features/signup/signup.component").then(
+      import('./features/signup/signup.component').then(
         ({ SignupComponent }) => SignupComponent,
       ),
   },
   {
-    path: "signup/check-inbox",
+    path: 'signup/check-inbox',
     loadComponent: () =>
-      import("./features/signup/check-inbox/check-inbox.component").then(
+      import('./features/signup/check-inbox/check-inbox.component').then(
         ({ CheckInboxComponent }) => CheckInboxComponent,
       ),
   },
   {
-    path: "privacy",
+    path: 'privacy',
     loadComponent: () =>
-      import("./features/privacy/privacy.component").then(
+      import('./features/privacy/privacy.component').then(
         ({ PrivacyComponent }) => PrivacyComponent,
       ),
   },
   {
-    path: "species-resources",
+    path: 'species-resources',
     loadComponent: () =>
-      import("./features/species-resource/species-resource.component").then(
+      import('./features/species-resource/species-resource.component').then(
         ({ SpeciesResourceComponent }) => SpeciesResourceComponent,
       ),
     canActivate: [authSpeciesResourceGuard],

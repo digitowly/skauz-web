@@ -132,14 +132,6 @@
         <source>Explore the map</source>
         <target>Karte entdecken</target>
       </trans-unit>
-      <trans-unit id="homeLoginTitle" datatype="html">
-        <source> Ready to get spotting? </source>
-        <target> Bereit für Entdeckungen? </target>
-      </trans-unit>
-      <trans-unit id="homeLoginDescription" datatype="html">
-        <source> Sign in and keep your wildlife discoveries in one place. </source>
-        <target> Melde dich an und sammle deine Tierbeobachtungen an einem Ort. </target>
-      </trans-unit>
       <trans-unit id="4915431133669985304" datatype="html">
         <source>Profile</source>
         <target>Profil</target>
@@ -792,14 +784,6 @@
         <source>Increase lens size</source>
         <target>Suchkreis vergrößern</target>
       </trans-unit>
-      <trans-unit id="3724591343089785757" datatype="html">
-        <source>Hello, <x id="INTERPOLATION" equiv-text="{{ profile()?.user?.nickname }}"/></source>
-        <target>Hallo, <x id="INTERPOLATION" equiv-text="{{ profile()?.user?.nickname }}"/></target>
-      </trans-unit>
-      <trans-unit id="6348109071651975687" datatype="html">
-        <source> This app is in early development. Some features may be missing or incomplete. </source>
-        <target> Diese App befindet sich in einer frühen Entwicklungsphase. Einige Funktionen können fehlen oder unvollständig sein. </target>
-      </trans-unit>
       <trans-unit id="sightingsLog" datatype="html">
         <source>Log</source>
         <target>Erfassen</target>
@@ -975,10 +959,6 @@
       <trans-unit id="sightingOptionFemale" datatype="html">
         <source>Female</source>
         <target>Weiblich</target>
-      </trans-unit>
-      <trans-unit id="speciesDescriptionUnavailable" datatype="html">
-        <source> There is no description available right now. </source>
-        <target> Zurzeit ist keine Beschreibung verfügbar. </target>
       </trans-unit>
       <trans-unit id="navigationExplore" datatype="html">
         <source>Explore</source>
@@ -1387,6 +1367,346 @@
       <trans-unit id="compassWest" datatype="html">
         <source>W</source>
         <target>W</target>
+      </trans-unit>
+      <trans-unit id="animalBird" datatype="html">
+        <source>Bird</source>
+        <target>Vogel</target>
+      </trans-unit>
+      <trans-unit id="animalMammal" datatype="html">
+        <source>Mammal</source>
+        <target>Säugetier</target>
+      </trans-unit>
+      <trans-unit id="statusLeastConcern" datatype="html">
+        <source>Least concern</source>
+        <target>Nicht gefährdet</target>
+      </trans-unit>
+      <trans-unit id="statusNearThreatened" datatype="html">
+        <source>Near threatened</source>
+        <target>Potenziell gefährdet</target>
+      </trans-unit>
+      <trans-unit id="statusVulnerable" datatype="html">
+        <source>Vulnerable</source>
+        <target>Gefährdet</target>
+      </trans-unit>
+      <trans-unit id="statusEndangered" datatype="html">
+        <source>Endangered</source>
+        <target>Stark gefährdet</target>
+      </trans-unit>
+      <trans-unit id="statusCriticallyEndangered" datatype="html">
+        <source>Critically endangered</source>
+        <target>Vom Aussterben bedroht</target>
+      </trans-unit>
+      <trans-unit id="statusExtinctInTheWild" datatype="html">
+        <source>Extinct in the wild</source>
+        <target>In freier Wildbahn ausgestorben</target>
+      </trans-unit>
+      <trans-unit id="statusExtinct" datatype="html">
+        <source>Extinct</source>
+        <target>Ausgestorben</target>
+      </trans-unit>
+      <trans-unit id="habitatForest" datatype="html">
+        <source>forests</source>
+        <target>Wälder</target>
+      </trans-unit>
+      <trans-unit id="habitatWoodland" datatype="html">
+        <source>open woodland</source>
+        <target>lichte Wälder</target>
+      </trans-unit>
+      <trans-unit id="habitatShrubland" datatype="html">
+        <source>shrubland</source>
+        <target>Buschland</target>
+      </trans-unit>
+      <trans-unit id="habitatGrassland" datatype="html">
+        <source>grassland</source>
+        <target>Wiesen und Weiden</target>
+      </trans-unit>
+      <trans-unit id="habitatMountainMeadow" datatype="html">
+        <source>mountain meadows</source>
+        <target>Bergwiesen</target>
+      </trans-unit>
+      <trans-unit id="habitatSavanna" datatype="html">
+        <source>savanna</source>
+        <target>Savannen</target>
+      </trans-unit>
+      <trans-unit id="habitatTundra" datatype="html">
+        <source>tundra</source>
+        <target>Tundra</target>
+      </trans-unit>
+      <trans-unit id="habitatDesert" datatype="html">
+        <source>deserts</source>
+        <target>Wüsten</target>
+      </trans-unit>
+      <trans-unit id="habitatRocky" datatype="html">
+        <source>rocky places</source>
+        <target>felsiges Gelände</target>
+      </trans-unit>
+      <trans-unit id="habitatWetland" datatype="html">
+        <source>wetlands</source>
+        <target>Feuchtgebiete</target>
+      </trans-unit>
+      <trans-unit id="habitatFreshwater" datatype="html">
+        <source>lakes and rivers</source>
+        <target>Seen und Flüsse</target>
+      </trans-unit>
+      <trans-unit id="habitatCoastal" datatype="html">
+        <source>coastal areas</source>
+        <target>Küsten</target>
+      </trans-unit>
+      <trans-unit id="habitatMarine" datatype="html">
+        <source>the open sea</source>
+        <target>das offene Meer</target>
+      </trans-unit>
+      <trans-unit id="habitatHumanModified" datatype="html">
+        <source>towns and farmland</source>
+        <target>Städte und Felder</target>
+      </trans-unit>
+      <trans-unit id="activeByDay" datatype="html">
+        <source>by day</source>
+        <target>tagsüber</target>
+      </trans-unit>
+      <trans-unit id="activeAtDusk" datatype="html">
+        <source>at dusk and dawn</source>
+        <target>in der Dämmerung</target>
+      </trans-unit>
+      <trans-unit id="activeAtNight" datatype="html">
+        <source>at night</source>
+        <target>nachts</target>
+      </trans-unit>
+      <trans-unit id="staysAllYear" datatype="html">
+        <source>Stays all year.</source>
+        <target>Bleibt das ganze Jahr.</target>
+      </trans-unit>
+      <trans-unit id="someMigrate" datatype="html">
+        <source>Some migrate, others stay.</source>
+        <target>Manche ziehen, andere bleiben.</target>
+      </trans-unit>
+      <trans-unit id="migrates" datatype="html">
+        <source>Migrates.</source>
+        <target>Zieht im Winter fort.</target>
+      </trans-unit>
+      <trans-unit id="sectionVoice" datatype="html">
+        <source>Voice</source>
+        <target>Stimme</target>
+      </trans-unit>
+      <trans-unit id="sectionHabitat" datatype="html">
+        <source>Habitat</source>
+        <target>Lebensraum</target>
+      </trans-unit>
+      <trans-unit id="livesIn" datatype="html">
+        <source>Lives in <x id="habitats" equiv-text="habitats"/>.</source>
+        <target>Typisch: <x id="habitats" equiv-text="habitats"/>.</target>
+      </trans-unit>
+      <trans-unit id="sectionLife" datatype="html">
+        <source>Day and year</source>
+        <target>Tag und Jahr</target>
+      </trans-unit>
+      <trans-unit id="sectionSize" datatype="html">
+        <source>Size</source>
+        <target>Größe</target>
+      </trans-unit>
+      <trans-unit id="inMonth" datatype="html">
+        <source>in <x id="month" equiv-text="from"/></source>
+        <target>im <x id="month" equiv-text="from"/></target>
+      </trans-unit>
+      <trans-unit id="fromMonthToMonth" datatype="html">
+        <source>from <x id="first" equiv-text="from"/> to <x id="last" equiv-text="to"/></source>
+        <target>von <x id="first" equiv-text="from"/> bis <x id="last" equiv-text="to"/></target>
+      </trans-unit>
+      <trans-unit id="heardMost" datatype="html">
+        <source>Heard most <x id="months" equiv-text="listed(stretches)"/>.</source>
+        <target>Am häufigsten zu hören <x id="months" equiv-text="listed(stretches)"/>.</target>
+      </trans-unit>
+      <trans-unit id="activeDayAndNight" datatype="html">
+        <source>Active by day and night.</source>
+        <target>Tag und Nacht aktiv.</target>
+      </trans-unit>
+      <trans-unit id="activeWhen" datatype="html">
+        <source>Active <x id="times" equiv-text="listed(times)"/>.</source>
+        <target>Aktiv <x id="times" equiv-text="listed(times)"/>.</target>
+      </trans-unit>
+      <trans-unit id="hibernates" datatype="html">
+        <source>Hibernates or rests through the cold.</source>
+        <target>Hält Winterschlaf oder ruht in der Kälte.</target>
+      </trans-unit>
+      <trans-unit id="measureLength" datatype="html">
+        <source>Length</source>
+        <target>Länge</target>
+      </trans-unit>
+      <trans-unit id="measureWingspan" datatype="html">
+        <source>Wingspan</source>
+        <target>Spannweite</target>
+      </trans-unit>
+      <trans-unit id="measureWeight" datatype="html">
+        <source>Weight</source>
+        <target>Gewicht</target>
+      </trans-unit>
+      <trans-unit id="listAnd" datatype="html">
+        <source><x id="items" equiv-text="parts.slice(0, -1).join(&apos;, &apos;)"/> and <x id="last" equiv-text="last"/></source>
+        <target><x id="items" equiv-text="parts.slice(0, -1).join(&apos;, &apos;)"/> und <x id="last" equiv-text="last"/></target>
+      </trans-unit>
+      <trans-unit id="following" datatype="html">
+        <source>Following</source>
+        <target>Gefolgt</target>
+      </trans-unit>
+      <trans-unit id="follow" datatype="html">
+        <source>Follow</source>
+        <target>Folgen</target>
+      </trans-unit>
+      <trans-unit id="photoWho" datatype="html">
+        <source>Who took this photo?</source>
+        <target>Von wem ist dieses Foto?</target>
+      </trans-unit>
+      <trans-unit id="photoCredit" datatype="html">
+        <source>Photo: <x id="INTERPOLATION" equiv-text="{{ photoCredit(hero) }}"/>, cropped</source>
+        <target>Foto: <x id="INTERPOLATION" equiv-text="{{ photoCredit(hero) }}"/>, zugeschnitten</target>
+      </trans-unit>
+      <trans-unit id="scoutForItHere" datatype="html">
+        <source>Scout for it here</source>
+        <target>Hier danach suchen</target>
+      </trans-unit>
+      <trans-unit id="scoutForItHereHint" datatype="html">
+        <source>Records around your lens</source>
+        <target>Nachweise rund um deine Lupe</target>
+      </trans-unit>
+      <trans-unit id="logSighting" datatype="html">
+        <source>Log a sighting</source>
+        <target>Sichtung erfassen</target>
+      </trans-unit>
+      <trans-unit id="morePictures" datatype="html">
+        <source>More pictures, tap to enlarge.</source>
+        <target>Weitere Bilder, zum Vergrößern tippen.</target>
+      </trans-unit>
+      <trans-unit id="onThisPage" datatype="html">
+        <source>On this page</source>
+        <target>Auf dieser Seite</target>
+      </trans-unit>
+      <trans-unit id="loggedIt" datatype="html">
+        <source>You logged it <x id="ICU" equiv-text="{own.length, plural,
+                =1 {once}
+                =2 {twice}
+                other {{{ own.length }} times}
+              }" xid="4589372886583471453"/>.</source>
+        <target>Du hast es <x id="ICU" equiv-text="{own.length, plural,
+                =1 {once}
+                =2 {twice}
+                other {{{ own.length }} times}
+              }" xid="4589372886583471453"/> erfasst.</target>
+      </trans-unit>
+      <trans-unit id="535610572601750829" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {once} =2 {twice} other {<x id="INTERPOLATION"/> times}}</source>
+        <target>{VAR_PLURAL, plural, =1 {einmal} =2 {zweimal} other {<x id="INTERPOLATION"/>-mal}}</target>
+      </trans-unit>
+      <trans-unit id="seeYourSighting" datatype="html">
+        <source>See your sighting</source>
+        <target>Zu deiner Sichtung</target>
+      </trans-unit>
+      <trans-unit id="sources" datatype="html">
+        <source>Sources</source>
+        <target>Quellen</target>
+      </trans-unit>
+      <trans-unit id="sourcePhotos" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {Picture} =1 {Photo} other {Photos}}</source>
+        <target>{VAR_PLURAL, plural, =0 {Bild} =1 {Foto} other {Fotos}}</target>
+      </trans-unit>
+      <trans-unit id="photosCropped" datatype="html">
+        <source>Cropped on this page.</source>
+        <target>Auf dieser Seite zugeschnitten.</target>
+      </trans-unit>
+      <trans-unit id="drawnBySkauz" datatype="html">
+        <source>Illustration by Skauz</source>
+        <target>Illustration von Skauz</target>
+      </trans-unit>
+      <trans-unit id="sourceText" datatype="html">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+      <trans-unit id="sourceFacts" datatype="html">
+        <source>Facts</source>
+        <target>Daten</target>
+      </trans-unit>
+      <trans-unit id="lookUpFailed" datatype="html">
+        <source>The field guide can&apos;t be reached right now.</source>
+        <target>Das Bestimmungsbuch ist gerade nicht erreichbar.</target>
+      </trans-unit>
+      <trans-unit id="animalNotInGuide" datatype="html">
+        <source>The field guide has no entry for this animal.</source>
+        <target>Das Bestimmungsbuch hat keinen Eintrag zu diesem Tier.</target>
+      </trans-unit>
+      <trans-unit id="lookUpAnimal" datatype="html">
+        <source>Look up an animal</source>
+        <target>Tier nachschlagen</target>
+      </trans-unit>
+      <trans-unit id="animalOpening" datatype="html">
+        <source>Opening the page…</source>
+        <target>Seite wird geöffnet…</target>
+      </trans-unit>
+      <trans-unit id="photoOpen" datatype="html">
+        <source>Open photo <x id="number" equiv-text="index + 1"/> of <x id="count" equiv-text="this.photos().length"/></source>
+        <target>Foto <x id="number" equiv-text="index + 1"/> von <x id="count" equiv-text="this.photos().length"/> öffnen</target>
+      </trans-unit>
+      <trans-unit id="fieldGuide" datatype="html">
+        <source>Field guide</source>
+        <target>Bestimmungsbuch</target>
+      </trans-unit>
+      <trans-unit id="lookUpHint" datatype="html">
+        <source>The birds and mammals of Europe. Type at least three letters of a name, common or scientific.</source>
+        <target>Die Vögel und Säugetiere Europas. Gib mindestens drei Buchstaben eines Namens ein, deutsch oder wissenschaftlich.</target>
+      </trans-unit>
+      <trans-unit id="lookUpEntries" datatype="html">
+        <source>Entries</source>
+        <target>Einträge</target>
+      </trans-unit>
+      <trans-unit id="lookUpNothing" datatype="html">
+        <source>No entry for “<x id="INTERPOLATION" equiv-text="{{ query() }}"/>”. Try part of the name, or the scientific name.</source>
+        <target>Kein Eintrag für „<x id="INTERPOLATION" equiv-text="{{ query() }}"/>“. Versuche es mit einem Teil des Namens oder dem wissenschaftlichen Namen.</target>
+      </trans-unit>
+      <trans-unit id="lookUpLoading" datatype="html">
+        <source>Looking it up…</source>
+        <target>Wird nachgeschlagen…</target>
+      </trans-unit>
+      <trans-unit id="photos" datatype="html">
+        <source>Photos</source>
+        <target>Fotos</target>
+      </trans-unit>
+      <trans-unit id="photosClose" datatype="html">
+        <source>Close photos</source>
+        <target>Fotos schließen</target>
+      </trans-unit>
+      <trans-unit id="photoCount" datatype="html">
+        <source>Photo <x id="INTERPOLATION" equiv-text="{{ index() + 1 }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ photos().length }}"/></source>
+        <target>Foto <x id="INTERPOLATION" equiv-text="{{ index() + 1 }}"/> von <x id="INTERPOLATION_1" equiv-text="{{ photos().length }}"/></target>
+      </trans-unit>
+      <trans-unit id="photoNumber" datatype="html">
+        <source>Photo <x id="number" equiv-text="index + 1"/></source>
+        <target>Foto <x id="number" equiv-text="index + 1"/></target>
+      </trans-unit>
+      <trans-unit id="homeHello" datatype="html">
+        <source>Hello, <x id="INTERPOLATION" equiv-text="{{ nickname }}"/></source>
+        <target>Hallo, <x id="INTERPOLATION" equiv-text="{{ nickname }}"/></target>
+      </trans-unit>
+      <trans-unit id="homeIntro" datatype="html">
+        <source>See which birds and mammals were recorded around you, learn to recognise them, and log what you find.</source>
+        <target>Sieh, welche Vögel und Säugetiere um dich herum nachgewiesen wurden, lerne sie zu erkennen und halte fest, was du findest.</target>
+      </trans-unit>
+      <trans-unit id="fieldGuideTitle" datatype="html">
+        <source>The birds and mammals of Europe</source>
+        <target>Die Vögel und Säugetiere Europas</target>
+      </trans-unit>
+      <trans-unit id="lastSightings" datatype="html">
+        <source>Your last sightings</source>
+        <target>Deine letzten Sichtungen</target>
+      </trans-unit>
+      <trans-unit id="seeAll" datatype="html">
+        <source>See all</source>
+        <target>Alle ansehen</target>
+      </trans-unit>
+      <trans-unit id="homeOrigin" datatype="html">
+        <source>Species from Wikipedia, records from GBIF and Skauz scouts</source>
+        <target>Arten aus Wikipedia, Nachweise von GBIF und Skauz-Scouts</target>
+      </trans-unit>
+      <trans-unit id="mapShowAll" datatype="html">
+        <source>Show all</source>
+        <target>Alle zeigen</target>
       </trans-unit>
     </body>
   </file>
