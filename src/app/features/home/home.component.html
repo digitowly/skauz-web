@@ -23,10 +23,10 @@
     <h2 id="guide-title" i18n="@@fieldGuideTitle">
       The birds and mammals of Europe
     </h2>
-    <button type="button" class="look-up" routerLink="/discover/look-up">
+    <a class="look-up" routerLink="/discover/look-up">
       <app-icon name="search" size="size-regular" aria-hidden="true" />
       <span i18n="@@lookUpAnimal">Look up an animal</span>
-    </button>
+    </a>
     <div class="emblems">
       @for (emblem of emblems; track emblem) {
         <app-illustration [name]="emblem" />
@@ -39,9 +39,7 @@
       <header>
         <h2 i18n="@@lastSightings">Your last sightings</h2>
         @if (hasMore()) {
-          <button type="button" routerLink="/sightings" i18n="@@seeAll">
-            See all
-          </button>
+          <a routerLink="/sightings" i18n="@@seeAll">See all</a>
         }
       </header>
       <sighting-list [sightings]="lastSightings()" />

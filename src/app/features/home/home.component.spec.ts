@@ -54,6 +54,13 @@ describe('HomeComponent', () => {
     expect(page.querySelector('.last')).toBeNull();
   });
 
+  it('leads to the search of the field guide', async () => {
+    const page = await render();
+    expect(page.querySelector('.look-up')?.getAttribute('href')).toBe(
+      '/discover/look-up',
+    );
+  });
+
   it('leaves out the last sightings when there are none', async () => {
     profile.set({ user: { nickname: 'Alex' } });
     const page = await render();
@@ -71,9 +78,9 @@ describe('HomeComponent', () => {
       (row) => row.textContent?.match(/Animal \d/)?.[0],
     );
     expect(names).toEqual(['Animal 4', 'Animal 3', 'Animal 2']);
-    expect(page.querySelector('.last button')?.textContent).toContain(
-      'See all',
-    );
+    const all = page.querySelector('.last header a');
+    expect(all?.textContent).toContain('See all');
+    expect(all?.getAttribute('href')).toBe('/sightings');
   });
 
   it('needs no way to all sightings when they are all there', async () => {
@@ -82,6 +89,6 @@ describe('HomeComponent', () => {
     const page = await render();
 
     expect(page.querySelectorAll('sighting-list li')).toHaveLength(1);
-    expect(page.querySelector('.last button')).toBeNull();
+    expect(page.querySelector('.last header a')).toBeNull();
   });
 });
