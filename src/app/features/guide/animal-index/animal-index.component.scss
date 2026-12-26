@@ -5,10 +5,7 @@
   display: block;
 }
 
-// Sections that are out of sight cost nothing but their height.
 section {
-  contain-intrinsic-size: auto calc(var(--rows) * 3.9375rem + 2.5rem);
-  content-visibility: auto;
   scroll-margin-top: var(--guide-head);
 }
 
