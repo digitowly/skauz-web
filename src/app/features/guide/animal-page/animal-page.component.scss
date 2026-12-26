@@ -85,11 +85,6 @@
 
   &.emblem {
     height: 22.5rem;
-    background: #33615c;
-
-    &:has([data-emblem="group_mammals"]) {
-      background: #8a4b2a;
-    }
   }
 }
 
@@ -158,6 +153,15 @@ app-illustration {
   @media (min-width: breakpoint.$xs) {
     padding-bottom: 3rem;
   }
+}
+
+.chapter {
+  @include paper.label;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+  text-underline-offset: 3px;
 }
 
 .state {

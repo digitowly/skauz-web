@@ -54,11 +54,13 @@ describe('HomeComponent', () => {
     expect(page.querySelector('.last')).toBeNull();
   });
 
-  it('leads to the search of the field guide', async () => {
+  it('leads to the field guide', async () => {
     const page = await render();
-    expect(page.querySelector('.look-up')?.getAttribute('href')).toBe(
-      '/discover/look-up',
-    );
+    for (const way of ['.look-up', '.browse']) {
+      expect(page.querySelector(way)?.getAttribute('href')).toBe(
+        '/discover/guide',
+      );
+    }
   });
 
   it('leaves out the last sightings when there are none', async () => {

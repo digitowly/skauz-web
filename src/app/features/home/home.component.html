@@ -23,7 +23,7 @@
     <h2 id="guide-title" i18n="@@fieldGuideTitle">
       The birds and mammals of Europe
     </h2>
-    <a class="look-up" routerLink="/discover/look-up">
+    <a class="look-up" routerLink="/discover/guide" [state]="{ lookUp: true }">
       <app-icon name="search" size="size-regular" aria-hidden="true" />
       <span i18n="@@lookUpAnimal">Look up an animal</span>
     </a>
@@ -32,6 +32,10 @@
         <app-illustration [name]="emblem" />
       }
     </div>
+    <a class="browse" routerLink="/discover/guide">
+      <span i18n="@@browseByGroup">Browse by group</span>
+      <app-icon name="arrow" size="size-regular" aria-hidden="true" />
+    </a>
   </section>
 
   @if (lastSightings().length) {

@@ -4,6 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Occurrence } from '../../../services/occurrence/occurrence.model';
 import { UserOccurrencesService } from '../../../services/occurrence/user-occurrences/user-occurrences.service';
+import { FieldGuideService } from '../../../services/field-guide/field-guide.service';
 import { SpeciesContentService } from '../../../services/species-content/species-content.service';
 import { ModalService } from '../../../services/modal/modal.service';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
@@ -56,6 +57,7 @@ describe('AnimalPageComponent', () => {
 
   const entry = signal<object | null | undefined>(undefined);
   const status = signal('loading');
+  const chapterNumber = vi.fn((): number | null => 1);
   const user = signal<object | null>(null);
   const occurrences = signal<Occurrence[]>([]);
   const open = vi.fn();
@@ -91,6 +93,7 @@ describe('AnimalPageComponent', () => {
     user.set(null);
     occurrences.set([]);
     open.mockReset();
+    chapterNumber.mockReturnValue(1);
     reload.mockReset();
     localStorage.clear();
     TestBed.configureTestingModule({
@@ -108,6 +111,10 @@ describe('AnimalPageComponent', () => {
               hasValue: () => entry() !== undefined,
             },
           },
+        },
+        {
+          provide: FieldGuideService,
+          useValue: { chapterNumber },
         },
         {
           provide: UserProfileService,
@@ -152,6 +159,26 @@ describe('AnimalPageComponent', () => {
     expect(reload).toHaveBeenCalledOnce();
   });
 
+  it('leads to its chapter', async () => {
+    await render({ group: 'owls' });
+    const chapter = page.querySelector('.chapter');
+    expect(chapter?.textContent).toContain('Chapter 1 · Owls & night birds');
+    expect(chapter?.getAttribute('href')).toBe('/discover/guide/owls');
+  });
+
+  it('names its chapter before its number is known', async () => {
+    chapterNumber.mockReturnValue(null);
+    await render({ group: 'owls' });
+    expect(page.querySelector('.chapter')?.textContent?.trim()).toBe(
+      'Owls & night birds',
+    );
+  });
+
+  it('needs no chapter', async () => {
+    await render({ group: null });
+    expect(page.querySelector('.chapter')).toBeNull();
+  });
+
   it('shows everything that is known', async () => {
     await render({});
 
@@ -190,7 +217,7 @@ describe('AnimalPageComponent', () => {
       },
     });
 
-    expect(page.querySelector('[data-emblem="group_birds"]')).not.toBeNull();
+    expect(page.querySelector('.picture app-illustration')).not.toBeNull();
     expect(page.querySelector('.text')).toBeNull();
     expect(page.querySelector('.prints')).toBeNull();
     expect(page.querySelector('.contents')).toBeNull();
@@ -206,7 +233,7 @@ describe('AnimalPageComponent', () => {
     page.querySelector('.photo img')!.dispatchEvent(new Event('error'));
     await fixture.whenStable();
 
-    expect(page.querySelector('[data-emblem]')).not.toBeNull();
+    expect(page.querySelector('.picture app-illustration')).not.toBeNull();
   });
 
   it('tells who took the photo', async () => {

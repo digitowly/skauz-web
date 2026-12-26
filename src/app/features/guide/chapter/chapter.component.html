@@ -1,0 +1,86 @@
+<page-bar
+  class="on-paper"
+  title="Field guide"
+  i18n-title="@@fieldGuide"
+  parent="/discover/guide"
+/>
+<div class="paper">
+  @if (name(); as name) {
+    <header>
+      <p class="way">
+        <a
+          routerLink="/discover/guide"
+          [queryParams]="kind() === 'mammals' ? { kind: 'mammals' } : {}"
+          i18n="@@guideContents"
+          >Contents</a
+        >
+        @if (number(); as number) {
+          · <span i18n="@@guideChapter">Chapter {{ number }}</span>
+        }
+      </p>
+      <h2>{{ name }}</h2>
+      <p class="count">
+        @if (chapter(); as chapter) {
+          <ng-container i18n="@@guideSpeciesInEurope"
+            >{{ chapter.species_count }} species in Europe</ng-container
+          >
+        }
+      </p>
+    </header>
+
+    <ul class="plates">
+      @for (plate of plates(); track plate.animal.id) {
+        <li>
+          <a [routerLink]="plate.link">
+            <span class="picture">
+              <animal-picture [animal]="plate.animal" [kind]="kind()" />
+              <em i18n="@@guidePlate">Pl. {{ plate.number }}</em>
+            </span>
+            <b>{{ plate.animal.name }}</b>
+            <i lang="la">{{ plate.animal.binomial_name }}</i>
+            @if (plate.isFollowed) {
+              <small i18n="@@following">Following</small>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+
+    @if (list().hasFailed()) {
+      <div class="message" role="alert">
+        <p i18n="@@lookUpFailed">The field guide can't be reached right now.</p>
+        <button type="button" (click)="loadMore()" i18n="@@occurrencesRetry">
+          Try again
+        </button>
+      </div>
+    } @else if (list().isComplete()) {
+      <nav
+        class="turn"
+        aria-label="Turn the page"
+        i18n-aria-label="@@guideTurn"
+      >
+        @if (previous(); as previous) {
+          <a [routerLink]="['/discover/guide', previous.id]" replaceUrl>
+            <span i18n="@@guidePrevious">Previous</span>{{ previous.name }}
+          </a>
+        }
+        @if (next(); as next) {
+          <a
+            class="next"
+            [routerLink]="['/discover/guide', next.id]"
+            replaceUrl
+          >
+            <span i18n="@@guideNext">Next</span>{{ next.name }}
+          </a>
+        }
+      </nav>
+    } @else {
+      <div #end></div>
+    }
+  } @else {
+    <div class="message">
+      <p i18n="@@guideNoChapter">The field guide has no such chapter.</p>
+      <a routerLink="/discover/guide" i18n="@@guideContents">Contents</a>
+    </div>
+  }
+</div>

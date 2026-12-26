@@ -1,15 +1,34 @@
 @use "../../../style/paper";
 
 :host {
+  // Bar, search and tabs stay in place while the pages move below them.
+  --guide-head: calc(52px + 6.25rem);
+
   display: block;
   min-height: 100%;
   background: var(--color-page);
   color: var(--color-ink);
 }
 
-.paper {
+.head {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--color-page);
+}
+
+.column {
   @include paper.column;
-  padding: 0 1.25rem 6rem;
+  padding: 0 1.25rem;
+}
+
+.body {
+  position: relative;
+  padding-bottom: 6rem;
+
+  &.with-letters {
+    padding-right: 2.625rem;
+  }
 }
 
 .field {
@@ -49,41 +68,119 @@
   }
 }
 
-h2 {
-  @include paper.label;
-  margin: 1.5rem 0 0.25rem;
-}
-
-a {
+.views {
   display: flex;
-  min-height: 3.5rem;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.625rem 0;
+  margin-top: 0.25rem;
   border-bottom: 1px solid var(--color-rule);
-  text-decoration: none;
+
+  button {
+    @include paper.plain-button;
+    min-height: 2.875rem;
+    flex: 1;
+    margin-bottom: -1px;
+    border-bottom: 3px solid transparent;
+    color: var(--color-ink-muted);
+    font: 600 1.0625rem var(--font-book);
+
+    &:hover:not(:disabled) {
+      border-color: transparent;
+    }
+
+    &[aria-current] {
+      border-color: var(--color-rubric);
+      color: var(--color-rubric);
+    }
+  }
 }
 
-species-picture {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--color-rule);
-  border-radius: 0;
-  background: var(--color-page-raised);
+.kinds {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.125rem;
+  grid-template-columns: 1fr 1fr;
+
+  button {
+    @include paper.plain-button;
+    display: flex;
+    min-width: 0;
+    min-height: 4.25rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-rule);
+    color: var(--color-ink-muted);
+    text-align: left;
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-rubric);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-rubric);
+      background: var(--color-page-raised);
+      box-shadow: inset 0 0 0 1px var(--color-rubric);
+      color: var(--color-ink);
+
+      b {
+        color: var(--color-rubric);
+      }
+    }
+  }
+
+  app-illustration {
+    overflow: hidden;
+    width: 3.125rem;
+    flex: none;
+    border-radius: 24%;
+  }
+
+  b,
+  i {
+    display: block;
+    font-family: var(--font-book);
+  }
+
+  b {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  i {
+    font-size: 0.875rem;
+  }
 }
 
-b,
-i {
-  display: block;
+.title {
+  padding: 1.625rem 0 1.125rem;
+  border-bottom: 3px double var(--color-rule);
+  text-align: center;
+
+  h2 {
+    font: 600 2.25rem/1.05 var(--font-book);
+  }
+
+  p {
+    @include paper.latin;
+    margin-top: 0.25rem;
+    font-size: 1.0625rem;
+  }
 }
 
-b {
-  font: 600 1.0625rem/1.25 var(--font-book);
+.chapters {
+  margin-top: 0.5rem;
 }
 
-i {
+.results {
+  @include paper.label;
+  margin: 1.25rem 0 0.25rem;
+}
+
+.colophon {
   @include paper.latin;
+  margin-top: 1.5rem;
   font-size: 0.875rem;
+  text-align: center;
 }
 
 .message {

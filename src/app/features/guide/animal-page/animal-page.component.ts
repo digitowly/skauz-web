@@ -16,8 +16,9 @@ import { Router, RouterLink } from '@angular/router';
 import { IconComponent } from '../../../components/icon/icon.component';
 import {
   IllustrationComponent,
-  IllustrationName,
+  illustrationColour,
 } from '../../../components/illustration/illustration.component';
+import { FieldGuideService } from '../../../services/field-guide/field-guide.service';
 import { ModalService } from '../../../services/modal/modal.service';
 import { SpeciesContentService } from '../../../services/species-content/species-content.service';
 import { UserOccurrencesService } from '../../../services/occurrence/user-occurrences/user-occurrences.service';
@@ -31,6 +32,7 @@ import {
   factSource,
   photoCredit,
 } from '../animal-facts';
+import { groupEmblem, groupName } from '../animal-groups';
 import { scientificNameFrom } from '../animal-link';
 import { PhotoViewerComponent } from '../photo-viewer/photo-viewer.component';
 import { PrintDotsComponent } from '../print-dots/print-dots.component';
@@ -58,6 +60,7 @@ export class AnimalPageComponent {
   readonly animal = input.required<string>();
 
   private readonly content = inject(SpeciesContentService);
+  private readonly guide = inject(FieldGuideService);
   private readonly selections = inject(SearchResultSelectionService);
   private readonly sightings = inject(UserOccurrencesService);
   private readonly profile = inject(UserProfileService).profileResource;
@@ -99,11 +102,23 @@ export class AnimalPageComponent {
     const image = this.entry()?.profile.header_image;
     return image && image.url !== this.brokenHero() ? image : null;
   });
-  protected readonly emblem = computed<IllustrationName>(() =>
-    this.entry()?.profile.taxonomy.class === 'Mammalia'
-      ? 'group_mammals'
-      : 'group_birds',
+  protected readonly emblem = computed(() => {
+    const profile = this.entry()?.profile;
+    return groupEmblem(
+      profile?.group,
+      profile?.taxonomy.class === 'Mammalia' ? 'mammals' : 'birds',
+    );
+  });
+  protected readonly emblemColour = computed(() =>
+    illustrationColour(this.emblem()),
   );
+  protected readonly chapter = computed(() => {
+    const group = this.entry()?.profile.group;
+    const name = groupName(group);
+    return group && name
+      ? { id: group, name, number: this.guide.chapterNumber(group) }
+      : null;
+  });
   protected readonly photos = computed(() => {
     const hero = this.hero();
     const gallery = this.entry()?.profile.gallery ?? [];

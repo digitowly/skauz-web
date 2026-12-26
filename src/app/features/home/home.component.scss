@@ -90,6 +90,19 @@
   }
 }
 
+.browse {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-rubric);
+  font: 600 1rem var(--font-book);
+  text-decoration: none;
+}
+
 .last {
   margin-top: 1.75rem;
 
