@@ -1073,8 +1073,8 @@
         <target>Diese Sichtung braucht eine Korrektur</target>
       </trans-unit>
       <trans-unit id="sightingFixReason" datatype="html">
-        <source>Skauz doesn&apos;t know this animal from this part of the world. Is it the right animal, and is the place right on the map?</source>
-        <target>Skauz kennt dieses Tier nicht aus diesem Teil der Welt. Ist es das richtige Tier, und stimmt der Ort auf der Karte?</target>
+        <source>Skauz couldn&apos;t confirm this animal at this place. Check the name, and whether the place is right on the map.</source>
+        <target>Skauz konnte dieses Tier an diesem Ort nicht bestätigen. Prüfe den Namen und ob der Ort auf der Karte stimmt.</target>
       </trans-unit>
       <trans-unit id="sightingFix" datatype="html">
         <source>Fix sighting</source>
@@ -1160,17 +1160,13 @@
         <source>Name checked, and the place as far as Skauz knows it.</source>
         <target>Der Name ist geprüft, und der Ort, soweit Skauz ihn kennt.</target>
       </trans-unit>
-      <trans-unit id="checksPlaceRunning" datatype="html">
-        <source>Name checked. Skauz is still checking the place.</source>
-        <target>Der Name ist geprüft. Den Ort prüft Skauz noch.</target>
-      </trans-unit>
       <trans-unit id="checksRunning" datatype="html">
         <source>Skauz is checking the name and the place.</source>
         <target>Skauz prüft den Namen und den Ort.</target>
       </trans-unit>
       <trans-unit id="checksFailed" datatype="html">
-        <source>The name and the place don&apos;t fit together. You can keep the sighting as it is. It then stays private and can&apos;t be shared.</source>
-        <target>Name und Ort passen nicht zusammen. Du kannst die Sichtung so lassen. Sie bleibt dann privat und kann nicht geteilt werden.</target>
+        <source>Skauz couldn&apos;t confirm this animal at this place. You can keep the sighting as it is. It then stays private and can&apos;t be shared.</source>
+        <target>Skauz konnte dieses Tier an diesem Ort nicht bestätigen. Du kannst die Sichtung so behalten. Sie bleibt dann privat und kann nicht geteilt werden.</target>
       </trans-unit>
       <trans-unit id="checksNotStarted" datatype="html">
         <source>Not checked yet. You can share a sighting once it&apos;s checked.</source>
@@ -1482,7 +1478,7 @@
       </trans-unit>
       <trans-unit id="migrates" datatype="html">
         <source>Migrates.</source>
-        <target>Zieht im Winter fort.</target>
+        <target>Wandert je nach Jahreszeit.</target>
       </trans-unit>
       <trans-unit id="sectionVoice" datatype="html">
         <source>Voice</source>
@@ -1707,6 +1703,34 @@
       <trans-unit id="mapShowAll" datatype="html">
         <source>Show all</source>
         <target>Alle zeigen</target>
+      </trans-unit>
+      <trans-unit id="sightingPlaceNotChecked" datatype="html">
+        <source>Place not checked</source>
+        <target>Ort nicht geprüft</target>
+      </trans-unit>
+      <trans-unit id="sightingNameTitle" datatype="html">
+        <source>This sighting needs a name</source>
+        <target>Diese Sichtung braucht einen Namen</target>
+      </trans-unit>
+      <trans-unit id="sightingNameReason" datatype="html">
+        <source>Which animal was it? Skauz can check the sighting once it has a name.</source>
+        <target>Welches Tier war es? Skauz kann die Sichtung prüfen, sobald sie einen Namen hat.</target>
+      </trans-unit>
+      <trans-unit id="sightingName" datatype="html">
+        <source>Name it</source>
+        <target>Benennen</target>
+      </trans-unit>
+      <trans-unit id="sightingCheckAgain" datatype="html">
+        <source>Check again</source>
+        <target>Erneut prüfen</target>
+      </trans-unit>
+      <trans-unit id="checksPlaceNotChecked" datatype="html">
+        <source>Name checked. Skauz couldn&apos;t check the place. You can share the sighting once that worked.</source>
+        <target>Name geprüft. Skauz konnte den Ort nicht prüfen. Sobald das geklappt hat, kannst du die Sichtung teilen.</target>
+      </trans-unit>
+      <trans-unit id="checksNeedName" datatype="html">
+        <source>Skauz can check the sighting once it has a name.</source>
+        <target>Skauz kann die Sichtung prüfen, sobald sie einen Namen hat.</target>
       </trans-unit>
     </body>
   </file>
