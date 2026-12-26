@@ -404,7 +404,8 @@ describe('LogOccurrenceModalComponent', () => {
           taxon_key: '2497513',
           description: 'Saw it at night.',
           detection_method: 'visual',
-          evidence_type: 'track',
+          evidence_type: 'none',
+          life_stage: 'unknown',
           confidence: 0.9,
           coordinates: {
             latitude: MOCK_COORD.latitude,

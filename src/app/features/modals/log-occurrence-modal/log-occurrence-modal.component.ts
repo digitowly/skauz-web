@@ -90,7 +90,7 @@ export class LogOccurrenceModalComponent {
     signal<(typeof this.detectionTypeOptions)[number]['value']>('visual');
 
   readonly evidenceType =
-    signal<(typeof this.evidenceTypeOptions)[number]['value']>('track');
+    signal<(typeof this.evidenceTypeOptions)[number]['value']>('none');
 
   readonly observationDate = signal(this.todayStr());
 
@@ -217,7 +217,7 @@ export class LogOccurrenceModalComponent {
           ? this.evidenceType()
           : LogOccurrenceModalComponent.EVIDENCE_NONE,
       is_captive: false,
-      life_stage: 'adult',
+      life_stage: 'unknown',
       observed_at: observed_at,
       quantity_estimate: 'single',
       sex: 'unknown',
@@ -247,7 +247,7 @@ export class LogOccurrenceModalComponent {
     this.occurrenceForm.description().value.set('');
     this.confidence.set(0.5);
     this.detectionType.set('visual');
-    this.evidenceType.set('track');
+    this.evidenceType.set('none');
     this.observationDate.set(this.todayStr());
     this.timeStart.set(this.nowTimeStr());
     this.timeEnd.set(this.nowPlusStr(15));
@@ -258,7 +258,9 @@ export class LogOccurrenceModalComponent {
   }
 
   private todayStr(): string {
-    return new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const twoDigits = (value: number) => String(value).padStart(2, '0');
+    return `${now.getFullYear()}-${twoDigits(now.getMonth() + 1)}-${twoDigits(now.getDate())}`;
   }
 
   private nowTimeStr(): string {
