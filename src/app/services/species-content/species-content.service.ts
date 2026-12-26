@@ -25,7 +25,14 @@ export class SpeciesContentService {
 
   /** Animals are opened by their scientific name, because their ids change when the species are imported again. */
   open(scientificName: string) {
-    this.scientificName.set(scientificName.toLowerCase());
+    const name = scientificName.toLowerCase();
+    if (name !== this.scientificName()) this.scientificName.set(name);
+    else if (!this.entryResource.isLoading() && !this.hasEntry())
+      this.entryResource.reload();
+  }
+
+  private hasEntry() {
+    return this.entryResource.hasValue() && !!this.entryResource.value();
   }
 
   private async load(

@@ -110,6 +110,22 @@ describe('SpeciesContentService', () => {
     expect(service.entryResource.value()).toEqual({ animal: owl, profile });
   });
 
+  it('asks again when a page without an entry is opened again', async () => {
+    profileAnswer = { status: 503, body: {} };
+    const service = create();
+    service.open('strix aluco');
+    await settle();
+
+    profileAnswer = { status: 200, body: profile };
+    service.open('Strix aluco');
+    await settle();
+    expect(service.entryResource.value()).toEqual({ animal: owl, profile });
+
+    service.open('strix aluco');
+    await settle();
+    expect(profileRequests()).toHaveLength(2);
+  });
+
   it('keeps the animals that were opened before', async () => {
     const service = create();
     service.open('strix aluco');
