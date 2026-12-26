@@ -44,7 +44,7 @@ export interface Occurrence {
   /** Null until verification has, and while it can't be looked up. */
   species?: OccurrenceSpecies | null;
   description: string | null;
-  confidence: number;
+  confidence?: number | null;
   observed_at: string;
   status: SubmissionStatus;
   is_visible: boolean;

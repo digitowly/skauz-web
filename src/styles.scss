@@ -1,4 +1,5 @@
 @use "./app/style/theme";
+@use "./app/style/book";
 @use "./app/style/breakpoint";
 
 @import url("leaflet/dist/leaflet.css");
@@ -24,6 +25,11 @@ app-icon .icon-wrapper > svg {
   width: 100%;
   height: 100%;
   flex: none;
+}
+
+app-illustration svg {
+  display: block;
+  width: 100%;
 }
 
 h1,

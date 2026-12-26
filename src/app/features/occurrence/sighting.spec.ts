@@ -9,30 +9,9 @@ import {
   observationFacts,
   quantityLabel,
   roughTime,
-  sightingState,
 } from './sighting';
 
 describe('sighting', () => {
-  it.each([
-    [SubmissionStatus.DRAFT, 'not-checked'],
-    [SubmissionStatus.IN_REVIEW, 'checking'],
-    [SubmissionStatus.NAME_VERIFIED, 'checking'],
-    [SubmissionStatus.GEO_CONTINENT_VERIFIED, 'verified'],
-    [SubmissionStatus.GEO_COUNTRY_VERIFIED, 'verified'],
-    [SubmissionStatus.GEO_REGION_VERIFIED, 'verified'],
-    [SubmissionStatus.GEO_LOCALITY_VERIFIED, 'verified'],
-    [SubmissionStatus.VERIFIED, 'verified'],
-    [SubmissionStatus.REJECTED, 'needs-fix'],
-    [SubmissionStatus.DELETED, 'unavailable'],
-    [SubmissionStatus.UNKNOWN, 'unavailable'],
-  ])('reads %s as %s', (status, state) => {
-    expect(sightingState(occurrence({ status }))).toBe(state);
-  });
-
-  it('asks for a name when there is none', () => {
-    expect(sightingState(occurrence({ submitted_name: ' ' }))).toBe('to-name');
-  });
-
   it('lists the facts in order and says what is unknown', () => {
     expect(observationFacts(occurrence())).toEqual([
       { label: 'Noticed', value: 'Saw it', icon: 'eye' },
@@ -88,6 +67,14 @@ describe('sighting', () => {
     expect(
       observationFacts(occurrence({ confidence: 0.59 })).at(-1)?.value,
     ).toBe('Not sure');
+  });
+
+  it('leaves out how sure someone was when they never said', () => {
+    expect(
+      observationFacts(occurrence({ confidence: null })).map(
+        ({ label }) => label,
+      ),
+    ).not.toContain('How sure');
   });
 
   it('leaves out a quantity it does not know', () => {

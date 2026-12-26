@@ -1,14 +1,15 @@
 <search-result-selection-dock
   [selections]="selections()"
-  (selectionOpened)="select($event)"
+  (selectionOpened)="open($event)"
   (selectionRemoved)="removeSelection($event)"
 />
-@if (isVisible()) {
-  <species-overview-modal
-    [modalId]="modalId"
-    [isLoading]="isProfileLoading()"
-    [title]="selected()?.name || ''"
-    [profile]="profile()"
-    (handleClose)="closeModal()"
-  />
+@if (hiddenCount()) {
+  <button
+    type="button"
+    class="show-all"
+    (click)="showAll()"
+    i18n="@@mapShowAll"
+  >
+    Show all
+  </button>
 }

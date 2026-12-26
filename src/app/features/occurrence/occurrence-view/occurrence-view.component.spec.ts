@@ -17,7 +17,6 @@ import { OccurrencePublicationService } from '../../../services/occurrence/occur
 import { OccurrenceValidationService } from '../../../services/occurrence/occurrence-validation/occurrence-validation.service';
 import { OccurrenceValidationResponse } from '../../../services/occurrence/occurrence-validation/occurrence-validation.model';
 import { UserProfileService } from '../../../services/user/user-data/user-profile.service';
-import { SpeciesContentService } from '../../../services/species-content/species-content.service';
 import { ModalService } from '../../../services/modal/modal.service';
 import { EditOccurrenceModalComponent } from '../../modals/edit-occurrence-modal/edit-occurrence-modal.component';
 
@@ -41,11 +40,11 @@ describe('OccurrenceViewComponent', () => {
   );
   const clearValidationResult = vi.fn();
   const reloadProfile = vi.fn();
+  const profileStatus = signal('resolved');
   const profile = signal<{ user: { id: string } } | null>(null);
   const validate = vi.fn();
   const publish = vi.fn();
   const unpublish = vi.fn();
-  const loadProfile = vi.fn();
   const text = (id: string): string =>
     fixture.nativeElement.querySelector(`[data-test-id="${id}"]`)
       ?.textContent ?? '';
@@ -58,10 +57,10 @@ describe('OccurrenceViewComponent', () => {
     isLoading.set(false);
     occurrenceId.set('');
     reload.mockReset();
-    loadProfile.mockReset();
     reloadOccurrences.mockReset();
     reloadProfile.mockReset();
     profile.set({ user: { id: 'scout-id' } });
+    profileStatus.set('resolved');
     validate.mockReset();
     publish.mockReset();
     unpublish.mockReset();
@@ -84,20 +83,10 @@ describe('OccurrenceViewComponent', () => {
       imports: [OccurrenceViewComponent],
       providers: [
         {
-          provide: SpeciesContentService,
-          useValue: {
-            loadProfile,
-            profileResource: {
-              value: signal(undefined),
-              isLoading: signal(false),
-            },
-          },
-        },
-        {
           provide: UserProfileService,
           useValue: {
             profileResource: {
-              status: signal('resolved'),
+              status: profileStatus,
               value: profile,
               reload: reloadProfile,
             },
@@ -129,10 +118,6 @@ describe('OccurrenceViewComponent', () => {
             isLoading: signal(false),
             publish,
             unpublish,
-            canPublish: (value: Occurrence) =>
-              !value.is_visible &&
-              (value.status === SubmissionStatus.VERIFIED ||
-                value.status.startsWith('geo_')),
             isPublishing: () => false,
             isUnpublishing: () => false,
             hasPublishError: () => false,
@@ -250,6 +235,9 @@ describe('OccurrenceViewComponent', () => {
   });
 
   it('leads to the animal once Skauz knows it', () => {
+    const navigate = vi
+      .spyOn(TestBed.inject(Router), 'navigateByUrl')
+      .mockResolvedValue(true);
     occurrenceValue.set(occurrence({ scientific_name: 'Vulpes vulpes' }));
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.book-strip')).toBeNull();
@@ -265,12 +253,7 @@ describe('OccurrenceViewComponent', () => {
     expect(strip.textContent).toContain('Vulpes vulpes');
 
     strip.click();
-    expect(loadProfile).toHaveBeenCalledWith({
-      id: 1,
-      binomial_name: 'Vulpes vulpes',
-      thumbnail: null,
-    });
-    expect(TestBed.inject(ModalService).isOpen('sighting-species')).toBe(true);
+    expect(navigate).toHaveBeenCalledWith('/discover/animal/vulpes-vulpes');
   });
 
   it.each([
@@ -293,10 +276,10 @@ describe('OccurrenceViewComponent', () => {
     [
       SubmissionStatus.NAME_VERIFIED,
       false,
-      'Checking',
-      'still checking the place',
+      'Place not checked',
+      "couldn't check the place",
       true,
-      ['occurrence-edit', 'occurrence-publish'],
+      ['occurrence-edit', 'occurrence-verify'],
     ],
     [
       SubmissionStatus.REJECTED,
@@ -336,7 +319,7 @@ describe('OccurrenceViewComponent', () => {
       'Unavailable',
       'available right now',
       false,
-      ['occurrence-edit', 'occurrence-publish'],
+      ['occurrence-edit'],
     ],
   ])(
     'explains %s (public: %s) and offers what fits',
@@ -515,6 +498,35 @@ describe('OccurrenceViewComponent', () => {
     expect(
       fixture.nativeElement.querySelector('[role="status"]').textContent,
     ).toContain('Loading occurrence');
+  });
+
+  it('waits for the profile before it says whose sighting it is', () => {
+    profileStatus.set('loading');
+    occurrenceValue.set(occurrence());
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Loading occurrence');
+    expect(fixture.nativeElement.textContent).not.toContain('Skauz scout');
+
+    profileStatus.set('resolved');
+    fixture.detectChanges();
+    expect(tags()).toContain('Yours');
+  });
+
+  it('asks for a name before anything else', () => {
+    occurrenceValue.set(occurrence({ submitted_name: '' }));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.fix').textContent).toContain(
+      'This sighting needs a name',
+    );
+    expect(text('occurrence-fix')).toContain('Name it');
+    expect(text('occurrence-checks')).toContain('once it has a name');
+  });
+
+  it('can check a place again', () => {
+    occurrenceValue.set(occurrence({ status: SubmissionStatus.NAME_VERIFIED }));
+    fixture.detectChanges();
+    expect(text('occurrence-verify')).toContain('Check again');
   });
 
   it('shows an empty state when the occurrence is unavailable', () => {

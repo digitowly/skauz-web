@@ -2,8 +2,10 @@ import { computed, Injectable, resource, signal } from '@angular/core';
 import {
   AnimalSearchApiResponse,
   AnimalSearchResponse,
+  AnimalSearchResult,
 } from './animal-search.model';
 import { environment } from '../../../environments/environment';
+import { injectContentLanguage } from '../content-language';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 
@@ -12,10 +14,11 @@ import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 })
 export class AnimalSearchService {
   private readonly apiUrl = `${environment.apiUrl}/species/search`;
+  private readonly language = injectContentLanguage();
 
   readonly isNotAvailable = signal(false);
 
-  private readonly query = signal('');
+  readonly query = signal('');
 
   private readonly searchQuery$ = new Subject<string>();
 
@@ -54,29 +57,31 @@ export class AnimalSearchService {
     this.searchQuery$.next(query);
   }
 
+  /** Asks once, without touching the search that is on screen. */
+  async find(name: string, signal: AbortSignal): Promise<AnimalSearchResult[]> {
+    const response = await fetch(
+      `${this.apiUrl}?q=${encodeURIComponent(name)}&lang=${this.language}`,
+      { headers: { 'Content-Type': 'application/json' }, signal },
+    );
+    if (!response.ok) throw new Error('Species search failed');
+    const { data } = (await response.json()) as AnimalSearchApiResponse;
+    return data.map(({ gbif_key, ...animal }) => ({
+      ...animal,
+      taxonKey: gbif_key,
+    }));
+  }
+
   private async fetchAnimals(
     name: string,
     signal: AbortSignal,
   ): Promise<AnimalSearchResponse | null> {
     if (!name) return null;
 
-    const url = `${this.apiUrl}?q=${encodeURIComponent(name)}&lang=de`;
-
     try {
-      const response = await fetch(url, {
-        headers: { 'Content-Type': 'application/json' },
-        signal,
-      });
-      if (!response.ok) throw new Error('Species search failed');
+      const data = await this.find(name, signal);
       if (signal.aborted) return null;
       this.isNotAvailable.set(false);
-      const payload = (await response.json()) as AnimalSearchApiResponse;
-      return {
-        data: payload.data.map(({ gbif_key, ...animal }) => ({
-          ...animal,
-          taxonKey: gbif_key,
-        })),
-      };
+      return { data };
     } catch {
       if (!signal.aborted) this.isNotAvailable.set(true);
       return null;

@@ -1,3 +1,5 @@
+@use "../../style/paper";
+
 :host {
   position: sticky;
   top: 0;
@@ -30,4 +32,18 @@ h1 {
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+// A page of the field guide is paper up to the top.
+:host(.on-paper) {
+  background: var(--color-page);
+  color: var(--color-ink);
+
+  button {
+    color: inherit;
+  }
+
+  h1 {
+    @include paper.label;
+  }
 }

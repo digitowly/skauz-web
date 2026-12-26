@@ -23,7 +23,7 @@ import { SelectionDockAnimation } from './selection-dock-animation';
 export class SearchResultSelectionDockComponent {
   readonly selections = input.required<AnimalSearchResult[]>();
   readonly selectionOpened = output<AnimalSearchResult>();
-  readonly selectionRemoved = output<number>();
+  readonly selectionRemoved = output<AnimalSearchResult>();
 
   private readonly dock = viewChild<ElementRef<HTMLElement>>('dock');
   private readonly animation = new SelectionDockAnimation();

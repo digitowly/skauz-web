@@ -6,6 +6,7 @@ import {
   signal,
   WritableSignal,
 } from '@angular/core';
+import { provideRouter } from '@angular/router';
 import { of, Observable } from 'rxjs';
 
 import { LogOccurrenceModalComponent } from './log-occurrence-modal.component';
@@ -110,6 +111,7 @@ describe('LogOccurrenceModalComponent', () => {
       providers: [
         provideZonelessChangeDetection(),
         provideHttpClientTesting(),
+        provideRouter([]),
         { provide: OccurrenceService, useValue: mockOccurrenceService },
         {
           provide: UserLocationService,
@@ -144,6 +146,24 @@ describe('LogOccurrenceModalComponent', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it("starts with the animal of the page it's opened from", async () => {
+    mockModalService.isOpen.mockReturnValue(true);
+    const opened = TestBed.createComponent(LogOccurrenceModalComponent);
+    opened.componentRef.setInput('modalId', MODAL_ID);
+    opened.componentRef.setInput('animal', {
+      id: 492,
+      name: 'Tawny owl',
+      binomial_name: 'Strix aluco',
+      taxonKey: '2497513',
+      thumbnail: '',
+    });
+    await opened.whenStable();
+
+    const form = opened.componentInstance as any;
+    expect(form.occurrenceForm.name().value()).toBe('Tawny owl');
+    expect(form.taxonKey()).toBe('2497513');
   });
 
   it('should create', () => {
@@ -384,7 +404,8 @@ describe('LogOccurrenceModalComponent', () => {
           taxon_key: '2497513',
           description: 'Saw it at night.',
           detection_method: 'visual',
-          evidence_type: 'track',
+          evidence_type: 'none',
+          life_stage: 'unknown',
           confidence: 0.9,
           coordinates: {
             latitude: MOCK_COORD.latitude,

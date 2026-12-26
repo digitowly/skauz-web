@@ -1,44 +1,12 @@
 import { formatNumber } from '@angular/common';
 import { Coordinate } from '../../model/coordinate';
 import { IconName } from '../../services/icon-registry/icon-registry.model';
-import {
-  Occurrence,
-  SubmissionStatus,
-} from '../../services/occurrence/occurrence.model';
-
-export type SightingState =
-  | 'verified'
-  | 'checking'
-  | 'needs-fix'
-  | 'not-checked'
-  | 'to-name'
-  | 'unavailable';
+import { Occurrence } from '../../services/occurrence/occurrence.model';
 
 export interface SightingFact {
   label: string;
   value: string;
   icon?: IconName;
-}
-
-/** A sighting counts as verified as soon as it can be shared, even when the check couldn't confirm every step of the place. */
-export function sightingState(
-  occurrence: Pick<Occurrence, 'status' | 'submitted_name'>,
-): SightingState {
-  if (!occurrence.submitted_name?.trim()) return 'to-name';
-  switch (occurrence.status) {
-    case SubmissionStatus.DRAFT:
-      return 'not-checked';
-    case SubmissionStatus.IN_REVIEW:
-    case SubmissionStatus.NAME_VERIFIED:
-      return 'checking';
-    case SubmissionStatus.REJECTED:
-      return 'needs-fix';
-    case SubmissionStatus.DELETED:
-    case SubmissionStatus.UNKNOWN:
-      return 'unavailable';
-    default:
-      return 'verified';
-  }
 }
 
 const QUANTITIES: Record<string, string> = {
@@ -127,7 +95,8 @@ function noticed(occurrence: Occurrence): Omit<SightingFact, 'label'> {
   return DETECTIONS[occurrence.detection_method] ?? { value: UNKNOWN };
 }
 
-function certainty(confidence: number): string {
+function certainty(confidence?: number | null): string | null {
+  if (confidence == null) return null;
   if (confidence >= 0.9) return $localize`:@@factCertain:Certain`;
   if (confidence >= 0.6) return $localize`:@@factLikely:Likely`;
   return $localize`:@@factNotSure:Not sure`;

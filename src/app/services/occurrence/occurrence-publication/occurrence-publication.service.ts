@@ -2,7 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { Occurrence, SubmissionStatus } from '../occurrence.model';
+import { Occurrence } from '../occurrence.model';
+import { canShare } from '../sighting-state';
 
 type PublicationAction = 'publish' | 'unpublish';
 
@@ -10,14 +11,6 @@ interface PublicationRequest {
   occurrenceId: string;
   action: PublicationAction;
 }
-
-const publishableStatuses = new Set<SubmissionStatus>([
-  SubmissionStatus.GEO_CONTINENT_VERIFIED,
-  SubmissionStatus.GEO_COUNTRY_VERIFIED,
-  SubmissionStatus.GEO_REGION_VERIFIED,
-  SubmissionStatus.GEO_LOCALITY_VERIFIED,
-  SubmissionStatus.VERIFIED,
-]);
 
 @Injectable({ providedIn: 'root' })
 export class OccurrencePublicationService {
@@ -32,15 +25,14 @@ export class OccurrencePublicationService {
   readonly isLoading = computed(() => this.activeRequest() !== undefined);
 
   async publish(
-    occurrence: Pick<Occurrence, 'id' | 'status' | 'is_visible'>,
+    occurrence: Pick<
+      Occurrence,
+      'id' | 'status' | 'submitted_name' | 'is_visible'
+    >,
   ): Promise<boolean> {
-    if (!this.canPublish(occurrence)) return false;
+    if (!canShare(occurrence)) return false;
 
     return this.updateVisibility(occurrence.id, 'publish');
-  }
-
-  canPublish(occurrence: Pick<Occurrence, 'status' | 'is_visible'>): boolean {
-    return !occurrence.is_visible && publishableStatuses.has(occurrence.status);
   }
 
   async unpublish(

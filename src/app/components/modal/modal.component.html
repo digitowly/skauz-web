@@ -33,38 +33,6 @@
       #scrollContent
       (scroll)="hasScrolled.set(scrollContent.scrollTop > 0)"
     >
-      @if (heroImage()?.url && !isLoading()) {
-        <div class="hero-image">
-          <img [src]="heroImage()?.url" alt="{{ heroImage()?.alt }}" />
-          <div class="hero-image-source">
-            @if (heroImage()?.creditLine && heroImage()?.sourceUrl) {
-              <a
-                [href]="heroImage()?.sourceUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {{ heroImage()?.creditLine }}
-              </a>
-            } @else if (heroImage()?.creditLine) {
-              <span>{{ heroImage()?.creditLine }}</span>
-            } @else {
-              <span>{{ heroImage()?.origin }}</span>
-              <span>{{ " | " }}</span>
-              @if (heroImage()?.photographer && heroImage()?.photographer_url) {
-                <a
-                  [href]="heroImage()?.photographer_url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {{ heroImage()?.photographer }}
-                </a>
-              } @else if (heroImage()?.photographer) {
-                <span>{{ heroImage()?.photographer }}</span>
-              }
-            }
-          </div>
-        </div>
-      }
       <div class="content-body">
         @if (isLoading()) {
           <p>Loading...</p>

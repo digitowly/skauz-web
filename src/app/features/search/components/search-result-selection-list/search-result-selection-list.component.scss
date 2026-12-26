@@ -5,7 +5,11 @@
   pointer-events: none;
 }
 
-species-overview-modal {
-  display: contents;
+.show-all {
+  min-height: 2.25rem;
+  margin: 0.375rem 0 0 2.625rem;
+  padding: 0.25rem 0.75rem;
+  color: var(--color-accent-text);
+  font-size: 0.8125rem;
   pointer-events: auto;
 }

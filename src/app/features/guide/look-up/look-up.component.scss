@@ -1,0 +1,100 @@
+@use "../../../style/paper";
+
+:host {
+  display: block;
+  min-height: 100%;
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+.paper {
+  @include paper.column;
+  padding: 0 1.25rem 6rem;
+}
+
+.field {
+  display: flex;
+  min-height: 2.875rem;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.125rem;
+  border-bottom: 1.5px solid var(--color-ink-muted);
+  color: var(--color-rubric);
+
+  &:focus-within {
+    border-color: var(--color-rubric);
+    box-shadow: 0 1px 0 var(--color-rubric);
+  }
+}
+
+.field input[type="search"] {
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: 400 1.125rem var(--font-book);
+  outline: none;
+
+  &::placeholder {
+    color: var(--color-ink-muted);
+    font-style: italic;
+  }
+
+  &::-webkit-search-cancel-button {
+    filter: grayscale(1);
+    opacity: 0.7;
+  }
+}
+
+h2 {
+  @include paper.label;
+  margin: 1.5rem 0 0.25rem;
+}
+
+a {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--color-rule);
+  text-decoration: none;
+}
+
+species-picture {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: var(--color-page-raised);
+}
+
+b,
+i {
+  display: block;
+}
+
+b {
+  font: 600 1.0625rem/1.25 var(--font-book);
+}
+
+i {
+  @include paper.latin;
+  font-size: 0.875rem;
+}
+
+.message {
+  margin-top: 1.25rem;
+  font: 400 1.125rem/1.6 var(--font-book);
+
+  button {
+    margin-top: 0.75rem;
+    border-color: var(--color-rule);
+    background: var(--color-page-raised);
+    color: var(--color-rubric);
+    font-family: var(--font-book);
+  }
+}

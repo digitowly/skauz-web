@@ -1,0 +1,33 @@
+<ul class="sighting-list">
+  @for (occurrence of sightings(); track occurrence.id) {
+    <li>
+      <a class="sighting-row" [routerLink]="['/sightings', occurrence.id]">
+        <species-picture [url]="occurrence.species?.thumbnail" />
+        <span class="sighting-text">
+          <span class="sighting-name">
+            @if (occurrence.submitted_name) {
+              {{ occurrence.submitted_name }}
+            } @else {
+              <ng-container i18n="@@sightingNotNamed"
+                >Not named yet</ng-container
+              >
+            }
+          </span>
+          <span class="sighting-observed">
+            <time [attr.datetime]="occurrence.observed_at"
+              >{{ occurrence.observed_at | date: "mediumDate" }},
+              {{
+                roughTime(occurrence) ??
+                  (occurrence.observed_at | date: "shortTime")
+              }}</time
+            >
+            @if (quantityLabel(occurrence.quantity_estimate); as quantity) {
+              · {{ quantity }}
+            }
+          </span>
+        </span>
+        <sighting-tag [state]="sightingState(occurrence)" />
+      </a>
+    </li>
+  }
+</ul>

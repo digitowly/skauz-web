@@ -228,7 +228,7 @@ describe('SubmittedOccurrencesComponent', () => {
     expect(clearValidationResult).toHaveBeenCalledWith(undefined);
     expect(
       fixture.nativeElement.querySelector('sighting-tag').textContent,
-    ).toContain('Checking');
+    ).toContain('Place not checked');
   });
 });
 
