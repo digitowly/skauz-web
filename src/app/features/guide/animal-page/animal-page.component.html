@@ -29,7 +29,12 @@
 
 @if (entry(); as entry) {
   <article>
-    <div #picture class="picture" [class.emblem]="!hero()">
+    <div
+      #picture
+      class="picture"
+      [class.emblem]="!hero()"
+      [style.background]="hero() ? null : emblemColour()"
+    >
       @if (hero(); as hero) {
         <button
           type="button"
@@ -61,12 +66,23 @@
           </span>
         </button>
       } @else {
-        <app-illustration [name]="emblem()" [attr.data-emblem]="emblem()" />
+        <app-illustration [name]="emblem()" />
         <print-dots />
       }
     </div>
 
     <div class="paper">
+      @if (chapter(); as chapter) {
+        <a class="chapter" [routerLink]="['/discover/guide', chapter.id]">
+          @if (chapter.number; as number) {
+            <ng-container i18n="@@animalChapter"
+              >Chapter {{ number }} · {{ chapter.name }}</ng-container
+            >
+          } @else {
+            {{ chapter.name }}
+          }
+        </a>
+      }
       <h1 [class.long]="hasLongWord()">{{ name() }}</h1>
       <p class="latin" lang="la">{{ entry.profile.binomial_name }}</p>
       <p class="classification">{{ classification() }}</p>

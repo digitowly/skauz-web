@@ -1,0 +1,167 @@
+<div class="head">
+  <page-bar
+    class="on-paper"
+    title="Field guide"
+    i18n-title="@@fieldGuide"
+    parent="/discover"
+  />
+  <div class="column">
+    <label class="field">
+      <app-icon name="search" size="size-regular" aria-hidden="true" />
+      <input
+        #field
+        type="search"
+        autocomplete="off"
+        placeholder="Look up an animal"
+        i18n-placeholder="@@lookUpAnimal"
+        aria-label="Look up an animal"
+        i18n-aria-label="@@lookUpAnimal"
+        [value]="query()"
+        (input)="lookUp(field.value)"
+      />
+    </label>
+    <nav class="views" aria-label="Field guide" i18n-aria-label="@@fieldGuide">
+      <button
+        type="button"
+        [attr.aria-current]="showsIndex() ? null : 'page'"
+        (click)="openView(null)"
+        i18n="@@guideContents"
+      >
+        Contents
+      </button>
+      <button
+        type="button"
+        [attr.aria-current]="showsIndex() ? 'page' : null"
+        (click)="openView('index')"
+        i18n="@@guideIndexTab"
+      >
+        Index A–Z
+      </button>
+    </nav>
+  </div>
+</div>
+
+<div class="column body">
+  @if (query()) {
+    @if (searchHasFailed()) {
+      <div class="message" role="alert">
+        <p i18n="@@lookUpFailed">The field guide can't be reached right now.</p>
+        <button type="button" (click)="retrySearch()" i18n="@@occurrencesRetry">
+          Try again
+        </button>
+      </div>
+    } @else if (needsMore()) {
+      <p class="message" i18n="@@lookUpHint">
+        Type at least three letters of a name, common or scientific.
+      </p>
+    } @else {
+      @if (foundChapters().length) {
+        <h2 class="results" i18n="@@lookUpChapters">Chapters</h2>
+        <ul>
+          @for (group of foundChapters(); track group.id) {
+            <li>
+              <chapter-row [group]="group" [number]="chapterNumber(group.id)" />
+            </li>
+          }
+        </ul>
+      }
+      @if (foundAnimals(); as animals) {
+        @if (animals.length) {
+          <h2 class="results" i18n="@@lookUpEntries">Entries</h2>
+          <ul>
+            @for (animal of animals; track animal.id) {
+              <li><animal-row [animal]="animal" /></li>
+            }
+          </ul>
+        } @else if (!foundChapters().length) {
+          <p class="message" role="status" i18n="@@lookUpNothing">
+            No entry for “{{ query() }}”. Try part of the name, or the
+            scientific name.
+          </p>
+        }
+      } @else if (isSearching()) {
+        <p class="message" role="status" i18n="@@lookUpLoading">
+          Looking it up…
+        </p>
+      }
+    }
+  } @else {
+    <div
+      class="kinds"
+      role="group"
+      aria-label="Birds or mammals"
+      i18n-aria-label="@@guideKinds"
+    >
+      @for (kind of kinds; track kind) {
+        <button
+          type="button"
+          [attr.aria-pressed]="half() === kind"
+          (click)="openHalf(kind)"
+        >
+          <app-illustration
+            [name]="kind === 'birds' ? 'group_birds' : 'group_mammals'"
+          />
+          <span>
+            <b>{{ kindNames[kind] }}</b>
+            @if (chaptersOf(kind).length; as count) {
+              <i i18n="@@guideChapterCount">{{ count }} chapters</i>
+            }
+          </span>
+        </button>
+      }
+    </div>
+
+    <header class="title">
+      @if (showsIndex()) {
+        <h2 i18n="@@guideIndex">Index</h2>
+        <p>
+          @if (half() === "birds") {
+            <ng-container i18n="@@guideBirdsAToZ"
+              >Birds of Europe, A to Z</ng-container
+            >
+          } @else {
+            <ng-container i18n="@@guideMammalsAToZ"
+              >Mammals of Europe, A to Z</ng-container
+            >
+          }
+        </p>
+      } @else {
+        <h2>{{ kindNames[half()] }}</h2>
+        <p>
+          @if (entryCount(); as count) {
+            <ng-container i18n="@@guideEntryCount"
+              >of Europe, in {{ count }} entries</ng-container
+            >
+          } @else {
+            <ng-container i18n="@@guideOfEurope">of Europe</ng-container>
+          }
+        </p>
+      }
+    </header>
+
+    @if (hasFailed()) {
+      <div class="message" role="alert">
+        <p i18n="@@lookUpFailed">The field guide can't be reached right now.</p>
+        <button type="button" (click)="retry()" i18n="@@occurrencesRetry">
+          Try again
+        </button>
+      </div>
+    } @else if (showsIndex()) {
+      <animal-index [animals]="indexList().animals()" [kind]="half()" />
+    } @else {
+      <ul class="chapters">
+        @for (group of halfChapters(); track group.id) {
+          <li>
+            <chapter-row [group]="group" [number]="chapterNumber(group.id)" />
+          </li>
+        }
+      </ul>
+      @if (entryCount()) {
+        <p class="colophon" i18n="@@guideColophon">
+          Text from Wikipedia (CC BY-SA 4.0), records from GBIF. Every photo is
+          credited on the page of its animal.
+        </p>
+      }
+    }
+  }
+</div>

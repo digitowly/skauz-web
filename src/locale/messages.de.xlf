@@ -1644,10 +1644,6 @@
         <source>Field guide</source>
         <target>Bestimmungsbuch</target>
       </trans-unit>
-      <trans-unit id="lookUpHint" datatype="html">
-        <source>The birds and mammals of Europe. Type at least three letters of a name, common or scientific.</source>
-        <target>Die Vögel und Säugetiere Europas. Gib mindestens drei Buchstaben eines Namens ein, deutsch oder wissenschaftlich.</target>
-      </trans-unit>
       <trans-unit id="lookUpEntries" datatype="html">
         <source>Entries</source>
         <target>Einträge</target>
@@ -1731,6 +1727,194 @@
       <trans-unit id="checksNeedName" datatype="html">
         <source>Skauz can check the sighting once it has a name.</source>
         <target>Skauz kann die Sichtung prüfen, sobald sie einen Namen hat.</target>
+      </trans-unit>
+      <trans-unit id="groupOwls" datatype="html">
+        <source>Owls &amp; night birds</source>
+        <target>Eulen &amp; Nachtschwalben</target>
+      </trans-unit>
+      <trans-unit id="groupRaptors" datatype="html">
+        <source>Birds of prey</source>
+        <target>Greifvögel</target>
+      </trans-unit>
+      <trans-unit id="groupDucks" datatype="html">
+        <source>Ducks, geese &amp; swans</source>
+        <target>Enten, Gänse &amp; Schwäne</target>
+      </trans-unit>
+      <trans-unit id="groupGrebes" datatype="html">
+        <source>Grebes, coots &amp; cormorants</source>
+        <target>Taucher, Rallen &amp; Kormorane</target>
+      </trans-unit>
+      <trans-unit id="groupHerons" datatype="html">
+        <source>Herons, storks &amp; cranes</source>
+        <target>Reiher, Störche &amp; Kraniche</target>
+      </trans-unit>
+      <trans-unit id="groupWaders" datatype="html">
+        <source>Waders</source>
+        <target>Watvögel</target>
+      </trans-unit>
+      <trans-unit id="groupSea" datatype="html">
+        <source>Gulls, terns &amp; seabirds</source>
+        <target>Möwen, Seeschwalben &amp; Seevögel</target>
+      </trans-unit>
+      <trans-unit id="groupPigeons" datatype="html">
+        <source>Pigeons &amp; doves</source>
+        <target>Tauben</target>
+      </trans-unit>
+      <trans-unit id="groupGrouse" datatype="html">
+        <source>Grouse, partridges &amp; pheasants</source>
+        <target>Raufußhühner, Rebhühner &amp; Fasane</target>
+      </trans-unit>
+      <trans-unit id="groupWoodpeckers" datatype="html">
+        <source>Woodpeckers</source>
+        <target>Spechte</target>
+      </trans-unit>
+      <trans-unit id="groupCuckoos" datatype="html">
+        <source>Cuckoos, kingfishers &amp; hoopoes</source>
+        <target>Kuckucke, Eisvögel &amp; Wiedehopfe</target>
+      </trans-unit>
+      <trans-unit id="groupSwifts" datatype="html">
+        <source>Swallows &amp; swifts</source>
+        <target>Schwalben &amp; Segler</target>
+      </trans-unit>
+      <trans-unit id="groupCorvids" datatype="html">
+        <source>Crows &amp; jays</source>
+        <target>Krähen &amp; Häher</target>
+      </trans-unit>
+      <trans-unit id="groupSong" datatype="html">
+        <source>Songbirds</source>
+        <target>Singvögel</target>
+      </trans-unit>
+      <trans-unit id="groupHoofed" datatype="html">
+        <source>Deer, wild boar &amp; wild goats</source>
+        <target>Hirsche, Wildschweine &amp; Wildziegen</target>
+      </trans-unit>
+      <trans-unit id="groupCarnivores" datatype="html">
+        <source>Foxes, wolves, bears &amp; cats</source>
+        <target>Füchse, Wölfe, Bären &amp; Katzen</target>
+      </trans-unit>
+      <trans-unit id="groupMustelids" datatype="html">
+        <source>Badgers, martens &amp; otters</source>
+        <target>Dachse, Marder &amp; Otter</target>
+      </trans-unit>
+      <trans-unit id="groupSquirrels" datatype="html">
+        <source>Squirrels, beavers &amp; marmots</source>
+        <target>Hörnchen, Biber &amp; Murmeltiere</target>
+      </trans-unit>
+      <trans-unit id="groupMice" datatype="html">
+        <source>Mice &amp; voles</source>
+        <target>Mäuse &amp; Wühlmäuse</target>
+      </trans-unit>
+      <trans-unit id="groupHares" datatype="html">
+        <source>Hares &amp; rabbits</source>
+        <target>Hasen &amp; Kaninchen</target>
+      </trans-unit>
+      <trans-unit id="groupInsect" datatype="html">
+        <source>Hedgehogs, moles &amp; shrews</source>
+        <target>Igel, Maulwürfe &amp; Spitzmäuse</target>
+      </trans-unit>
+      <trans-unit id="groupBats" datatype="html">
+        <source>Bats</source>
+        <target>Fledermäuse</target>
+      </trans-unit>
+      <trans-unit id="groupMarine" datatype="html">
+        <source>Seals, whales &amp; dolphins</source>
+        <target>Robben, Wale &amp; Delfine</target>
+      </trans-unit>
+      <trans-unit id="guideBirds" datatype="html">
+        <source>Birds</source>
+        <target>Vögel</target>
+      </trans-unit>
+      <trans-unit id="guideMammals" datatype="html">
+        <source>Mammals</source>
+        <target>Säugetiere</target>
+      </trans-unit>
+      <trans-unit id="guideLetters" datatype="html">
+        <source>Letters</source>
+        <target>Buchstaben</target>
+      </trans-unit>
+      <trans-unit id="animalChapter" datatype="html">
+        <source>Chapter <x id="INTERPOLATION" equiv-text="{{ number }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ chapter.name }}"/></source>
+        <target>Kapitel <x id="INTERPOLATION" equiv-text="{{ number }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ chapter.name }}"/></target>
+      </trans-unit>
+      <trans-unit id="guideContents" datatype="html">
+        <source>Contents</source>
+        <target>Inhalt</target>
+      </trans-unit>
+      <trans-unit id="guideChapter" datatype="html">
+        <source>Chapter <x id="INTERPOLATION" equiv-text="{{ number }}"/></source>
+        <target>Kapitel <x id="INTERPOLATION" equiv-text="{{ number }}"/></target>
+      </trans-unit>
+      <trans-unit id="guideSpeciesInEurope" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ chapter.species_count }}"/> species in Europe</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ chapter.species_count }}"/> Arten in Europa</target>
+      </trans-unit>
+      <trans-unit id="guidePlate" datatype="html">
+        <source>Pl. <x id="INTERPOLATION" equiv-text="{{ plate.number }}"/></source>
+        <target>Taf. <x id="INTERPOLATION" equiv-text="{{ plate.number }}"/></target>
+      </trans-unit>
+      <trans-unit id="guideTurn" datatype="html">
+        <source>Turn the page</source>
+        <target>Umblättern</target>
+      </trans-unit>
+      <trans-unit id="guidePrevious" datatype="html">
+        <source>Previous</source>
+        <target>Vorheriges</target>
+      </trans-unit>
+      <trans-unit id="guideNext" datatype="html">
+        <source>Next</source>
+        <target>Nächstes</target>
+      </trans-unit>
+      <trans-unit id="guideNoChapter" datatype="html">
+        <source>The field guide has no such chapter.</source>
+        <target>Dieses Kapitel gibt es nicht.</target>
+      </trans-unit>
+      <trans-unit id="guideIndexTab" datatype="html">
+        <source> Index A–Z </source>
+        <target>Register A–Z</target>
+      </trans-unit>
+      <trans-unit id="lookUpHint" datatype="html">
+        <source> Type at least three letters of a name, common or scientific. </source>
+        <target>Gib mindestens drei Buchstaben eines Namens ein, deutsch oder wissenschaftlich.</target>
+      </trans-unit>
+      <trans-unit id="lookUpChapters" datatype="html">
+        <source>Chapters</source>
+        <target>Kapitel</target>
+      </trans-unit>
+      <trans-unit id="guideKinds" datatype="html">
+        <source>Birds or mammals</source>
+        <target>Vögel oder Säugetiere</target>
+      </trans-unit>
+      <trans-unit id="guideChapterCount" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ count }}"/> chapters</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ count }}"/> Kapitel</target>
+      </trans-unit>
+      <trans-unit id="guideIndex" datatype="html">
+        <source>Index</source>
+        <target>Register</target>
+      </trans-unit>
+      <trans-unit id="guideBirdsAToZ" datatype="html">
+        <source>Birds of Europe, A to Z</source>
+        <target>Vögel Europas von A bis Z</target>
+      </trans-unit>
+      <trans-unit id="guideMammalsAToZ" datatype="html">
+        <source>Mammals of Europe, A to Z</source>
+        <target>Säugetiere Europas von A bis Z</target>
+      </trans-unit>
+      <trans-unit id="guideEntryCount" datatype="html">
+        <source>of Europe, in <x id="INTERPOLATION" equiv-text="{{ count }}"/> entries</source>
+        <target>Europas, in <x id="INTERPOLATION" equiv-text="{{ count }}"/> Einträgen</target>
+      </trans-unit>
+      <trans-unit id="guideOfEurope" datatype="html">
+        <source>of Europe</source>
+        <target>Europas</target>
+      </trans-unit>
+      <trans-unit id="guideColophon" datatype="html">
+        <source> Text from Wikipedia (CC BY-SA 4.0), records from GBIF. Every photo is credited on the page of its animal. </source>
+        <target>Texte aus Wikipedia (CC BY-SA 4.0), Funde von GBIF. Wer ein Foto gemacht hat, steht auf der Seite des Tiers.</target>
+      </trans-unit>
+      <trans-unit id="browseByGroup" datatype="html">
+        <source>Browse by group</source>
+        <target>Nach Gruppe stöbern</target>
       </trans-unit>
     </body>
   </file>

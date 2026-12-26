@@ -4,6 +4,11 @@ import { ICONS, IconName } from '../../illustrations.generated';
 
 export type IllustrationName = IconName;
 
+/** The colour an emblem is drawn on, to continue it beyond its edges. */
+export function illustrationColour(name: IllustrationName): string {
+  return ICONS[name].match(/fill="(#\w+)"/)?.[1] ?? '';
+}
+
 /** A drawing in its own colours. It only decorates, so the text next to it says what it shows. */
 @Component({
   selector: 'app-illustration',

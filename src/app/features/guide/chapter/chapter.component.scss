@@ -1,0 +1,150 @@
+@use "../../../style/paper";
+@use "../../../style/breakpoint";
+
+:host {
+  display: block;
+  min-height: 100%;
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+.paper {
+  @include paper.column;
+  padding: 0 1.25rem 6rem;
+}
+
+header {
+  padding: 1.125rem 0 0.875rem;
+  border-bottom: 3px double var(--color-rule);
+  text-align: center;
+}
+
+.way {
+  @include paper.label;
+  font-size: 0.875rem;
+
+  a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    text-underline-offset: 3px;
+  }
+}
+
+h2 {
+  font: 600 2rem/1.05 var(--font-book);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.count {
+  @include paper.latin;
+  min-height: 1.3em;
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+}
+
+.plates {
+  display: grid;
+  gap: 1.125rem 0.875rem;
+  margin-top: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (min-width: breakpoint.$xs) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  li {
+    contain-intrinsic-size: auto 14rem;
+    content-visibility: auto;
+  }
+
+  a {
+    display: block;
+    text-decoration: none;
+  }
+
+  b,
+  i,
+  small {
+    display: block;
+    overflow-wrap: break-word;
+  }
+
+  b {
+    font: 600 1.0625rem/1.2 var(--font-book);
+  }
+
+  i {
+    @include paper.latin;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  small {
+    margin-top: 0.1875rem;
+    color: var(--color-rubric);
+    font: 400 0.875rem/1.3 var(--font-book);
+  }
+}
+
+.picture {
+  position: relative;
+  display: block;
+  margin-bottom: 0.4375rem;
+  border: 1px solid var(--color-rule);
+  background: var(--color-page-raised);
+  aspect-ratio: 1.08;
+
+  animal-picture {
+    height: 100%;
+  }
+
+  em {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.0625rem 0.4375rem 0;
+    border: solid var(--color-rule);
+    border-width: 1px 0 0 1px;
+    background: var(--color-page);
+    color: var(--color-ink-muted);
+    font: italic 400 0.75rem var(--font-book);
+  }
+}
+
+.turn {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.625rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-rule);
+
+  a {
+    min-height: 3rem;
+    font: 600 1rem/1.25 var(--font-book);
+    text-decoration: none;
+  }
+
+  span {
+    @include paper.label;
+    display: block;
+  }
+
+  .next {
+    margin-left: auto;
+    text-align: right;
+  }
+}
+
+.message {
+  margin-top: 1.25rem;
+  font: 400 1.125rem/1.6 var(--font-book);
+
+  a,
+  button {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--color-rubric);
+  }
+}

@@ -32,6 +32,7 @@ describe('routes', () => {
 
   it.each([
     ['/home', '/discover'],
+    ['/discover/look-up?q=owl', '/discover/guide?q=owl'],
     ['/user/occurrences', '/sightings'],
     ['/user/occurrence/fox-1', '/sightings/fox-1'],
   ])('keeps the old address %s working', async (oldUrl, newUrl) => {

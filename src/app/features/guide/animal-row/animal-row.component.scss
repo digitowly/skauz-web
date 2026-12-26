@@ -1,0 +1,51 @@
+@use "../../../style/paper";
+
+:host {
+  display: block;
+}
+
+a {
+  display: flex;
+  min-height: 3.875rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--color-rule);
+  text-decoration: none;
+}
+
+animal-picture {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border: 1px solid var(--color-rule);
+  background: var(--color-page-raised);
+}
+
+.names {
+  min-width: 0;
+}
+
+b,
+i {
+  display: block;
+  overflow-wrap: break-word;
+}
+
+b {
+  font: 600 1.0625rem/1.25 var(--font-book);
+}
+
+i {
+  @include paper.latin;
+  font-size: 0.875rem;
+}
+
+.group {
+  @include paper.label;
+  max-width: 34%;
+  margin-left: auto;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: right;
+}

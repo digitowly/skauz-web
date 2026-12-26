@@ -1,0 +1,30 @@
+@for (section of sections(); track section.letter) {
+  <section
+    [attr.data-letter]="section.letter"
+    [attr.aria-label]="section.letter"
+  >
+    <h3>{{ section.letter }}</h3>
+    <ul>
+      @for (animal of section.animals; track animal.id) {
+        <li><animal-row [animal]="animal" [kind]="kind()" /></li>
+      }
+    </ul>
+  </section>
+}
+<div class="edge">
+  <nav
+    aria-label="Letters"
+    i18n-aria-label="@@guideLetters"
+    (pointermove)="slide($event)"
+  >
+    @for (section of sections(); track section.letter) {
+      <button
+        type="button"
+        [attr.data-jump]="section.letter"
+        (click)="jumpTo(section.letter)"
+      >
+        {{ section.letter }}
+      </button>
+    }
+  </nav>
+</div>

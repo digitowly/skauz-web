@@ -5,6 +5,7 @@ export const routes: Routes = [
   { path: '', redirectTo: 'map', pathMatch: 'full' },
   // Addresses used before the tabs were renamed.
   { path: 'home', redirectTo: 'discover', pathMatch: 'full' },
+  { path: 'discover/look-up', redirectTo: 'discover/guide', pathMatch: 'full' },
   { path: 'user/occurrences', redirectTo: 'sightings', pathMatch: 'full' },
   {
     path: 'user/occurrence/:id',
@@ -20,10 +21,17 @@ export const routes: Routes = [
     data: { reuse: true },
   },
   {
-    path: 'discover/look-up',
+    path: 'discover/guide',
     loadComponent: () =>
-      import('./features/guide/look-up/look-up.component').then(
-        ({ LookUpComponent }) => LookUpComponent,
+      import('./features/guide/field-guide/field-guide.component').then(
+        ({ FieldGuideComponent }) => FieldGuideComponent,
+      ),
+  },
+  {
+    path: 'discover/guide/:group',
+    loadComponent: () =>
+      import('./features/guide/chapter/chapter.component').then(
+        ({ ChapterComponent }) => ChapterComponent,
       ),
   },
   {
